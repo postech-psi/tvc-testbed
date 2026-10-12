@@ -40,6 +40,12 @@ class Setpoint:
     z_des: float = 0.0                             # m, inertial altitude
     pos_des: tuple = field(default_factory=_v3)    # m, inertial x/y (z unused)
 
+    # Total thrust [N] when altitude hold is off; None means the vehicle's weight. The
+    # allocation works with this number, so a test at reduced thrust must set it here: a cap
+    # applied to the motor commands afterwards would leave the gimbal sized for a thrust the
+    # motors are not producing.
+    thrust_n: float = None
+
 
 @dataclass
 class ControlMode:
@@ -53,6 +59,12 @@ class ControlMode:
     altitude_hold: bool = False
     position_hold: bool = False
     tilt_compensation: bool = True   # 1/cos(theta) feedforward on thrust
+    # False: the roll channel only damps the rate about the thrust axis and lets the angle
+    # go. For the vehicle while its heading estimate cannot be trusted.
+    roll_hold: bool = True
+    # True: the attitude targets describe the THRUST axis, not the body: the body leans by
+    # the gimbal trim the CG offset predicts, so a zero target means vertical thrust.
+    level_thrust: bool = False
 
 
 @dataclass

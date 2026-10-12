@@ -25,6 +25,13 @@ setup(
     entry_points={"console_scripts": [
         "controller_node = tvc_control.ros.controller:main",
         "gazebo_bridge_node = tvc_control.ros.gazebo_bridge:main",
+        "px4_bridge_node = tvc_control.ros.px4_bridge:main",
+        "bench_command = tvc_control.ros.bench_command:main",
+        "px4_status = tvc_control.ros.px4_status:main",
+        "px4_command = tvc_control.ros.px4_command:main",
+        "telemetry_stream = tvc_control.ros.telemetry_stream:main",
+        "tilt_check = tvc_control.ros.tilt_check:main",
+        "sim_start = tvc_control.ros.sim_start:main",
         "tvc = tvc_control.__main__:main",
     ]},
 )

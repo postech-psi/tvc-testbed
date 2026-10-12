@@ -2,52 +2,117 @@
 
 # Body +z is thrust/roll; +x is pitch; +y is yaw. All angles below are degrees unless stated.
 axis_convention: rocket_v2
+configuration_id: post_hover_20261010
 
 # EDIT HERE: mass [kg], CG [mm from gimbal pivot], inertia about CG [kg*m^2].
-# Existing design estimates are retained. No value is calculated from the final visual CAD.
+# Historical vehicle measured 2026-10-04, every component fitted, without the top holder.
+# Physical layout changed after hover: these are MODEL REFERENCES, not new measurements.
+# Remeasure affected properties before thrust tests. Old body +x was 150 deg from
+# leg 1; new +x is 180 deg. CG/tensor below are re-expressed by Rz(-30 deg), which
+# does not account for mass physically moved during the rebuild.
+# (docs/vehicle/mass_properties.md, docs/vehicle/inertia_measurement.md). The earlier design estimates,
+# for a different build: mass 1.3280, cg_mm [-1.7, -1.0, 211.1], ixx 0.022616, iyy 0.022581,
+# izz 0.001957, ixy -0.000022, ixz -0.000301, iyz -0.000535. Nothing is taken from the visual CAD.
 mass_properties:
-  mass_kg: 1.3280
-  cg_mm: [-1.7, -1.0, 211.1]
+  mass_kg: 1.1733                  # measured, +/- 1 g
+  # x, y: historical [-3.7, 0.3] rotated into new axes. Not new-flight trim.
+  # z: CG above the gimbal pivot = 368 - 271 mm, +/- 4 mm; this is the lever arm L in 'pivot' mode.
+  cg_mm: [-3.054294, 2.109808, 97.0]
+  # ixx, iyy: pendulum periods with the holder removed by calculation, +/- 7 %. izz: bifilar, +/- 1.3 %.
+  # Historical diag(0.0336, 0.0350, 0.00609) rotated into new axes.
+  # Nonzero ixy is from that coordinate change, not a measured mechanical product.
   inertia_kg_m2:
-    ixx: 0.022616
-    iyy: 0.022581
-    izz: 0.001957
-    ixy: -0.000022
-    ixz: -0.000301
-    iyz: -0.000535
+    ixx: 0.03395
+    iyy: 0.03465
+    izz: 0.00609
+    ixy: 0.000606218
+    ixz: 0.0
+    iyz: 0.0
 
 # Lever arm uses either the gimbal pivot or the rotor plane as the thrust application point.
+# rotor_z_mm: propeller mid-level, 127 mm below the pivot (up positive); read only in rotor_plane mode.
+# The built vehicle keeps 'pivot': the props tilt with the rings (docs/vehicle/mass_properties.md, 6.3).
+# No static correction from the unmeasured new CG. Feedback rejection speed still
+# needs validation; disabling feedforward alone does not demonstrate recovery.
 geometry:
-  rotor_z_mm: 45.0
+  rotor_z_mm: -127.0
   lever_arm_mode: pivot
+  compensate_cg_offset: false
 
-# Measured asymmetric travel, neutral offsets, slew rates and delay.
+# Nominal geometric lateral moment -> achieved BODY lateral moment, in N m.
+# Identity means no residual correction. Replace only from a validated response
+# measurement of THIS configuration, after sensor-frame and sign checks.
+# Rows: body x/y; columns: nominal body x/y moment (outer/inner respectively).
+# This is not a sensor rotation or a model of frequency-dependent dynamics.
+allocation:
+  lateral_moment_response: [[1.0, 0.0], [0.0, 1.0]]
+
+# Gazebo stand-in parts (gazebo/generate_model.py). The whole vehicle is one body (base_link) plus
+# a few small parts that must move on their own (the two gimbal rings, the two propellers) or touch
+# the ground (the legs). Heights are mm above the gimbal pivot, up positive. Heights, leg geometry
+# and the body extent are measured on the built vehicle (docs/vehicle/mass_properties.md 3.2, 3.3).
+# MASSES ARE NOT MEASURED: they are nominal placeholders. Weigh the gimbaled assembly (motors,
+# propellers, mounts) and the legs and enter them here; the ring inertia, the servo gains and the
+# base link then follow. The total mass, CG and inertia stay as set in mass_properties.
+gazebo_model:
+  legs:
+    mass_kg: 0.030                       # all three legs together; placeholder, not measured
+    # Body-frame feet 1, 2, 3; body +x now points away from leg 1.
+    azimuth_deg: [-180.0, -60.0, 60.0]
+    length_mm: 420.0                     # hinge pin centre to foot tip
+    splay_deg: 45.0                      # from the vehicle axis; the foot is further out than the hinge
+    hinge_radius_mm: 92.1                # derived from the stance (docs/vehicle/mass_properties.md 3.3)
+    hinge_z_mm: 26.0                     # 297 - 271: hinge pin above the pivot
+    tube_radius_mm: 8.0                  # collision radius; placeholder
+  # Motor A (AUX 1) drives the upper propeller and motor B (AUX 2) the lower one (team, actuator
+  # test 2026-10-04, consistent with the thrust-stand data). Tops: 271-136, 271-152.5.
+  rotor_a: {z_mm: -118.5, mass_kg: 0.010}    # upper propeller
+  rotor_b: {z_mm: -135.0, mass_kg: 0.010}    # lower propeller
+  # Propeller radius for the picture only: the propellers are 9050, 9.0 in (team, confirmed
+  # 2026-10-04). The updated CAD (TVC Final.step) models 8038 propellers, 204.4 mm tip to tip;
+  # those are not the built ones.
+  rotor_radius_mm: 114.3
+  mesh_origin_z_mm: 0.0                  # height of the CAD mesh's origin above the pivot (picture only)
+  outer_ring: {mass_kg: 0.010}           # placeholders, not measured
+  inner_ring: {mass_kg: 0.010}
+  body: {radius_mm: 45.0, bottom_z_mm: -146.0, top_z_mm: 548.0}   # motor bottom, overall height; radius placeholder
+
+# 2026-10-11 props-off observation: increasing PWM moves the lower motor toward
+# legs 2/3 (inner) and leg 2/image-left (outer). Both are NEGATIVE geometric
+# angles in the new body frame. Reverse both calibration slopes and transform
+# the old travel endpoints. Magnitudes, neutral, travel and dynamics remain
+# legacy measurements, not a new angle calibration; only polarity was observed.
+# natural_hz, damping: each loaded servo answers like a mass on a spring (physics/actuators.py).
+# reaction_inertia_kg_m2: swinging the motor stack turns the body the other way with the torque
+# -J * (ring's angular acceleration) (physics/rigidbody.py). All three are fits to sweeps on the
+# hanging vehicle, propellers off, servos at 8.4 V (2026-10-06, docs/vehicle/gimbal_shake.md).
+# The bench in August (servos at 7.4 V, another mount) gave 9.4 Hz, 0.12 and 5.7 Hz, 0.18.
 gimbal:
   max_deg: 7.0
   rate_max_deg: 235.0
   deadtime_s: 0.030
   axes:
     inner:
-      gain_deg_per_us: 0.037375
+      gain_deg_per_us: -0.037375
       neutral_pwm: 1524.1
-      min_deg: -6.46
-      max_deg: 6.98
+      min_deg: -6.98
+      max_deg: 6.46
       rate_max_deg: 403.0
-      bandwidth_hz: 13.0
-      resonance_db: 11.0
-      phase_lag_2hz_deg: 40.0
+      natural_hz: 12.3
+      damping: 0.13
+      reaction_inertia_kg_m2: 0.00070
       fit: {r2: 0.9977, rmse_deg: 0.197, mae_deg: 0.161,
             nonlinearity_pct_span: 3.61, hysteresis_mean_deg: 0.24,
             hysteresis_max_deg: 0.43}
     outer:
-      gain_deg_per_us: 0.059912
+      gain_deg_per_us: -0.059912
       neutral_pwm: 1525.3
-      min_deg: -6.77
-      max_deg: 6.86
+      min_deg: -6.86
+      max_deg: 6.77
       rate_max_deg: 235.0
-      bandwidth_hz: 9.0
-      resonance_db: 5.0
-      phase_lag_2hz_deg: 53.0
+      natural_hz: 10.3
+      damping: 0.40
+      reaction_inertia_kg_m2: 0.00071
       fit: {r2: 0.9942, rmse_deg: 0.312, mae_deg: 0.263,
             nonlinearity_pct_span: 6.61, hysteresis_mean_deg: 0.35,
             hysteresis_max_deg: 0.65}
@@ -60,7 +125,12 @@ rotors:
   thrust_at_max_n: 17.79
   rotor_drag_coefficient: 0.0
   rolling_moment_coefficient: 0.0
-  tau_p_max_nm: null
+  # The most torque about the thrust axis the roll channel may ask for, either way [N m]; null
+  # leaves only the surface's own limits (-0.172 to +0.126 at the weight). 2026-10-11, R4: with no
+  # cap the loop, against a turn it could not hold, asked motor A down to 0.02 and B up to 0.99.
+  # 0.04 keeps both motors within about 0.10 of their hover commands (0.65 to 0.85) and is four
+  # times what the loop used hanging at the weight (0.011). A choice, not a measurement.
+  tau_p_max_nm: 0.04
 
 # Measured coupled motor fit: a=(PWM_A-1500)/500, b=(PWM_B-1500)/500.
 # Coefficient order: 1,a,b,a^2,ab,b^2,a^3,a^2*b,a*b^2,b^3. Commands cover 1000..2000 us.
@@ -72,14 +142,48 @@ thrust_torque_surface:
   pwm_max: 2000.0
   thrust_n:  [ 6.876,  3.845,  4.999,  1.011, -0.978,  1.912,
                0.302, -0.479,  0.138,  0.168]
-  torque_nm: [ 0.0017, -0.0795, 0.0870, -0.0277, 0.0030, 0.0322,
-              -0.0089, -0.0033, 0.0043, 0.0087]
+  # torque_nm is the torque on the BODY about body +z (the thrust axis, up). The thrust stand's
+  # fit had the other sign: on 2026-10-07 the vehicle, hanging from a string, turned at -0.9 times
+  # the stand's figure (PX4 log px4_064, R2 0.94) and the roll loop spun it up to 680 deg/s.
+  # The coefficients below are the stand's, negated; the stand's were
+  # [0.0017, -0.0795, 0.0870, -0.0277, 0.0030, 0.0322, -0.0089, -0.0033, 0.0043, 0.0087].
+  # So motor A (upper propeller) faster turns the body positive about +z.
+  torque_nm: [-0.0017,  0.0795, -0.0870,  0.0277, -0.0030, -0.0322,
+               0.0089,  0.0033, -0.0043, -0.0087]
   fit:
     thrust: {r2: 0.9984, rmse_n: 0.243, mae_n: 0.194}
     torque: {r2: 0.9965, rmse_nm: 0.0032, mae_nm: 0.0025}
 
+# What the controller is given on the vehicle, for the simulations (physics/sensors.py). The
+# state comes from PX4's estimator over the DDS link, not from a perfect sensor.
+# Noise: standard deviations at rest, props off, measured 2026-10-04 (bring-up log,
+# "State-estimation test"): gyro 0.255, 0.243, 0.861 deg/s on PX4's x, y, z; attitude 0.029
+# and 0.015 degrees. PX4's z is the thrust axis; its x and y are taken as the lateral pair.
+# NOT measured: the noise with the propellers turning (vibration_factor is a guess; the
+# accelerometer noise rose 25 to 80 times with the motors on, props off), the attitude bias
+# (the estimator stood 0.85 degrees from the accelerometer's gravity on the bench), and the
+# delays (to be replaced by the figures loop_probe prints on the vehicle).
+sensors:
+  rate_hz: 100.0                         # PX4 odometry over uXRCE-DDS (measured 99.9 Hz)
+  gyro_noise_dps: [0.25, 0.25, 0.86]     # body x, y, z
+  attitude_noise_deg: 0.03
+  vibration_factor: 3.0                  # noise multiplier while the motors run; assumption
+  attitude_bias_deg: [0.5, -0.3]         # constant tilt error about body x, y; assumption
+  state_delay_s: 0.008                   # IMU sample to the Pi's controller; assumption
+  command_delay_s: 0.005                 # controller output to the PWM pulse; assumption
+  # PX4's height estimate (barometer and accelerometer). Nothing here is measured on the
+  # vehicle: the first restrained run with thrust shows how far the estimate moves
+  # (docs/FLIGHT_TEST.md, stage 1).
+  height_wander_m: 0.10                  # slow error of the barometer, standard deviation
+  height_wander_s: 20.0                  # and how slowly it changes
+  height_thrust_error_m: 0.30            # barometer error caused by the propellers' air, at hover thrust
+  height_follow_s: 3.0                   # time constant with which the estimate follows the barometer
+  climb_noise_mps: 0.03                  # noise of the climb-rate estimate
+
 # Analytic motor lag/delay. Gazebo uses its separate near-instantaneous speed filter.
-# Battery fit is from an older ~3S bench setup, not the research plan's 6S/6300mAh pack.
+# Battery fit is from an older ~3S, 4200 mAh bench setup. The pack on the vehicle is 3S (team,
+# 2026-10-03) with 2200 mAh (team, 2026-10-07), about half of this fit's pack, so the fit's
+# voltage slope per mAh is too flat for it. Not refitted.
 # Battery sag is opt-in; do not treat this calibration as final-hardware data.
 motor_dynamics:
   model: first_order
@@ -107,7 +211,18 @@ aero:
   cd: 0.8
   ref_area_m2: 0.03
   air_density: 1.225
-  rotor_radius_m: 0.12
+  rotor_radius_m: 0.1143           # propeller 9050 = 9.0 in diameter (read from the name, not measured)
+
+# Floor contact of the Python flight rehearsal (physics/environment.py): a spring and damper
+# under each foot, and a sideways spring that holds a foot where it landed until friction
+# gives way. Values chosen for a stable 1 ms step, not measured. The foot positions come from
+# gazebo_model.legs.
+ground:
+  stiffness_n_per_m: 15000.0       # per foot; the vehicle sinks about 0.3 mm at rest
+  damping_n_s_per_m: 120.0
+  friction: 0.8
+  side_stiffness_n_per_m: 5000.0
+  side_damping_n_s_per_m: 20.0
 
 # Gravity [m/s^2].
 env:

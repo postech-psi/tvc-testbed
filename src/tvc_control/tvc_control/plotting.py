@@ -158,6 +158,67 @@ def save_run(result, path):
         writer.writerows(zip(*data.values()))
 
 
+def save_table(columns, path):
+    """Write {column name: values} as a CSV with the convention header."""
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", newline="", encoding="utf-8") as stream:
+        stream.write("# axis_convention: rocket_v2\n")
+        writer = csv.writer(stream)
+        writer.writerow(columns)
+        writer.writerows(zip(*columns.values()))
+
+
+def flight_figure(r, out):
+    """Five panels of a flight rehearsal (flight_sim.simulate_flight): height and position,
+    tilt, rates, gimbal, thrust. Arming and the end of the flight are marked."""
+    t = r["t_s"]
+    fig = Figure(figsize=(11, 12))
+    axes = fig.subplots(5, 1, sharex=True)
+    fig.suptitle("Flight rehearsal", fontsize=12, color=INK, y=0.99)
+    ax = axes[0]
+    ax.plot(t, r["feet_m"], color=C_BLUE, lw=2, label="feet above the floor")
+    ax.plot(t, r["height_est_m"], color=C_BLUE, lw=1, ls=":", label="as PX4 would estimate it")
+    ax.plot(t, r["height_target_m"], color=MUTED, lw=1, ls="--", label="target")
+    ax.plot(t, r["x_m"], color=C_ORANGE, lw=1.2, label="x")
+    ax.plot(t, r["y_m"], color=C_AQUA, lw=1.2, label="y")
+    ax.set_ylabel("height, position [m]", color=INK)
+    ax = axes[1]
+    ax.plot(t, r["tilt_deg"], color=C_BLUE, lw=2, label="body tilt")
+    ax.plot(t, r["thrust_tilt_deg"], color=C_ORANGE, lw=1.5, label="thrust axis from vertical")
+    ax.set_ylabel("tilt [deg]", color=INK)
+    ax = axes[2]
+    for key, label, colour in (("rate_x_dps", "x", C_BLUE), ("rate_y_dps", "y", C_ORANGE),
+                               ("rate_z_dps", "z (roll)", C_AQUA)):
+        ax.plot(t, r[key], color=colour, lw=1.2, label=label)
+    ax.set_ylabel("body rates [deg/s]", color=INK)
+    ax = axes[3]
+    for lim in (GIMBAL_LIMIT_DEG, -GIMBAL_LIMIT_DEG):
+        ax.axhline(lim, color=C_RED, lw=1, ls=":")
+    ax.plot(t, r["gimbal_inner_cmd_deg"], color=C_BLUE, lw=1.2, label="inner command")
+    ax.plot(t, r["gimbal_outer_cmd_deg"], color=C_ORANGE, lw=1.2, label="outer command")
+    ax.set_ylabel("gimbal [deg]", color=INK)
+    ax = axes[4]
+    ax.plot(t, r["thrust_N"], color=C_BLUE, lw=2, label="thrust")
+    if r["tether_N"].max() > 0.0:
+        ax.plot(t, r["tether_N"], color=C_ORANGE, lw=1.5, label="pull of the safety line")
+    ax.set_ylabel("force [N]", color=INK)
+    ax.set_xlabel("time [s]", color=INK)
+    for at, text in r["events"]:
+        for ax in axes:
+            ax.axvline(at, color=C_RED if text.startswith(("stop", "disarmed")) else MUTED, lw=0.9, ls="--")
+        axes[0].annotate(text.split(":")[0], (at, axes[0].get_ylim()[1]), xytext=(3, -3),
+                         textcoords="offset points", va="top", fontsize=8, color=MUTED)
+    for ax in axes:
+        ax.grid(color=GRID, lw=0.6, alpha=0.7)
+        ax.legend(fontsize=8, frameon=False, loc="upper right", ncol=3)
+        for side in ("top", "right"):
+            ax.spines[side].set_visible(False)
+        ax.tick_params(colors=MUTED, labelsize=8)
+    fig.tight_layout(rect=[0, 0, 1, 0.98])
+    Path(out).parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out, dpi=120, facecolor="white")
+
+
 def main(argv=None):
     """Read a Gazebo flight log and write the four-panel PNG."""
     ap = argparse.ArgumentParser(

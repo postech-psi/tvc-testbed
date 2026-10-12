@@ -297,20 +297,25 @@ class GimbalAxisMap:
     """One gimbal ring: PWM <-> angle, with its own measured travel limits.
 
     Separate per ring on purpose. The two are different hardware -- the outer
-    has 1.6x the gain per microsecond, 0.6x the slew rate and 2/3 the bandwidth
-    of the inner -- and neither one's travel is symmetric about its own neutral.
-    Treating them as one symmetric +/-7 deg actuator overstates negative travel
-    on both.
+    has 1.6x the gain per microsecond and 0.6x the slew rate of the inner, and
+    it resonates lower -- and neither one's travel is symmetric about its own
+    neutral. Treating them as one symmetric +/-7 deg actuator overstates
+    negative travel on both.
+
+    natural_hz, damping and reaction_inertia describe the loaded servo for the
+    plant models (physics/); the controller does not read them.
     """
 
     def __init__(self, gain_deg_per_us, neutral_pwm, min_deg, max_deg,
-                 rate_max_deg=180.0, bandwidth_hz=0.0):
+                 rate_max_deg=180.0, natural_hz=0.0, damping=1.0, reaction_inertia=0.0):
         self.gain = float(gain_deg_per_us)
         self.neutral = float(neutral_pwm)
         self.min_deg = float(min_deg)
         self.max_deg = float(max_deg)
         self.rate_max_deg = float(rate_max_deg)
-        self.bandwidth_hz = float(bandwidth_hz)
+        self.natural_hz = float(natural_hz)
+        self.damping = float(damping)
+        self.reaction_inertia = float(reaction_inertia)
 
     def pwm_to_deg(self, pwm):
         """This ring's PWM in microseconds -> deflection in degrees."""

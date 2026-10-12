@@ -3,6 +3,8 @@
 import math
 from dataclasses import dataclass, field
 
+from .lateral_response import LateralMomentResponse
+
 
 @dataclass
 class VehicleParams:
@@ -33,17 +35,26 @@ class VehicleParams:
     k_moment: float                 # m, drag-torque / thrust (analytic fallback)
 
     # --- products of inertia -------------------------------------------------
-    # Not negligible on this airframe: Iyz/Izz = 27.3%, Ixz/Izz = 15.4%. Default
-    # 0 so a caller can deliberately request the diagonal approximation, but
-    # load_vehicle_params() supplies the configured values.
+    # Built-vehicle products have not been directly measured (see
+    # docs/vehicle/inertia_measurement.md, section 5.6). A change of body axes can
+    # produce nonzero products even from a historical diagonal estimate; the
+    # settings retain that distinction. Default 0 permits an explicit diagonal
+    # approximation; load_vehicle_params() supplies all configured components.
     Ixy: float = 0.0
     Ixz: float = 0.0
     Iyz: float = 0.0
 
-    # Lateral CM misalignment. OPT-IN disturbance terms, not the vehicle's
-    # nominal state. The configured CG and products of inertia remain separate.
+    # PLANT: where the gimbal pivot sits relative to the CG, lateral part [m]. The thrust
+    # line misses the CG by this much with the gimbal centred. load_vehicle_params() sets
+    # it from cg_mm (dx = -cg_x, dy = -cg_y). Used by physics/rigidbody.py only.
     dx: float = 0.0
     dy: float = 0.0
+
+    # CONTROLLER: the lateral CG offset from the thrust line that the allocation
+    # compensates [m], body x and y. Kept apart from dx, dy so a simulation can give the
+    # controller a wrong belief about the plant. Zero means no compensation.
+    cg_trim_x: float = 0.0
+    cg_trim_y: float = 0.0
 
     T_min: float = 5.0              # N, idle floor; must stay > 0 for allocation
 
@@ -57,6 +68,7 @@ class VehicleParams:
     ref_area: float = 0.0           # m^2, reference frontal area
     rho: float = 1.225              # kg/m^3, air density
     rotor_radius: float = 0.0       # m, for the ground-effect model
+    rotor_below_cg: float = 0.0     # m, propeller mid-level below the CG (ground-effect height)
 
     # Roll (thrust-axis) reaction torque authority. tau_p_max is an optional
     # measured hard cap; when None the allocator reads the feasible set off the
@@ -69,6 +81,14 @@ class VehicleParams:
     surface: object = None
     # Per-ring measured gimbal maps {'inner': .., 'outer': ..}, or None.
     gimbal_axes: object = field(default=None)
+
+    # CONTROLLER belief only: nominal geometric lateral moment -> body moment.
+    # The physics model does not silently share this actuator calibration.
+    lateral_moment_response: LateralMomentResponse = field(default_factory=LateralMomentResponse)
+
+    def __post_init__(self):
+        if not isinstance(self.lateral_moment_response, LateralMomentResponse):
+            self.lateral_moment_response = LateralMomentResponse(self.lateral_moment_response)
 
     @property
     def gimbal_max(self):
@@ -112,6 +132,25 @@ class VehicleParams:
         return (math.radians(inner.rate_max_deg if inner else self.gimbal_rate_max_deg),
                 math.radians(outer.rate_max_deg if outer else self.gimbal_rate_max_deg))
 
+    def _per_ring(self, name, default):
+        return tuple(getattr(axis, name) if axis else default
+                     for axis in (self._axis("inner"), self._axis("outer")))
+
+    @property
+    def delta_natural_hz(self):
+        """Resonance of each loaded servo, (inner, outer) [Hz]; 0 means none is modelled."""
+        return self._per_ring("natural_hz", 0.0)
+
+    @property
+    def delta_damping(self):
+        """Damping ratio of each loaded servo, (inner, outer)."""
+        return self._per_ring("damping", 1.0)
+
+    @property
+    def delta_reaction_inertia(self):
+        """Inertia with which each ring's swing turns the body back, (inner, outer) [kg*m^2]."""
+        return self._per_ring("reaction_inertia", 0.0)
+
 
 @dataclass
 class ControlGains:
@@ -123,6 +162,8 @@ class ControlGains:
     ki_rate: float
     kd_rate: float
     i_limit: float
+    # Low-pass on the lateral rate loop's output [Hz]; 0 is none (control/attitude.py).
+    command_lowpass_hz: float
 
     # --- roll channel (body z / tau_P) ---
     # No longer carries a hand-baked Iz/Ix factor: the inertia scaling is
@@ -133,6 +174,8 @@ class ControlGains:
     ki_rate_roll: float
     kd_rate_roll: float
     i_limit_roll: float
+    # Low-pass on the roll rate loop's output [Hz]; 0 is none.
+    command_lowpass_hz_roll: float
 
     # --- altitude cascade: outer P (m -> m/s), inner PID (m/s -> m/s^2) ---
     kp_alt: float
@@ -149,6 +192,12 @@ class ControlGains:
     kp_pos: float
     kd_pos: float
     max_tilt_deg: float
+
+    # --- lateral integral, the candidate handling (control/experimental.py) ---
+    # Bound on the integral's contribution, ki times the integral [rad/s^2]. None is the
+    # baseline loop: i_limit bounds the raw integral and both integrators stop while the
+    # gimbal is on a limit.
+    i_accel_limit: float = None
 
     @property
     def max_tilt(self):

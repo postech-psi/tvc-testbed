@@ -1,0 +1,373 @@
+/* TVC ground station. Look and layout follow the PSI ground station and the rover station:
+   black field, near-black panels, gold panel titles, coloured status chips.
+   Every colour is a variable so the light theme is one block. */
+
+:root {
+  --bg: #000000;
+  --panel: #0a0a0a;
+  --border: #2a2a2a;
+  --border-soft: #1f1f1f;
+  --fg: #e6e6e6;
+  --muted: #8a8a8a;
+  --accent: #f5c451;
+  --btn: #111111;
+  --btn-hover: #1c1c1c;
+
+  /* Status. Always shown with a word, never colour alone. */
+  --good: #16a34a;
+  --warn: #d97706;
+  --bad: #dc2626;
+  --info: #3b6fd9;
+  --idle: #5c5c5c;
+
+  /* Plot series, in fixed order. */
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --s4: #c98500;
+  --grid: #1c1c1c;
+  --axis: #333333;
+
+  --sans: "Pretendard", "Pretendard Variable", "Segoe UI Variable Text", "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
+  --mono: Consolas, "Cascadia Mono", ui-monospace, monospace;
+}
+
+:root[data-theme="light"] {
+  --bg: #eeeeee;
+  --panel: #ffffff;
+  --border: #c4c4c4;
+  --border-soft: #dcdcdc;
+  --fg: #1a1a1a;
+  --muted: #6a6a6a;
+  --accent: #8a5a00;
+  --btn: #ffffff;
+  --btn-hover: #e4e4e4;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --s4: #eda100;
+  --grid: #ececec;
+  --axis: #c4c4c4;
+}
+
+* { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+
+html, body { height: 100%; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--fg);
+  font: 14px/1.35 var(--sans);
+  overflow: hidden;
+}
+
+b { font-weight: 700; }
+.muted { color: var(--muted); }
+.spacer { flex: 1; }
+
+/* ── toolbar ─────────────────────────────────────────────────────── */
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--border);
+  flex: none;
+}
+
+.toolbar h1 {
+  margin: 0 8px 0 0;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.toolbar label, .toolbar .label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+}
+
+.divider { width: 1px; align-self: stretch; background: var(--border); margin: 0 4px; }
+
+button {
+  background: var(--btn);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 5px 12px;
+  font: 700 13px var(--sans);
+  letter-spacing: 1px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+button:hover { background: var(--btn-hover); }
+button:disabled { color: var(--muted); cursor: default; background: var(--btn); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.status-text {
+  font: 700 13px var(--mono);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.status-text.good { color: var(--good); }
+.status-text.warn { color: var(--warn); }
+.status-text.bad { color: var(--bad); }
+#pi-label, #radio-label { min-width: 150px; }
+#rec-label { min-width: 150px; max-width: 330px; overflow: hidden; text-overflow: ellipsis; }
+button.rec { color: var(--bad); }
+button.rec.on { background: var(--bad); border-color: var(--bad); color: #ffffff; }
+button.rec:disabled { color: var(--muted); }
+
+/* ── mission bar ─────────────────────────────────────────────────── */
+
+.mission {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.25fr 1.5fr 1.1fr 0.9fr 1fr;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 12px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  flex: none;
+}
+
+/* Fixed-width digits so the bar does not jitter as the numbers change. */
+.mission-cell {
+  text-align: center;
+  font: 700 20px var(--sans);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.mission-cell.live { color: var(--accent); }
+.mission-cell.good { color: var(--good); }
+.mission-cell.warn { color: var(--warn); }
+.mission-cell.bad { color: var(--bad); }
+
+.chip {
+  display: inline-block;
+  min-width: 96px;
+  padding: 3px 10px;
+  border-radius: 5px;
+  text-align: center;
+  font: 700 14px var(--sans);
+  letter-spacing: 0.5px;
+  color: #ffffff;
+  background: var(--idle);
+  white-space: nowrap;
+}
+.chip.good { background: var(--good); }
+.chip.warn { background: var(--warn); }
+.chip.bad  { background: var(--bad); }
+.chip.info { background: var(--info); }
+.chip.idle { background: var(--idle); }
+.chip.gold { background: var(--accent); color: #000000; }
+
+.mission .chip { font-size: 20px; padding: 2px 12px; justify-self: center; min-width: 190px; letter-spacing: 2px; }
+
+/* The reason a flight ended, across the page until the next one is armed. */
+.alert {
+  flex: none;
+  padding: 6px 12px;
+  text-align: center;
+  font: 700 18px var(--sans);
+  letter-spacing: 2px;
+  color: #ffffff;
+  background: var(--bad);
+}
+.alert.good { background: var(--good); }
+.alert[hidden] { display: none; }
+
+/* ── layout ──────────────────────────────────────────────────────── */
+
+main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 4.6fr) minmax(0, 2.7fr) minmax(0, 2.7fr);
+  gap: 6px;
+  padding: 6px;
+}
+
+.row-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 0.62fr);
+  gap: 6px;
+  min-height: 0;
+}
+.row-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 0.8fr);
+  gap: 6px;
+  min-height: 0;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.panel-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 5px 10px 4px;
+  border-bottom: 1px solid var(--border-soft);
+  flex: none;
+}
+
+.panel-head h2 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.head-note { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.canvas-box { position: relative; flex: 1; min-height: 0; }
+.canvas-box canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+.readout {
+  display: flex;
+  justify-content: space-around;
+  gap: 8px;
+  padding: 4px 8px;
+  border-top: 1px solid var(--border-soft);
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  flex: none;
+  white-space: nowrap;
+}
+.readout b { color: var(--fg); font: 700 14px var(--mono); letter-spacing: 0; }
+.readout b.bad { color: var(--bad); }
+
+/* ── plots ───────────────────────────────────────────────────────── */
+
+.plot-row { flex: 1; min-height: 0; display: flex; gap: 1px; background: var(--border-soft); }
+.plot { flex: 1 1 0; min-width: 0; background: var(--panel); display: flex; flex-direction: column; position: relative; }
+.plot-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; padding: 4px 10px 0; flex: none; white-space: nowrap; }
+.plot-title { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; }
+.plot-unit { font-size: 12px; color: var(--muted); }
+.legend { display: flex; gap: 12px; margin-left: auto; font-size: 12px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 4px; }
+.legend i { width: 12px; height: 2px; border-radius: 1px; }
+.legend b { color: var(--fg); font: 700 12px var(--mono); min-width: 44px; text-align: right; }
+
+.tooltip {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  background: var(--btn);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 5px 8px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.tooltip[hidden] { display: none; }
+.tooltip .when { color: var(--muted); margin-bottom: 2px; }
+.tooltip .line { display: flex; align-items: center; gap: 6px; }
+.tooltip .line i { width: 10px; height: 2px; }
+.tooltip .line b { font: 700 13px var(--mono); min-width: 52px; text-align: right; }
+.tooltip .line span { color: var(--muted); }
+
+/* ── log ─────────────────────────────────────────────────────────── */
+
+.log-body { flex: 1; min-height: 0; overflow: auto; padding: 4px 10px; font: 400 12px/1.5 var(--mono); white-space: pre-wrap; }
+.log-body .when { color: var(--muted); }
+.log-body .event { color: var(--fg); }
+.log-body .event.gold { color: var(--accent); font-weight: 700; }
+.log-body .event.bad { color: var(--bad); font-weight: 700; }
+.log-body .event.good { color: var(--good); font-weight: 700; }
+
+/* ── stats, health ───────────────────────────────────────────────── */
+
+.kv { margin: 0; padding: 4px 10px; flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-evenly; }
+.kv > div { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.kv dt { font-size: 12px; letter-spacing: 1px; color: var(--muted); white-space: nowrap; }
+.kv dd { margin: 0; font: 700 16px var(--mono); white-space: nowrap; }
+.kv .hero dd { font: 700 27px var(--sans); color: var(--accent); }
+.kv.chips .chip { min-width: 116px; font-size: 12px; padding: 1px 8px; }
+
+/* ── stop ────────────────────────────────────────────────────────── */
+
+.stop-body { flex: 1; min-height: 0; display: flex; gap: 10px; padding: 8px 10px; }
+
+.estop {
+  flex: 1;
+  border: 2px solid var(--bad);
+  background: var(--bad);
+  color: #ffffff;
+  font-size: 30px;
+  letter-spacing: 6px;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.estop small { font: 700 11px var(--sans); letter-spacing: 1.5px; opacity: 0.9; }
+.estop:hover { background: #b91c1c; }
+.estop:disabled { background: var(--btn); border-color: var(--border); color: var(--muted); }
+
+.hint { margin: 0; font-size: 11.5px; line-height: 1.4; color: var(--muted); }
+
+.empty { flex: 1; margin: 0; padding: 12px; display: flex; align-items: center; justify-content: center;
+         text-align: center; color: var(--muted); background: var(--panel); }
+
+/* ── short screens (a laptop, not the big monitor) ───────────────── */
+
+@media (min-width: 1181px) and (max-height: 900px) {
+  .kv { padding-top: 2px; padding-bottom: 2px; }
+  .kv .hero dd { font-size: 22px; }
+  .kv dd { font-size: 14px; }
+  .kv.chips dd { line-height: 1.2; }
+  .kv.chips .chip { line-height: 1.25; }
+  .estop { font-size: 24px; }
+  .mission-cell, .mission .chip { font-size: 18px; }
+}
+
+/* ── smaller screens: stack, and let the page scroll ─────────────── */
+
+@media (max-width: 1180px) {
+  body { overflow: auto; height: auto; }
+  .toolbar { flex-wrap: wrap; }
+  .mission { grid-template-columns: repeat(3, 1fr); }
+  .mission-cell, .mission .chip { font-size: 16px; }
+  .mission .chip { min-width: 0; justify-self: stretch; }
+  main { display: flex; flex-direction: column; }
+  .row-top { grid-template-columns: 1fr 1fr; }
+  .row-top .panel { height: 300px; }
+  .plots { height: 240px; flex: none; }
+  .plot-row { flex-wrap: nowrap; overflow-x: auto; }
+  .plot { min-width: 280px; }
+  .row-bottom { grid-template-columns: 1fr 1fr; }
+  .row-bottom .panel { min-height: 230px; }
+  .log, .stop { grid-column: 1 / -1; }
+  .log { height: 220px; }
+}
+
+@media (max-width: 640px) {
+  .row-top, .row-bottom { grid-template-columns: 1fr; }
+  .mission { grid-template-columns: repeat(2, 1fr); }
+}

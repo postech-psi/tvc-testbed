@@ -28,6 +28,9 @@
   <depend>rosgraph_msgs</depend>
   <exec_depend>ros_gz_bridge</exec_depend>
 
+  <!-- Vehicle only: px4_bridge_node. Built into the Pi image, see docker/pi/Dockerfile. -->
+  <exec_depend>px4_msgs</exec_depend>
+
 
   <export>
     <build_type>ament_python</build_type>

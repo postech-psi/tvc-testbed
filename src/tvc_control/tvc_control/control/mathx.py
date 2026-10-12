@@ -115,21 +115,36 @@ def quat_conj(q):
 
 
 def attitude_error(q, q_des):
-    """Body-frame attitude error vector [rad], sign-matched to (desired - actual).
+    """Body-frame attitude error [rad], sign-matched to (desired - actual): (tilt x, tilt y, twist z).
 
-    Returns 2*sgn(qe_w)*qe_v for qe = q^-1 (x) q_des, which is the standard
-    small-rotation error and equals the Euler difference to first order.
+    The error rotation qe = q^-1 (x) q_des is split into a tilt and a twist:
 
-    The sgn() picks the short way round. Without it the controller happily takes
-    the 350 deg path to a 10 deg target, which on a vehicle with 7 deg of gimbal
-    travel is not a slow recovery but a tumble.
+      tilt   the rotation that takes the body thrust axis onto the desired thrust axis. Its
+             axis lies in the body x-y plane, so it is the part the gimbal can correct.
+      twist  what is left, a rotation about the thrust axis, corrected by the propellers.
 
-    Why this replaces the Euler difference: the Euler path had an arcsin
-    singularity at +/-90 deg on one specific axis, which meant the axis names
-    carried a stability caveat. Under the rocket convention that axis becomes
-    "roll", and a reader would have to know which of three similar-looking
-    channels was the fragile one. This form has no preferred axis at all.
+    The split matters because the two are not equally trustworthy. The twist depends on the
+    heading estimate, which on this vehicle moved by tens of degrees when the motors ran, and
+    it is free to wander when the roll angle loop is off. The plain vector part 2*qe_v mixes
+    the twist into the lateral components: with a twist error psi, a fraction tan(psi/2) of
+    every tilt correction goes to the wrong ring (27 % at 30 degrees). Here the lateral
+    components are the true tilt in body axes whatever the twist is.
+
+    For small errors this equals 2*qe_v and the Euler difference. The sign of qe_w picks the
+    short way round for the twist.
     """
-    qe = quat_mul(quat_conj(q), q_des)
-    s = 1.0 if qe[0] >= 0.0 else -1.0
-    return (2.0 * s * qe[1], 2.0 * s * qe[2], 2.0 * s * qe[3])
+    w, x, y, z = quat_mul(quat_conj(q), q_des)
+    if w < 0.0:
+        w, x, y, z = -w, -x, -y, -z
+    # Desired thrust axis in body coordinates: the third column of R(qe).
+    vx = 2.0 * (x * z + w * y)
+    vy = 2.0 * (y * z - w * x)
+    vz = 1.0 - 2.0 * (x * x + y * y)
+    s = math.hypot(vx, vy)
+    scale = math.atan2(s, vz) / s if s > 1e-9 else 1.0
+    return (-vy * scale, vx * scale, 2.0 * math.atan2(z, w))
+
+
+def tilt_angle(q):
+    """Angle between the body thrust axis and the world vertical [rad]."""
+    return math.acos(clamp(1.0 - 2.0 * (q[1] * q[1] + q[2] * q[2]), -1.0, 1.0))

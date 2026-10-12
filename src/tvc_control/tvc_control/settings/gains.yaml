@@ -1,29 +1,104 @@
 # Simulation-tuned gains, not flight-validated hardware gains.
 # Rate PID outputs angular acceleration; attitude.py multiplies by inertia.
+# 2026-10-04: roll kp_rate and altitude kp_alt/kp_vz come from tools/sim/gain_sweep.py, tuned on the
+# Python plant (motor lag 0.10 s, servo dead time 30 ms), not on Gazebo or the vehicle.
+# Previous values: roll kp_rate 229.9438, kp_alt 4.0, kp_vz 3.0, lateral 5.0 / 22.0 / 0.0.
+# The lateral set 2.2 / 7 / 10 was the team's hand-tuned one; the sweep found it near-optimal
+# on a plant without the motor stack's reaction on the body.
+# 2026-10-06: on the vehicle that set shook the gimbal from limit to limit at 12.7 Hz. The
+# sweeps of that night (logs/pi/20261006_2332_gimbal_sweep_standing) give the response from a
+# ring to the body rate on the floor: up to 14 deg/s per degree at 8.5 Hz and 6 at 11 to 13 Hz.
+# 1.6 / 4 / 4.8 with a 3.5 Hz low-pass reduced the modeled gain in that measured band.
+# This set flew on 2026-10-07: lift-off reached 25 deg tilt and was killed. Props-off
+# suppression did not establish flight stability (docs/vehicle/first_hover_attempt.md).
+# 2026-10-07: held down at the full weight the gyro reads a 30 to 32 Hz vibration about the thrust
+# axis (11 deg/s amplitude, a twist of 0.05 degrees) and the roll loop passed it to the motors as
+# +/- 6 % of command. roll.command_lowpass_hz 5.0 takes it out; the roll loop crosses near 0.9 Hz.
+# 2026-10-07: the lateral low-pass stays at 3.5 Hz for the first flight (team). It costs damping in
+# the air, but the 3.5/5 Hz hanging pushes differed in conditions and did not isolate the
+# filter's effect. New-build gains remain unvalidated. docs/vehicle/gimbal_filter_tradeoff.md.
 axis_convention: rocket_v2
 default_profile: simulation
 profiles:
   simulation:
     attitude:
-      kp_angle: 5.0
-      kp_rate: 22.0
-      ki_rate: 0.0
+      kp_angle: 1.6
+      kp_rate: 4.0
+      ki_rate: 4.8
       kd_rate: 0.0
       i_limit: 50.0
-    roll:
+      command_lowpass_hz: 3.5
+    roll: &roll
       kp_angle: 2.0
-      kp_rate: 229.9438
-      ki_rate: 0.0
+      kp_rate: 6.0
+      ki_rate: 6.0
       kd_rate: 0.0
       i_limit: 200.0
-    altitude:
-      kp_alt: 4.0
-      kp_vz: 3.0
-      ki_vz: 0.0
+      command_lowpass_hz: 5.0
+    altitude: &altitude
+      kp_alt: 2.7
+      kp_vz: 7.4
+      ki_vz: 4.0
       kd_vz: 0.0
       i_limit_vz: 4.0
       vz_max: 2.0
-    position:
+    position: &position
       kp_pos: 0.1
       kd_pos: 0.2
       max_tilt_deg: 8.0
+  # The lateral candidate of the 2026-10-10 hover comparison (docs/vehicle/hover_controller_comparison.md):
+  # stiffer loops, and an integral whose contribution is bounded to i_accel_limit [rad/s^2] and
+  # which may unwind while the gimbal is on a limit (control/experimental.py). In that comparison
+  # it recovered in the models with a short actuator delay and failed in every long-delay one.
+  # Not flight-validated. Asked for per run: vehicle.launch.py gains:=candidate. Roll, altitude
+  # and position are the default profile's.
+  candidate:
+    attitude:
+      kp_angle: 3.0
+      kp_rate: 6.0
+      ki_rate: 4.8
+      kd_rate: 0.0
+      i_limit: 50.0             # unused with i_accel_limit
+      i_accel_limit: 2.0
+      command_lowpass_hz: 3.5
+    roll: *roll
+    altitude: *altitude
+    position: *position
+  # The candidate with the angle gain taken back from 3 to 2, 2026-10-11. In R6b (candidate, on
+  # the top line near the weight) a hand push of 12 degrees swung back 11 degrees past upright with
+  # a ring on its limit, and the swing took 3 to 4 s to die. A plant with the rings at 0.75 and
+  # 0.9 of the model (the braking seen with a ring on its limit) and 65 ms of delay reproduces
+  # that; on it this set leaves 2.4 degrees after 3 s where the candidate leaves 4.9, overshoots
+  # 1.7 degrees free where the candidate overshoots 5.9, and survives 40 ms more delay. The rate
+  # loop and its low-pass are the candidate's, which has run on the vehicle without the 12 Hz
+  # shake of 10-06. Not flight-validated. Asked for per run: vehicle.launch.py gains:=retuned.
+  retuned:
+    attitude:
+      kp_angle: 2.0
+      kp_rate: 6.0
+      ki_rate: 4.8
+      kd_rate: 0.0
+      i_limit: 50.0             # unused with i_accel_limit
+      i_accel_limit: 2.0
+      command_lowpass_hz: 3.5
+    roll: *roll
+    altitude: *altitude
+    position: *position
+  # More rate gain and a wider low-pass than `retuned`, for a faster and better damped answer,
+  # 2026-10-11. On the plant that reproduces R6b it settles a push on the line in 2.4 s where
+  # `retuned` takes 5.0 s, and a free knock in 1.7 s without overshoot. Its gain at 12 Hz is 3.1,
+  # against 1.7 for `retuned` and 7.0 for the set that shook the gimbal on 10-06; the model does
+  # not reproduce that shake, so only the vehicle can say whether this set has it. Try it on the
+  # line at half thrust first. Never run on the vehicle.
+  fast:
+    attitude:
+      kp_angle: 2.0
+      kp_rate: 8.0
+      ki_rate: 4.8
+      kd_rate: 0.0
+      i_limit: 50.0             # unused with i_accel_limit
+      i_accel_limit: 2.0
+      command_lowpass_hz: 5.0
+    roll: *roll
+    altitude: *altitude
+    position: *position

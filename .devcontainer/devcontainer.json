@@ -1,7 +1,7 @@
 {
   "name": "TVC simulation — ROS 2 and Gazebo",
   "runArgs": ["--name=tvc-devcontainer"],
-  "dockerFile": "../Dockerfile",
+  "dockerFile": "../docker/dev/Dockerfile",
   "context": "..",
   "remoteUser": "ros",
   "workspaceFolder": "/workspace",

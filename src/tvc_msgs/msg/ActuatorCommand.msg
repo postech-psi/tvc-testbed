@@ -13,6 +13,10 @@
 
 std_msgs/Header header
 
+# Stamp of the state estimate this command was computed from. Carried so that the delay
+# from sensor sample to command can be measured at every hop. Zero when unknown.
+builtin_interfaces/Time state_stamp
+
 # 0 is not a valid convention. A default-constructed message therefore fails the
 # receiver's check instead of being accepted as whatever the enum's first entry
 # happens to be.

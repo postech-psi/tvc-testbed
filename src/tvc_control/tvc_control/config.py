@@ -1,5 +1,6 @@
 """Load manually maintained vehicle settings and controller gains. Units become SI here."""
 import os
+import math
 from pathlib import Path
 from dataclasses import dataclass
 
@@ -145,10 +146,14 @@ def load_vehicle_params(path=None):
 
     axes = {k: GimbalAxisMap(
         a["gain_deg_per_us"], a["neutral_pwm"], a["min_deg"], a["max_deg"],
-        a.get("rate_max_deg", 180.0), a.get("bandwidth_hz", 0.0),
+        a.get("rate_max_deg", 180.0), a.get("natural_hz", 0.0), a.get("damping", 1.0),
+        a.get("reaction_inertia_kg_m2", 0.0),
     ) for k, a in (v.gimbal_axes or {}).items()} or None
 
     aero = v.raw.get("aero") or {}
+    # The measured lateral CG offset is part of the plant (as in the Gazebo model), and the
+    # allocation compensates the same offset unless geometry.compensate_cg_offset is false.
+    compensate = bool(v.raw["geometry"].get("compensate_cg_offset", True))
 
     return VehicleParams(
         m=v.mass, Ix=v.Ix, Iy=v.Iy, Iz=v.Iz,
@@ -159,11 +164,10 @@ def load_vehicle_params(path=None):
         ref_area=float(aero.get("ref_area_m2", 0.0)),
         rho=float(aero.get("air_density", 1.225)),
         rotor_radius=float(aero.get("rotor_radius_m", 0.0)),
-        # dx/dy stay 0 by design: they are OPT-IN CM-misalignment disturbance
-        # terms, not the vehicle's nominal state. The real <2 mm lateral CG
-        # offset lives in the SDF (link pose + products of inertia); forcing it
-        # here as a constant bias torque only muddies the attitude smoke test.
-        dx=0.0, dy=0.0,
+        rotor_below_cg=v.cg[2] - v.rotor_z,
+        dx=-v.cg[0], dy=-v.cg[1],
+        cg_trim_x=v.cg[0] if compensate else 0.0,
+        cg_trim_y=v.cg[1] if compensate else 0.0,
         T_max=v.thrust_at_max_n,
         gimbal_max_deg=v.gimbal_max_deg,
         gimbal_rate_max_deg=v.gimbal_rate_max_deg,
@@ -172,8 +176,63 @@ def load_vehicle_params(path=None):
         tau_p_max=v.tau_p_max_nm,
         surface=surface,
         gimbal_axes=axes,
+        lateral_moment_response=(v.raw.get("allocation") or {}).get(
+            "lateral_moment_response", ((1.0, 0.0), (0.0, 1.0))),
         g=v.g,
     )
+
+
+_PX4_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                         "settings", "px4.yaml")
+
+
+def load_px4(path=None):
+    """Read settings/px4.yaml: mounting, heading reference and PX4 output assignments."""
+    with open(path or _PX4_PATH, encoding="utf-8") as f:
+        d = yaml.safe_load(f)
+    mounting = d["mounting"]
+    for key in ("forward_to_body_x_deg", "forward_azimuth_from_leg1_deg",
+                "gps_forward_azimuth_from_leg1_deg"):
+        if key in mounting and not math.isfinite(float(mounting[key])):
+            raise ValueError("mounting.%s must be finite" % key)
+    if d["heading_reference"] not in ("start", "north"):
+        raise ValueError("heading_reference must be 'start' or 'north', got %r"
+                         % d["heading_reference"])
+    for name, s in d["servos"].items():
+        if not s["pwm_min"] < s["pwm_center"] < s["pwm_max"]:
+            raise ValueError("servo %r needs pwm_min < pwm_center < pwm_max" % name)
+    if not 0 <= int(d.get("rc", {}).get("kill_aux", 0)) <= 6:
+        raise ValueError("rc.kill_aux must be 0 (not mapped) or 1 to 6")
+    return d
+
+
+_FLIGHT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                            "settings", "flight.yaml")
+
+
+def load_flight(path=None):
+    """Read settings/flight.yaml: the stops, the flight profile, the control settings and
+    the simulated room."""
+    with open(path or _FLIGHT_PATH, encoding="utf-8") as f:
+        return yaml.safe_load(f)
+
+
+def load_flight_profile(flight=None, **overrides):
+    """FlightProfile from the flight section of flight.yaml.
+
+    overrides replace single settings, for a rehearsal or a launch argument."""
+    from .control.sequence import FlightProfile
+
+    profile = dict((flight or load_flight())["flight"])
+    profile.update(overrides)
+    return FlightProfile(**profile)
+
+
+def load_stop_limits(flight=None):
+    """StopLimits from the stops section of flight.yaml."""
+    from .control.stops import StopLimits
+
+    return StopLimits(**(flight or load_flight())["stops"])
 
 
 _GAINS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
@@ -206,11 +265,14 @@ def load_gains(profile=None, path=None):
     return ControlGains(
         kp_angle=att["kp_angle"], kp_rate=att["kp_rate"],
         ki_rate=att["ki_rate"], kd_rate=att["kd_rate"], i_limit=att["i_limit"],
+        command_lowpass_hz=att.get("command_lowpass_hz", 0.0),
         kp_angle_roll=ax["kp_angle"], kp_rate_roll=ax["kp_rate"],
         ki_rate_roll=ax["ki_rate"], kd_rate_roll=ax["kd_rate"],
         i_limit_roll=ax["i_limit"],
+        command_lowpass_hz_roll=ax.get("command_lowpass_hz", 0.0),
         kp_alt=alt["kp_alt"], kp_vz=alt["kp_vz"], ki_vz=alt["ki_vz"],
         kd_vz=alt["kd_vz"], i_limit_vz=alt["i_limit_vz"], vz_max=alt["vz_max"],
         kp_pos=pos["kp_pos"], kd_pos=pos["kd_pos"],
         max_tilt_deg=pos["max_tilt_deg"],
+        i_accel_limit=att.get("i_accel_limit"),
     )

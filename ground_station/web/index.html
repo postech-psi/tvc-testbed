@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TVC Ground Station</title>
+<link rel="stylesheet" href="station.css">
+</head>
+<body>
+
+<header class="toolbar">
+  <h1>TVC Ground Station</h1>
+  <span class="spacer"></span>
+
+  <span class="label">PI</span>
+  <span id="pi-label" class="status-text">NOT USED</span>
+  <span class="divider"></span>
+  <span class="label">RADIO</span>
+  <span id="radio-label" class="status-text">NOT USED</span>
+  <span class="divider"></span>
+  <button id="rec" type="button" class="rec" disabled
+          title="Start or stop a recording of what this station receives (logs/ground/). A flight also records itself from arming to a few seconds after the disarm.">&#9679; REC</button>
+  <span id="rec-label" class="status-text">--</span>
+  <span class="divider"></span>
+
+  <button id="reset-view" type="button"
+          title="Clear the plots, the traces and the statistics on this page. The vehicle and the recording are not touched.">CLEAR</button>
+  <button id="theme" type="button" aria-label="Switch between dark and light">&#9728;</button>
+</header>
+
+<section class="mission" aria-label="Flight status">
+  <div id="clock" class="mission-cell">KST --:--:--</div>
+  <div id="flight-time" class="mission-cell muted">T+ --:--.-</div>
+  <div id="phase-chip" class="chip idle">NO DATA</div>
+  <div id="px4-state" class="mission-cell muted">PX4 --</div>
+  <div id="height-now" class="mission-cell muted">HEIGHT -- m</div>
+  <div id="tilt-now" class="mission-cell muted">TILT --&deg;</div>
+  <div id="battery" class="mission-cell muted">BAT -- V</div>
+</section>
+
+<div id="alert" class="alert" hidden></div>
+
+<main>
+  <div class="row-top">
+    <section class="panel">
+      <div class="panel-head"><h2>ATTITUDE</h2><span class="head-note">from behind; gold leg is leg 1</span></div>
+      <div class="canvas-box"><canvas id="attitude"></canvas></div>
+      <div class="readout">
+        <span>PITCH <b id="att-pitch">--</b></span>
+        <span>YAW <b id="att-yaw">--</b></span>
+        <span>ROLL <b id="att-roll">--</b></span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>TILT</h2><span id="tilt-note" class="head-note">top view</span></div>
+      <div class="canvas-box"><canvas id="tilt"></canvas></div>
+      <div class="readout">
+        <span>LEANS <b id="tilt-toward">--</b></span>
+        <span>STICK <b id="stick-value">--</b></span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>ACTUATORS</h2><span id="gimbal-note" class="head-note">gimbal command and motors</span></div>
+      <div class="canvas-box"><canvas id="gimbal"></canvas></div>
+      <div class="readout">
+        <span>THRUST <b id="thrust-value">--</b></span>
+        <span>ROLL TORQUE <b id="torque-value">--</b></span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>HEIGHT</h2><span class="head-note">above the floor</span></div>
+      <div class="canvas-box"><canvas id="height"></canvas></div>
+      <div class="readout">
+        <span>CLIMB <b id="climb-value">--</b></span>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel plots">
+    <div class="panel-head"><h2>PLOTS</h2><span class="head-note">last 30 s</span></div>
+    <div id="plot-row" class="plot-row"></div>
+  </section>
+
+  <div class="row-bottom">
+    <section class="panel log">
+      <div class="panel-head"><h2>EVENTS</h2><span class="head-note">vehicle, PX4, station</span></div>
+      <div id="log" class="log-body" tabindex="0" aria-label="Event log"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>FLIGHT</h2><span class="head-note">since arming</span></div>
+      <dl class="kv">
+        <div class="hero"><dt>AIR TIME</dt><dd id="st-time">0.0 s</dd></div>
+        <div><dt>MAX HEIGHT</dt><dd id="st-height">--</dd></div>
+        <div><dt>MAX TILT</dt><dd id="st-tilt">--</dd></div>
+        <div><dt>MAX ROLL RATE</dt><dd id="st-spin">--</dd></div>
+        <div><dt>MIN BATTERY</dt><dd id="st-battery">--</dd></div>
+        <div><dt>MAX CURRENT</dt><dd id="st-current">--</dd></div>
+      </dl>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>STATUS</h2></div>
+      <dl class="kv chips">
+        <div><dt>PX4</dt><dd><span id="h-px4" class="chip idle">--</span></dd></div>
+        <div><dt>PI LINK</dt><dd><span id="h-link" class="chip idle">--</span></dd></div>
+        <div><dt>TRANSMITTER</dt><dd><span id="h-rc" class="chip idle">--</span></dd></div>
+        <div><dt>KILL SWITCH</dt><dd><span id="s-kill" class="chip idle">--</span></dd></div>
+        <div><dt>ROLL RATE</dt><dd><span id="h-spin" class="chip idle">--</span></dd></div>
+        <div><dt>GIMBAL</dt><dd><span id="h-gimbal" class="chip idle">--</span></dd></div>
+      </dl>
+    </section>
+
+    <section class="panel stop">
+      <div class="panel-head"><h2>STOP</h2><span class="head-note">motors off, disarm</span></div>
+      <div class="stop-body">
+        <button id="stop" type="button" class="estop" disabled
+                title="Ends the flight through the Pi: motors off, gimbal centred, disarmed. Needs the Pi link; the transmitter's kill switch does not.">STOP<small>SPACE BAR</small></button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>

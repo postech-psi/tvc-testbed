@@ -1,4 +1,8 @@
+# The simulations, the ground station and the tests on the laptop.
 numpy
 scipy
 matplotlib
 PyYAML
+# Only for the hardware side:
+pyserial        # the telemetry radio and the Pixhawk's USB port (ground_station --radio, tools/px4/)
+pyulog          # reading PX4's logs (tools/analysis/loop_delay.py)

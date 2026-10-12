@@ -30,6 +30,15 @@ class Allocation:
     gimbal_saturated: bool = False
     roll_saturated: bool = False
     thrust_saturated: bool = False
+    # Feedback moments in BODY axes [N*m]. Achieved is the bounded command's
+    # exact trigonometric model value, not a measured actuator position/torque.
+    requested_moment: tuple = field(default_factory=lambda: (0.0, 0.0, 0.0))
+    achieved_moment: tuple = field(default_factory=lambda: (0.0, 0.0, 0.0))
+
+    @property
+    def moment_residual(self):
+        """Unmet BODY feedback demand; positive means requested > model achieved."""
+        return tuple(want - got for want, got in zip(self.requested_moment, self.achieved_moment))
 
 
 def roll_headroom(T, params: VehicleParams):
@@ -165,16 +174,45 @@ def _lateral_gimbal(M_xy, T, tau_p, params: VehicleParams, iters=3):
     return (d1, d2)
 
 
+def allocated_body_moment(delta, T, tau_p, params: VehicleParams):
+    """Bounded command's modeled net BODY moment, using the allocator's geometry.
+
+    Uses exact ring trigonometry and the configured constant CG-cancellation
+    model. The supplied response maps actuator moments only; CG trim is already
+    in body axes. This is not actual ring tracking, nor the full offset-CG plant
+    model (which also varies offset torque with the vertical thrust component).
+    """
+    inner, outer = delta
+    si, ci = math.sin(inner), math.cos(inner)
+    so, co = math.sin(outer), math.cos(outer)
+    nominal = (-T * params.L * so * ci + tau_p * si,
+               -T * params.L * si - tau_p * so * ci)
+    mx, my = params.lateral_moment_response.apply(nominal)
+    return (mx - params.cg_trim_y * T,
+            my + params.cg_trim_x * T, tau_p * ci * co)
+
+
 def allocate(M_des, T_des, params: VehicleParams):
     """Desired body moment (3,) and total thrust -> Allocation.
 
     M_des is (M_x, M_y, M_z) in N*m: the first two lateral, the third roll.
     """
     Mx, My, Mz = float(M_des[0]), float(M_des[1]), float(M_des[2])
+    requested = (Mx, My, Mz)
 
     # --- stage 0: thrust has priority; everything else works with what's left
     T_cmd = clamp(T_des, params.T_min, params.T_max)
     thrust_sat = not isclose(T_cmd, T_des)
+
+    # Known lateral CG offset: with the gimbal centred the thrust line misses the CG by
+    # (cg_trim_x, cg_trim_y) and turns the vehicle with a torque proportional to thrust.
+    # Ask the gimbal for the requested moment minus that torque, so the trim is in place
+    # from the first step instead of being found by the rate integrators.
+    Mx += params.cg_trim_y * T_cmd
+    My -= params.cg_trim_x * T_cmd
+    # Both the feedback demand and CG cancellation are BODY moments. Invert the
+    # configured actuator response exactly once before the nominal gimbal solve.
+    Mx, My = params.lateral_moment_response.solve((Mx, My))
 
     # --- stages 1 & 2: roll, then lateral, iterated twice.
     # M_z can only come from tau_P, but what reaches body z is
@@ -219,4 +257,5 @@ def allocate(M_des, T_des, params: VehicleParams):
     return Allocation(delta_cmd=delta, tau_p=tau_p, T_cmd=T_cmd, T1=T1, T2=T2,
                       u_a=u_a, u_b=u_b,
                       gimbal_saturated=gimbal_sat, roll_saturated=axial_sat,
-                      thrust_saturated=thrust_sat)
+                      thrust_saturated=thrust_sat, requested_moment=requested,
+                      achieved_moment=allocated_body_moment(delta, T_cmd, tau_p, params))

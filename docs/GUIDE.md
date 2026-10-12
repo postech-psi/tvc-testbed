@@ -1,245 +1,262 @@
-# Understand the TVC pipeline
+# How the software works
 
-This is a simulation of the POSTECH UGRP electric TVC demonstrator. Two counter-rotating propellers produce lift. A two-axis gimbal tilts that thrust to control pitch and yaw. Differential propeller torque controls rotation about the thrust axis, called roll here.
+One control law, written once in plain Python, runs in four places: a quick simulation, a rehearsal of the whole flight, Gazebo, and the vehicle. This guide explains the law, the four places, and where every file is. The test procedure is in [FLIGHT_TEST.md](FLIGHT_TEST.md); current readiness is in [bringup_log.md](bringup_log.md#current-state). This guide describes the code as it exists, not a validated flight envelope.
 
-The research proposal targets a Raspberry Pi 5 and Pixhawk 6C. This repository is the simulation stage of that project. It currently uses Python and Gazebo; the MATLAB simulation mentioned in the proposal is not present.
-
-## 1. Learn it in this order
-
-1. Run `python tvc.py gui`. Observe the initial tilt settling while altitude stays near 2 m.
-2. Change target altitude to 2.5 m and run again. The altitude plot shows how the thrust controller responds.
-3. Disable horizontal position hold before experimenting with pitch/yaw targets. Otherwise the position controller generates those angle targets itself.
-4. Use **Play CAD motion** to watch the computed attitude. This is playback of the Python result, not another physics simulator.
-5. Open `simulation.py`, then `control/controller.py`. The first connects the parts; the second orders the control calculations.
-6. Use Gazebo/ROS when you want to study the separate programs and the physics engine.
-
-Commands below assume your chosen Python environment is active. On Windows you can instead use `.venv\Scripts\python`, as in the README.
-
-## 2. What happens in one simulation step
+## 1. The picture
 
 ```mermaid
 flowchart LR
-    Target[Desired position and attitude] --> Controller
-    State[Estimated state] --> Controller
-    Controller --> Commands[Motor and gimbal commands]
-    Commands --> Actuators[Actuator delay and limits]
-    Actuators --> Physics[Rigid-body motion]
-    Physics --> State
+    S[State: attitude, rates, height] --> C[Control law<br/>control/]
+    P[Pilot's sticks] --> C
+    C --> A[Commands: two gimbal angles,<br/>two motor commands]
+    A --> V[The vehicle,<br/>or a model of it]
+    V --> S
 ```
 
-The Python simulation owns the clock. For each control period, it reads the current state, calls the controller, applies actuator delay and limits, then integrates the equations of motion with SciPy. It records the resulting position, quaternion, angles, rates, thrust and gimbal angles.
+Everything in `src/tvc_control/tvc_control/control/` is the control law: no clock, no files, no ROS. What changes between the four places is only what supplies the state and what receives the commands.
 
-The controller runs these calculations in order:
-
-| Stage | Input | Output | Implementation |
+| Where | State comes from | Commands go to | Started with |
 |---|---|---|---|
-| Position control | Horizontal position/velocity error | Desired pitch/yaw | `control/position.py` |
-| Altitude control | Altitude and vertical velocity error | Total thrust | `control/altitude.py` |
-| Attitude control | Quaternion and angular-rate error | Desired moments | `control/attitude.py` |
-| Allocation | Thrust and moments | Two gimbal angles and two motor commands | `control/allocation.py` |
+| Quick simulation | The exact state of an ideal plant | That plant, at 100 Hz | `python tvc.py sim`, `python tvc.py gui` |
+| Flight rehearsal | A plant with a floor, seen through a model of PX4's sensors | That plant, through modelled delays, 1 ms steps | `python tvc.py fly` |
+| Gazebo | Gazebo's physics, through the same sensor model | Gazebo, through ROS | `bash tools/sim/run_gazebo_linux.sh` |
+| The vehicle | PX4's estimator on the Pixhawk | PX4's outputs, through ROS on the Pi | `ros2 launch tvc_control vehicle.launch.py` |
 
-Position and altitude hold can be disabled independently. Attitude control always runs. With altitude hold disabled, the controller requests the configured vehicle weight as thrust. When tilted, that does not automatically maintain altitude.
+A fifth arrangement tests the last row without the hardware: the real PX4 v1.17.0 firmware running on the laptop (section 4.4).
 
-The familiar vertical approximation is `m*z_acceleration = T*cos(tilt) - m*g`. The implemented physics also includes horizontal motion, quaternion attitude, angular velocity, a full inertia tensor, and rotational coupling. This is a six-degree-of-freedom model, not just that one vertical equation.
+## 2. The control law
 
-Allocation respects gimbal travel and available motor authority. Motor response is a coupled measured surface: each propeller's command influences total thrust and roll torque. The motors cannot be treated as two independent identical thrust curves.
+| Stage | In | Out | File |
+|---|---|---|---|
+| Position (off on the vehicle) | Horizontal position and velocity error | A lean | `control/position.py` |
+| Altitude | Height and climb-rate error | Total thrust | `control/altitude.py` |
+| Attitude | Attitude and body-rate error | Three moments | `control/attitude.py` |
+| Allocation | Thrust and moments | Two gimbal angles, two motor commands | `control/allocation.py` |
 
-## 3. Two ways to run the same controller
+`control/controller.py` runs the four in that order. Around it:
 
-| Route | What runs | Use it for |
-|---|---|---|
-| Python | Controller + analytic physics in one process | Tuning, understanding equations, quick plots, GUI |
-| Gazebo/ROS | Gazebo + ROS bridge + controller node + actuator adapter | 3D physics, ROS communication, preparation for hardware integration |
-
-The CLI and GUI both call `simulation.simulate`. They share the default settings, so a default terminal run and a freshly opened GUI describe the same experiment.
-
-```bash
-python tvc.py sim --duration 10 --altitude 2.5 --output out/climb
-python tvc.py gui
-python tvc.py plot out/climb.csv out/climb.png
-```
-
-For an attitude experiment, use `python tvc.py sim --no-position-hold --yaw 5`. Position hold replaces the pitch/yaw targets with its own commands. An altitude change in this example starts airborne; it is not a ground takeoff demonstration.
-
-`sim` writes a CSV and a four-panel PNG. The GUI displays the same four quantities: altitude, horizontal position, attitude and gimbal angles. Save CSV exports its latest run, including session edits. The plot toolbar can save its image.
-
-CSV time is simulated time in seconds. Position is metres, plotted angles are degrees, thrust is newtons and torque is N m. Each file declares `rocket_v2` in its first line so the plotter can reject incompatible axis conventions. The Python log contains achieved analytic actuator values; the ROS log records controller commands alongside the most recently received state. It is not actuator feedback.
-
-### ROS data flow
-
-```mermaid
-flowchart LR
-    G[Gazebo physics] --> B[ros_gz_bridge]
-    B -->|Odometry| C[ROS controller node]
-    C -->|ActuatorCommand| A[Gazebo actuator adapter]
-    A --> B
-    B -->|Gimbal angles and plugin speeds| G
-    C --> CSV[CSV log]
-```
-
-A ROS **node** is a program participating in this message network. A **topic** is a named stream of messages. ROS does not calculate the vehicle dynamics or decide the control law here; those remain in Gazebo/`physics/` and `control/` respectively.
-
-| Topic | Meaning |
+| File | What it adds |
 |---|---|
-| `/model/tvc_vehicle/odometry` | Position, orientation, velocity and angular rate |
-| `/ctrl/actuator_cmd` | Output of the shared Python controller |
-| `/tvc_vehicle/gimbal_inner_cmd` | Inner-ring angle, radians |
-| `/tvc_vehicle/gimbal_outer_cmd` | Outer-ring angle, radians |
-| `/tvc_vehicle/command/motor_speed` | Two Gazebo plugin speeds |
-| `/clock` | Gazebo simulated time for the ROS nodes |
+| `control/sequence.py` | The phases of one flight: spool, climb, fly, land |
+| `control/flight.py` | One flight as one object: the sequence, the pilot's stick, and the law above. The vehicle and the rehearsal both call its `step` |
+| `control/stops.py` | The three situations that end a flight early |
+| `control/lateral_response.py` | Validated static 2x2 map from nominal geometric moments to estimated body moments; the allocator applies its inverse once |
+| `control/experimental.py` | Opt-in offline comparison controller: bounded lateral integral, directional saturation recovery, optional moment-response inverse and notch. Vehicle launch does not select it |
 
-Launch starts Gazebo paused, gives the programs four seconds to connect, then unpauses. The controller normally runs at 250 Hz. `Ctrl+C` stops the launch and closes the CSV. The world spawns the vehicle airborne and tilted to demonstrate recovery.
+Things about the law that matter on the vehicle:
 
-The launch builds a temporary `model.sdf` from the current YAML settings. `src/tvc_control/gazebo/generate_model.py` distributes your configured total mass and inertia across the simulation's articulated links. It **does not read the CAD or derive vehicle inertia from geometry**. The temporary model is removed at normal shutdown.
-
-## 4. Where settings live
-
-All persistent settings are in `src/tvc_control/tvc_control/settings/`. GUI edits are temporary and do not rewrite these files. Restart a run after editing a file. ROS builds without `--symlink-install` need a rebuild to copy changed settings.
-
-| File/block | What you edit |
-|---|---|
-| `vehicle.yaml: mass_properties` | Mass [kg], CG [mm], full inertia about CG [kg m²] |
-| `vehicle.yaml: geometry` | Rotor plane and choice of thrust lever arm |
-| `vehicle.yaml: gimbal` | Per-ring travel, neutral, calibration, speed and delay |
-| `vehicle.yaml: rotors` | Gazebo solver constants and maximum vehicle thrust |
-| `vehicle.yaml: thrust_torque_surface` | Measured two-motor calibration coefficients |
-| `vehicle.yaml: motor_dynamics` | Analytic lag/delay and optional battery model |
-| `vehicle.yaml: aero` | Optional estimated drag and ground effect; off by default |
-| `vehicle.yaml: env` | Gravity |
-| `gains.yaml` | Position, altitude, attitude and rate-controller gains |
-
-The current mass is 1.328 kg. Mass and inertia were retained from the previous design estimates and are now edited directly. Replacing the visual CAD does not change them. The remaining gain profile is named `simulation`; its numeric values are the previous default's values. The old name `flight_validated` was misleading because its validation was in simulation.
-
-The fit-quality and bench-response values alongside calibrations are source context, not extra programs. Keep them when replacing a calibration so you can tell which measurements produced it.
+- **Tilt and twist are separated.** The attitude error is split into a tilt (what the gimbal corrects) and a twist about the thrust axis (what the propellers correct). The tilt part does not depend on the heading, so a wrong or drifting heading cannot send a tilt correction to the wrong ring (`control/mathx.py`, `attitude_error`).
+- **The heading is not held.** In flight the roll channel only damps the rate about the thrust axis, with integral action so that unequal propellers do not spin the vehicle. PX4 has no usable compass here.
+- **CG compensation is a model belief.** The allocator can apply geometric feedforward from the configured CG; the level-thrust option can also change the attitude target using that belief. Both are disabled for the rebuilt, unmeasured configuration. The hover did not validate this geometry. Feedback must tolerate errors in both uses; see [the trim review](CONTROL_DEVELOPMENT.md#3-separate-four-meanings-of-trim).
+- **Height control limits the climb-rate target.** This is a requested rate, not a guaranteed bound on actual motion. Take-off, hold and descent use one altitude loop with different targets.
+- **Support changes the plant.** The rate integrators are frozen below the configured commanded-thrust threshold, not by a measured contact state. Both lateral integrators also freeze after lateral allocation saturation. The landing sequence disables attitude control when it enters settling. These mechanisms need transition and saturation testing.
+- **The rate outputs are filtered.** Second-order low-pass filters act before allocation, on proportional and integral correction alike. Their tradeoffs and the unresolved need for the roll filter are in [the filter review](CONTROL_DEVELOPMENT.md#2-what-the-filters-actually-do).
+- **The two motors are one measured surface.** Each propeller's command changes both the total thrust and the roll torque; the allocation inverts that surface.
 
 ### Axes and units
 
 | Quantity | Convention |
 |---|---|
-| Body +z | Thrust direction; rotation about it is **roll** |
-| Body +x | Rotation about it is **pitch** |
-| Body +y | Rotation about it is **yaw** |
-| Quaternion | `(w, x, y, z)`, rotates body coordinates into world coordinates |
-| ROS quaternion message | Stored as fields `x, y, z, w`; the wrapper converts explicitly |
-| Inertia | `xx/yy/zz` refer to body axes, not aircraft-style Euler names |
-| Motor command | Normalized 0–1 within the calibrated PWM range |
-| Gimbal command | Radians internally; degrees in GUI/plots |
+| Body +z | The thrust axis, up through the vehicle. Rotation about it is **roll** |
+| Body +x | Rotation about it is **pitch**. Nominal outer hinge; points between legs 2/3 in the 2026-10-10 build |
+| Body +y | Rotation about it is **yaw**. Nominal inner hinge; image-right in the new top view |
+| World | z up. x is the direction body +x pointed when the bridge started: "forward" |
+| Quaternion | `(w, x, y, z)`, rotates body coordinates into world coordinates. ROS messages store `x, y, z, w`; the nodes convert |
+| Motor command | 0 to 1 within the calibrated pulse range |
+| Gimbal command | Radians inside the code; degrees in logs and plots |
 
-These pitch/yaw/roll names differ from common aircraft naming. The gimbal controls the two lateral axes; differential propeller torque controls the thrust axis. The TVC lever arm affects pitch/yaw authority. It is not the roll-torque lever arm.
+These names are a rocket's, not an aircraft's. PX4's own frames are converted in one file, `ros/px4_convert.py`. New configuration `post_hover_20261010` uses a zero horizontal mounting offset: board arrow and body +x both face away from leg 1. `forward_azimuth_from_leg1_deg: 180` records the physical leg reference separately; it is not a second sensor rotation. PX4 FRD to project x-forward/y-left/z-up conversion still applies. See the [current and historical frame definitions](vehicle/mass_properties.md#2-frames-and-gimbal-orientation).
 
-## 5. What moves onto the real vehicle
+`vehicle.yaml: allocation.lateral_moment_response` maps nominal geometric Mx/My into estimated BODY Mx/My, in N m, with rows x/y and columns outer/inner moment. Default identity leaves allocation unchanged. The inverse follows optional BODY CG compensation and precedes the geometric solver; achieved/residual moments are returned in BODY coordinates after command limits. These are model estimates, not measured torque. Singular, nonfinite or excessively ill-conditioned maps are rejected. This map does not correct sensors, identify parameters online, or replace a delay/resonance model. Do not copy a fitted acceleration matrix without accounting for inertia. Historical analyses load each run's saved settings.
 
-The supplied research plan assigns these roles:
+New ground-station recordings save `metadata.json` with startup shape, limits and frame identity. It identifies laptop settings, not verified deployed hardware. Replay uses that snapshot; older recordings without it retain numeric traces but show unknown geometry rather than draw the current frame.
 
-| Computer | Intended responsibility |
+## 3. One flight
+
+`settings/flight.yaml` describes it: the height, the times, what ends it. [FLIGHT_TEST.md](FLIGHT_TEST.md) explains each number, what the rehearsals predict, and what the vehicle cannot hold (its position; and its height only as well as the barometer allows).
+
+## 4. The four places, one by one
+
+### 4.1 Quick simulation
+
+```bash
+python tvc.py gui
+python tvc.py sim --duration 10 --altitude 2.5 --output out/climb
+python tvc.py sim --no-position-hold --yaw 5
+python tvc.py plot out/climb.csv out/climb.png
+```
+
+`simulation.py` starts airborne with the exact state and holds attitude, altitude and position: an experiment on the control law, not a flight. `gui` is the same run with sliders and a CAD view (`gui.py`, `view3d.py`); its edits last for the session. Both write a CSV and a four-panel PNG.
+
+### 4.2 Flight rehearsal
+
+```bash
+python tvc.py fly --pilot
+python tvc.py fly --pilot --push 0.3@12@30        # 0.3 N at 12 s toward 30 degrees
+python tvc.py fly --stop-at 10                    # situation 1
+python tvc.py fly --controller-dies-at 10         # situation 3
+python tvc.py fly --height-error 0.5              # the barometer reads 0.5 m too high under thrust
+python tvc.py fly --vertical stick --pilot        # the pilot holds the height
+python tvc.py fly --pilot --gains candidate       # another gain profile of gains.yaml
+```
+
+`flight_sim.py` runs the vehicle's own flight logic against a plant that has what the quick simulation leaves out: the floor under three feet, PX4's state (100 Hz, noisy, biased, late, with a barometer's idea of height), the delay to the outputs, battery sag, ground effect, and an autopilot that arms and disarms. `--pilot` adds a simulated person on the right stick; without one the vehicle drifts away, as the real one will. It prints the events and the figures of the run and writes `out/flight.csv` and `out/flight.png`.
+
+### 4.3 Gazebo
+
+```bash
+bash tools/sim/run_gazebo_linux.sh gazebo_flight.csv 60
+bash tools/sim/run_gazebo_linux.sh gazebo_stop.csv 40 stop_after_s:=10
+python tools/analysis/flight_report.py out/gazebo_flight.csv
+```
+
+Needs Linux with ROS 2 Jazzy and Gazebo Harmonic: WSL Ubuntu, or the dev container (`docker/dev/Dockerfile`; in VS Code, **Dev Containers: Reopen in Container**; `tools/sim/run_gazebo_docker.sh`). From Windows: `wsl -d Ubuntu-24.04 -- bash /mnt/c/.../tools/sim/run_gazebo_linux.sh ...`, with `MSYS_NO_PATHCONV=1` in front from Git Bash.
+
+```mermaid
+flowchart LR
+    G[Gazebo physics] -->|exact odometry| A[gazebo_bridge_node]
+    A -->|/tvc/state, /tvc/autopilot| C[controller_node]
+    C -->|/tvc/command| A
+    A -->|joint angles, rotor speeds| G
+    C --> CSV[CSV log]
+```
+
+`gazebo_bridge_node` stands where `px4_bridge_node` stands on the vehicle. It hands the controller the state as the vehicle would get it (the sensor model of `vehicle.yaml`), delays the commands by the measured gimbal dead time and motor lag, plays the autopilot (arms once, disarms when a flight ends), and ends a flight in the same three situations. The controller node is the same program as on the vehicle.
+
+| Launch argument | Meaning |
 |---|---|
-| Raspberry Pi 5 | Higher-level control/guidance, experiment management, logging |
-| Pixhawk 6C | Sensor acquisition, state estimation, fast stabilization, motor/servo outputs |
-| Development computer | Simulation, tuning and inspection |
+| `scenario:=flight` (default) | From the floor: climb, hold, land, as on the vehicle |
+| `scenario:=recover` | Airborne at 2 m and tilted, altitude and position hold: the comparison with the quick simulation (`tools/sim/compare_gazebo_python.py`) |
+| `vehicle_sensors:=false` | The exact state instead of the sensor model |
+| `match_python_actuators:=false` | Gazebo's own near-instant actuators |
+| `height_m`, `hold_s` | As in `flight.yaml` |
+| `stop_after_s`, `freeze_state_after_s` | Someone stops it; the state stops arriving |
+| `gui:=false` | No window |
 
-ROS is retained because it provides a useful software interface on the Pi. If PX4 is selected as the Pixhawk firmware, it has a ROS 2 integration path with firmware-specific messages and middleware. This repo has not implemented that connection. See the official [PX4 ROS 2 guide](https://docs.px4.io/main/en/ros2/user_guide) and [companion-computer overview](https://docs.px4.io/main/en/companion_computer/).
+The launch builds the Gazebo model from the settings each time (`gazebo/generate_model.py`): the configured mass, CG and inertia spread over the body, two rings, two propellers and three legs. It does not read the CAD; the mesh is only the picture. `tests/test_gazebo_model.py` checks that the built model has the configured mass properties.
 
-Currently **all** control loops run in Python. The `ActuatorCommand` message belongs to this simulation; it is not a PX4 hardware message. Following the proposal's split requires deciding which outer loops run on the Pi, implementing/configuring the TVC stabilization and allocation on the Pixhawk, and defining the commands between them. The present Gazebo adapter cannot drive real ESCs or servos.
+### 4.4 PX4 in software
 
-Sensor drivers/estimation, firmware integration, actuator calibration, timing, arming and command-loss behavior remain hardware work. ROS connectivity alone does not complete them. No placeholder hardware implementation has been added during cleanup.
+```bash
+bash tools/sim/px4_sitl.sh start
+bash tools/sim/px4_sitl_tests.sh
+bash tools/sim/px4_sitl.sh stop
+```
 
-The proposal's experimental sequence remains ground test → rotation rig → tethered test → free flight. The repository's three software smoke checks are unrelated to replacing those physical research experiments.
+The PX4 v1.17.0 firmware, built for the laptop, with the DDS agent and the vehicle's own programs. PX4 simulates a quadrotor there, so its results cover the controller/autopilot interface and stops, not this vehicle's flight dynamics. Six cases, each a `vehicle.launch.py` run: a whole flight, the stop command, the kill switch of a simulated transmitter, a tip-over, a dead controller, a dead Pi. What it needs is at the top of `tools/sim/px4_sitl.sh`; on the team's laptop it is installed in WSL.
 
-## 6. Every remaining file
+SITL uses `TVC_SITL_DOMAIN_ID=28` by default and localhost-only DDS on both PX4's Agent participant and ROS. Domain 0 is rejected because the physical Pi uses it. Keep the same nonzero override (1..232) for all helpers. The helper checks that PX4's startup script applies the domain and `UXRCE_DDS_PTCFG=1` before DDS starts, refuses an already-running local PX4/Agent, and verifies isolation before shell commands or the test suite. A namespace alone is not this separation. `bash tools/sim/px4_sitl.sh check` reports verified isolation; failed or missing checks must not be bypassed. See [PX4 v1.17 startup](https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/ROMFS/px4fmu_common/init.d-posix/rcS) and [DDS participant configuration](https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/modules/uxrce_dds_client/module.yaml).
 
-Paths in the next table are relative to the repository root. The source remains inside conventional ROS packages so `colcon build` can install it normally.
+## 5. On the vehicle
 
-| File | Why it remains |
+The Pi runs ROS 2 in Docker (`docker/pi/`); the DDS agent that talks to the Pixhawk starts at boot. How to reach the Pi and the Pixhawk is in [AGENTS.md](../AGENTS.md), section 5; the run procedure is in [FLIGHT_TEST.md](FLIGHT_TEST.md#5-running-a-test).
+
+```mermaid
+flowchart LR
+    PX[PX4 on the Pixhawk] -->|uXRCE-DDS, 921600 baud| B[px4_bridge_node]
+    B -->|/tvc/state, /tvc/autopilot| C[controller_node]
+    C -->|/tvc/command| B
+    B --> PX
+    C -->|/tvc/debug| T[telemetry_stream]
+    T -->|SSH| GS[ground station]
+    PX -->|SiK radio| GS
+```
+
+| Program (ROS nodes: `ros2 run tvc_control ...`) | What it does |
 |---|---|
-| `README.md` | Setup and everyday commands |
-| `docs/GUIDE.md` | This explanation and complete file map |
-| `tvc.py` | Source-checkout entry point; adds the package to Python's import path |
-| `requirements.txt` | Four direct Python dependencies |
-| `Dockerfile` | Linux development environment for ROS and Gazebo |
-| `.devcontainer/devcontainer.json` | Opens that environment and mounts this checkout |
-| `.dockerignore` | Keeps generated files out of the image build context |
-| `.gitignore` | Keeps caches, build products and results out of version control |
-| `.gitattributes` | Consistent line endings and binary-file handling |
-| `tests/test_core.py` | Three fast checks: finite state, actuator bounds, CSV round trip |
-| `src/tvc_control/gazebo/generate_model.py` | Creates the Gazebo model from manually configured physical values |
-| `src/tvc_control/gazebo/worlds/tvc_flight.sdf` | Ground, lighting, 1 ms physics step and airborne starting pose |
-| `src/tvc_control/gazebo/models/tvc_vehicle/model.config` | Gazebo model metadata |
-| `src/tvc_control/gazebo/models/tvc_vehicle/meshes/tvc_vehicle.stl` | Your final visual mesh; millimetres, scaled by 0.001 |
-| `src/tvc_control/package.xml` | ROS package identity and dependencies |
-| `src/tvc_control/setup.py` | Installs Python, settings, launch file and Gazebo assets |
-| `src/tvc_control/setup.cfg` | Places executable scripts where ROS expects them |
-| `src/tvc_control/resource/tvc_control` | Required empty marker for ROS package discovery |
-| `src/tvc_control/launch/gazebo.launch.py` | Starts and connects the Gazebo/ROS programs |
-| `src/tvc_msgs/package.xml` | Identity/dependencies for the custom message package |
-| `src/tvc_msgs/CMakeLists.txt` | Generates ROS bindings from the message definition |
-| `src/tvc_msgs/msg/ActuatorCommand.msg` | Message fields for two motor commands, two gimbal commands and diagnostics |
+| `px4_bridge_node` | Translates between PX4's messages and the four topics below, and ends a flight in the three stop situations. Never arms, never selects a mode. `motors_enabled:=false` (the default) keeps the motors stopped whatever is commanded |
+| `controller_node` | One control step for every state that arrives; writes the run's CSV |
+| `px4_status` | Prints armed, mode, arming checks, failsafe flags, battery, sticks and aux channels, and whether PX4 has a height estimate. Read-only |
+| `px4_command -p action:=...` | `offboard`, `arm`, `disarm`, `stop`, `reboot`, and `actuator_test` (one output while disarmed: `-p output:=servo1 -p value:=0.5 -p duration_s:=2.0`). Refuses to arm without the transmitter or with the kill switch engaged |
+| `bench_command` | A fixed gimbal angle, a sine, a frequency sweep of one ring or a motor command instead of the controller, for bench tests of the outputs; can record the body rates next to the command |
+| `tilt_check` | The hand-tilt check: says which way the vehicle leans and which way the gimbal answers |
+| `telemetry_stream` | Prints the live state as JSON lines and takes `stop` on its input. The ground station runs it through SSH |
+| `python tools/analysis/hover_audit.py` (laptop) | Reprocesses the first hover's saved CSV/settings and PX4 ULog, replays PID/filter/allocation outputs and writes a figure, JSON and replay CSV under `out/hover_audit/`; no hardware connection |
+| `python tools/analysis/hover_identification.py` (laptop) | Fits direct, coupled and alternative-delay lateral models to saved hover commands; checks held-out segments and independent ring sweeps; writes `out/hover_compare/identification.json` |
+| `python tools/analysis/hover_compare.py` (laptop) | With `--mount-stress`, also runs 156 cases of common-frame and independent-ring direction error, using archived hover settings. Runs the baseline and opt-in experimental controller on those fitted models, with unknown plant bias, limits and delay/noise stresses; writes comparison CSVs, JSON and a Korean figure to `out/hover_compare/`. See [scope and limitations](vehicle/hover_controller_comparison.md); this does not select vehicle gains |
+| `python tools/analysis/hover_verify.py` (laptop) | Independently checks future-state exclusion, the defined initial-snapshot boundary, integration-step sensitivity and identification/replay agreement; writes `out/hover_compare/verification.json` |
+| `python tools/analysis/frame_audit.py` (laptop) | Checks original/converted attitude-rate consistency, archived PX4 board settings and hover servo command/output assignments; writes `out/frame_audit.json`; no hardware contact |
+| `python tools/analysis/gimbal_frame_validation.py` (laptop) | Checks a fixed frame rotation against five single-ring sweeps across frequency and fixture conditions; compares delay assumptions; writes `out/frame_validation/sweeps.json` and `.png`. `--segment-s 2` or `6` checks spectral-window sensitivity |
+| `python tools/analysis/hover_hypotheses.py` (laptop) | Compares fixed-frame, general coupling and long-delay hypotheses using recorded hover commands and held-out tails; obtains the fixed test angle independently from standing sweeps; writes JSON, CSV and PNG under `out/frame_validation/`; see [interpretation limits](vehicle/frame_and_delay_validation.md) |
 
-The following paths are relative to **`src/tvc_control/tvc_control/`**. The repeated name is intentional: the outer folder is the ROS build package; the inner folder is the importable Python package.
+| Topic | Type | Carries |
+|---|---|---|
+| `/tvc/state` | `nav_msgs/Odometry` | The state the controller uses, in this project's frames |
+| `/tvc/autopilot` | `tvc_msgs/AutopilotState` | Armed, Offboard, height valid, sticks, kill switch, battery, how the last flight ended, loop timing |
+| `/tvc/command` | `tvc_msgs/ActuatorCommand` | Gimbal angles and motor commands |
+| `/tvc/debug` | `tvc_msgs/ControlDebug` | The inside of each control step, for logs and the ground station |
+| `/tvc/stop` | `std_msgs/String` | A text ends the flight, with that text as the reason. `landed` is how the controller ends a normal one |
 
-| File | Responsibility |
+Follow [AGENTS.md, rule 4](../AGENTS.md#4-working-rules-set-by-the-team) for actuator motion, arming and the narrowly defined propellers-on exceptions. Switch the transmitter on before arming. During a run, use its existing container for commands.
+
+The ground station can share that container: `python -m ground_station --pi ugrp3-wifi --container RUN_CONTAINER --no-browser`. `--container` requires `--pi` and runs telemetry with `docker exec` instead of starting another Compose container. Omitting `--radio` leaves the serial port free for a separate readback. Reuse an existing GUI instance on port 8770 instead of starting duplicates. The right stick leans the vehicle only above the sequence's integral threshold; a response test on a line at lower thrust asks for it with `pilot_lean_supported:=true` ([FLIGHT_TEST](FLIGHT_TEST.md#restrained-rc-target-response)). `gains:=candidate` selects the unvalidated lateral candidate of `gains.yaml` for one run.
+
+## 6. Settings
+
+All in `src/tvc_control/tvc_control/settings/`. Restart the program after editing; on the Pi, deploy and rebuild.
+
+| File, section | What it holds |
 |---|---|
-| `__init__.py` | Marks the Python package |
-| `__main__.py` | Dispatches the four commands: `sim`, `gui`, `gazebo`, `plot` |
-| `config.py` | Loads YAML and converts settings to controller data |
-| `settings/vehicle.yaml` | Physical values, calibration and simulation assumptions |
-| `settings/gains.yaml` | Active controller gains |
-| `simulation.py` | Python clock, feedback loop, integration and results |
-| `gui.py` | Settings form, run button, plots and CSV export |
-| `plotting.py` | Shared plot layout and CSV reading/writing |
-| `view3d.py` | Mesh loading, visual simplification and motion playback |
-| `control/__init__.py` | Marks the control package |
-| `control/controller.py` | Orders and connects the control loops |
-| `control/types.py` | State, target, mode and actuator-output data structures |
-| `control/params.py` | Parameter/gain data structures and unit conversions |
-| `control/position.py` | Horizontal position/velocity to tilt target |
-| `control/altitude.py` | Altitude/vertical velocity to total thrust |
-| `control/attitude.py` | Quaternion/rate errors to requested moments |
-| `control/pid.py` | PID calculation with integral limiting |
-| `control/allocation.py` | Requested thrust/moments to feasible actuator commands |
-| `control/effectiveness.py` | Motor calibration surface and gimbal calibration maps |
-| `control/mathx.py` | Rotation and quaternion mathematics |
-| `physics/__init__.py` | Marks the physics package |
-| `physics/rigidbody.py` | Translational and rotational equations of motion |
-| `physics/actuators.py` | Gimbal slew/delay, motor response and optional derating |
-| `physics/sensors.py` | Wraps true state as an estimate; no real estimator yet |
-| `physics/battery.py` | Optional bench-fitted battery discharge model |
-| `physics/aero.py` | Optional drag and ground-effect estimates |
-| `ros/__init__.py` | Marks the ROS adapter package |
-| `ros/controller.py` | ROS input/output around the shared controller, plus CSV logging |
-| `ros/gazebo_bridge.py` | Translates controller output to Gazebo plugin commands |
+| `vehicle.yaml: mass_properties`, `geometry` | Pre-repair measurements and assumptions, lever arm and CG compensation switch; see the measurement reports for uncertainty |
+| `vehicle.yaml: gimbal` | Each ring's travel, neutral, calibration, speed and dead time |
+| `vehicle.yaml: thrust_torque_surface`, `motor_dynamics`, `rotors` | The measured two-motor map, motor lag, the battery fit, Gazebo's rotor constants |
+| `vehicle.yaml: sensors` | What PX4 gives the controller, for the simulations: rate, noise, bias, delays, and the barometer's errors. Measured at rest; assumptions otherwise |
+| `vehicle.yaml: ground`, `aero`, `gazebo_model`, `env` | The rehearsal's floor, optional drag and ground effect, the Gazebo stand-in parts, gravity |
+| `gains.yaml` | Gains and command filters, as named profiles. Tested in specific floor/hanging conditions; flight tuning remains unvalidated. `retuned` is the set of 2026-10-11 (candidate with the angle gain at 2). `candidate` is the lateral candidate of the hover comparison, asked for per run |
+| `flight.yaml: stops` | The three situations: tilt limit, link timeout |
+| `flight.yaml: flight` | One flight: who holds the height, the height, the rates, the times |
+| `flight.yaml: control` | Roll hold, level thrust, how far the pilot's stick leans the vehicle |
+| `flight.yaml: setup` | The simulated room: optional safety lines |
+| `px4.yaml` | Project mounting/physical reference and configuration ID, plus outputs, servo pulse limits and kill channel. PX4-backed fields must match `config/px4/tvc_pixhawk6c_v1.17.params`; project-only mounting metadata is not a PX4 parameter |
 
-### Hidden and generated folders
+## 7. Every file
 
-`.git/` is version history, not another program. Keep it. `.devcontainer/` contains the one Linux-environment configuration. The other three dotfiles above are small build/version-control rules.
+| Path | What it is |
+|---|---|
+| `tvc.py` | Runs the simulations from a checkout: `sim`, `gui`, `fly`, `gazebo`, `plot` |
+| `src/tvc_control/tvc_control/control/` | The control law (section 2). Also `mathx.py` quaternions, `pid.py`, `params.py` the vehicle and gain data, `lateral_response.py` the configured static moment map, `effectiveness.py` the motor map's inverse, `types.py` what goes in and out; `experimental.py` holds opt-in offline controller candidates |
+| `.../physics/` | The plant models: `rigidbody.py` the equations of motion, `actuators.py` servo dead time and motor lag, `environment.py` floor, safety line, pushes, `sensors.py` the state as PX4 gives it, `battery.py`, `aero.py` |
+| `.../simulation.py`, `flight_sim.py` | The quick simulation and the flight rehearsal |
+| `.../gui.py`, `view3d.py`, `plotting.py` | The GUI, its CAD view, and the plots and CSV files |
+| `.../config.py` | Reads the settings files |
+| `.../settings/` | Section 6 |
+| `.../ros/` | The programs of section 5, plus `gazebo_bridge.py` (section 4.3), `px4_convert.py` (frames and pulse values, no ROS in it), `sim_start.py` (unpauses Gazebo when the nodes are connected), `lifecycle.py` |
+| `src/tvc_control/launch/` | `vehicle.launch.py`: one run on the Pi with its log folder. `gazebo.launch.py`: one Gazebo simulation |
+| `src/tvc_control/gazebo/` | `generate_model.py`, the world, the mesh |
+| `src/tvc_msgs/msg/` | `ActuatorCommand`, `AutopilotState`, `ControlDebug` |
+| `ground_station/` | `__main__.py` the command line, `sources.py` the Pi, the radio, a replay or a demo, `station.py` serves the page and records (one folder per flight, and the REC button), `web/` the page |
+| `tests/` | `test_control.py` the flight logic, `test_simulation.py` the simulations and every way a flight ends, `test_px4_interface.py` frames, pulses and the hand-tilt geometry, `test_gazebo_model.py`, `test_ground_station.py`, `test_lean_response.py` the push analysis against a vehicle whose answer is known |
+| `tools/pi/` | `deploy.sh` copies the code to the Pi, `fetch_logs.sh` brings run folders back |
+| `tools/px4/` | Over the Pixhawk's USB port or the radio, QGroundControl closed: `px4_mavlink.py` parameters and shell, `px4_log_download.py`, `sik_listen.py`. From QGroundControl's own files: `qgc_log_events.py` (why PX4 refuses to arm), `qgc_params.py` |
+| `tools/sim/` | `run_gazebo_linux.sh`, `run_gazebo_docker.sh`, `px4_sitl.sh`, `px4_sitl_tests.sh`, `sitl_rc.py` (a simulated transmitter), `compare_gazebo_python.py`, and the studies `gain_sweep.py`, `delay_sweep.py`, `products_sweep.py`, `stack_reaction.py` (does the gimbal shake with the motor stack's reaction; `docs/vehicle/gimbal_shake.md`) |
+| `tools/analysis/` | `flight_report.py` summarises a controller log, `loop_delay.py` reads the loop's delay from PX4's log, `gimbal_response.py` turns a `bench_command` sweep into the response from a gimbal ring to the body rate, `lean_response.py` fits the response matrix and each ring's delay from right-stick pushes on a line at thrust and runs the attitude loop on that fit; `hover_audit.py` replays recorded controller outputs; `hover_identification.py` fits empirical lateral plants, `hover_compare.py` compares feedback controller candidates and `hover_verify.py` independently checks initialization, numerical accuracy and future-state exclusion. `frame_audit.py` checks coordinate/command consistency, `gimbal_frame_validation.py` tests fixed frame direction against independent sweeps, and `hover_hypotheses.py` compares frame/coupling/delay explanations with held-out hover predictions |
+| `tools/measure/` | `pendulum_period.py`, `inertia_from_periods.py`: the inertia measurement of `docs/vehicle/inertia_measurement.md` |
+| `config/px4/` | `tvc_pixhawk6c_v1.17.params`: what was written to the Pixhawk |
+| `docker/pi/`, `docker/dev/` | The vehicle's two images (DDS agent; ROS 2 with PX4's messages), and the laptop's ROS and Gazebo image |
+| `docs/` | [Documentation owners](../README.md#documentation), `vehicle/` the measurement reports, `figures/` their figures |
 
-Running tools can create `.venv/` (installed dependencies), `__pycache__/` (Python bytecode), `build/`, `install/`, `log/` (ROS build products), and `out/` (your results). They are ignored by Git and are not authored source. CAD playback caches simplified geometry in the operating system's temporary directory. You do not need to read any of these to understand the controller.
+Not in Git: `out/` (what the simulations write) and `logs/` (`pi/`, `px4/`, `ground/`: records of the real vehicle).
 
-## 7. What results currently establish
+## 8. What the models leave out
 
-The code can simulate attitude recovery, altitude changes and position hold, and produce plots. It does not yet implement a full takeoff/hover/descent/landing state machine, ground-contact control, a physical rig/tether model, or a hardware estimator.
+| Model or assumption | Limit of the evidence |
+|---|---|
+| Quick simulation | Exact state, initially airborne; no lift-off/contact validation |
+| Flight rehearsal | Includes floor, sensor errors and fitted stack/servo reaction. Contact stiffness/friction and several sensor/delay parameters remain assumptions |
+| Gazebo | Shared settings and controller can share an error. Ring masses are placeholders; matching total inertia does not validate moving-stack dynamics |
+| PX4 SITL | Quadrotor dynamics; interface and stop evidence only. Its clock behavior is not the Pi's timing |
+| Mass, CG and thrust geometry | Pre-impact measurements; lateral CG is relative to the foot triangle with assumed pivot alignment. Controller and plant beliefs must be varied independently |
+| Actuators | Props-off command-to-body fits are approximate. Actual loaded ring angle was not logged in the hover; motor transient torque is incompletely identified |
+| Battery and thrust map | Older bench pack about 3S 4200 mAh; the installed pack was reported as 3S 2200 mAh. Voltage-dependent force and torque need validation |
+| Height and noise | At-rest noise and restrained propwash height bias were measured. In-air height error and estimator behavior are not validated |
+| Pilot, drag and safety lines | Chosen simulation models, not proven containment or pilot performance |
 
-Important model limits retained from the investigation:
+The failed hover was substantially worse than the nominal rehearsal. Do not use shared-model agreement or a passing test count as evidence that this gap has closed. [Controller development](CONTROL_DEVELOPMENT.md) defines independent validation and uncertainty testing.
 
-- Python includes the configured motor lag and gimbal delay/slew. Gazebo currently uses different, much faster plugin responses. They share control calculations but are not dynamically identical plants.
-- The optional battery fit is from an older approximately 3S, 4200 mAh bench setup. The proposal specifies a 6S, 6300 mAh pack. Battery sag stays off by default; final hardware needs matching calibration.
-- Aerodynamic values are estimates and default to disabled. The motor/propeller calibration and existing mass/inertia also need checking against the final assembled hardware.
-- The Gazebo model renderer currently uses only the solved base link's vertical position and rounds it. The small configured lateral CG offsets therefore are not reproduced exactly. This cleanup did not retune the physical model.
-- Near saturation, logged requested roll torque can differ slightly from the torque implied by the inverted motor commands. Logs are not proof of actual hardware torque.
-- The short post-cleanup ROS/Gazebo run held altitude and recovered lateral tilt, but retained about 2 degrees of roll error with small oscillations. The smoke run verifies the connected pipeline, not final controller tuning.
-- The analytic model starts with perfect state information. Sensor noise, estimation error, latency and hardware timing are not validated by a clean hover plot.
+## 9. What was taken out, and where it is
 
-## 8. Cleanup and recovery
-
-Removed from the active tree: CAD mass/inertia extraction, CAD parts lists, documentation generators, frozen golden comparisons, duplicate teaching traces, Monte Carlo/scenario runners, standalone GIF recording, the direct non-ROS Gazebo runner, the duplicate ROS analytic route, old gain profiles, CI/editor extras, and the large test suite. Their historical value is preserved in the archive.
-
-The full `TVC Final.stl` replaces the earlier visual mesh. OBJ, MTL and STEP originals remain in Downloads; this runtime only needs the STL. It displays geometry without the OBJ material colours.
-
-Recovery location on this machine: `C:\Users\tae06\CODE\tvc-testbed-cleanup-20260920`.
-
-- `tracked-before.zip`: tracked files before the initial cleanup.
-- `before-minimal-cleanup/`: working-tree snapshot before this larger simplification.
-- `minimal-removed/`: retired files from this pass.
-- `removed/`: earlier retired outputs and tools, including generated user artifacts.
-- `MINIMAL-PLAN.md` and `minimal-validation/`: working notes and check outputs, kept outside the source tree.
-
-No Git commit or push was made by this cleanup. Review the current diff before committing the new structure.
+| When | What | Where |
+|---|---|---|
+| 2026-09-20 | CAD mass extraction, scenario runners, old gain profiles, the large test suite | `C:\Users\tae06\CODE\tvc-testbed-cleanup-20260920` |
+| 2026-10-06 | The literature study (`research_outputs/`, its decks), presentation videos, the documents and settings of the hanging hover test | `C:\Users\tae06\CODE\tvc-testbed-archive-20261005` (its `README.txt` lists the contents). The literature study is also in this repository's Git history |
+| 2026-10-06 | Build products and old simulation outputs (`build/`, `install/`, `log/`, `out/`) | Deleted: all can be made again |

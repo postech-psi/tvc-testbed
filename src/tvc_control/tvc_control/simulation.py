@@ -87,6 +87,9 @@ def simulate(vparams: VehicleParams, gains: ControlGains, cfg: SimConfig):
         altitude_hold=cfg.altitude_hold,
         position_hold=cfg.position_hold,
         tilt_compensation=cfg.tilt_compensation,
+        # Holding position: lean the body by the gimbal trim so the thrust is vertical.
+        # Without position hold the attitude targets stay plain body angles.
+        level_thrust=cfg.position_hold,
     ))
 
     pitch_des = np.deg2rad(cfg.att_pitch_des_deg)
@@ -205,7 +208,8 @@ def _compute_metrics(t_arr, euler_arr, delta_arr, cfg: SimConfig, band=0.02,
     step_size = max(abs(cfg.att_yaw_des_deg - cfg.init_att_yaw_deg), 1e-6)
     # A 2% band on a zero-size step is not a band. When yaw is commanded from
     # 0 to 0, step_size collapses to the 1e-6 floor and any cross-axis coupling
-    # -- which the full inertia tensor now produces, ~0.2 deg of it -- reads as
+    # -- which the full inertia tensor produced with the design products, ~0.2
+    # deg of it -- reads as
     # "never settled" for the whole horizon. Below the angle this vehicle can
     # actually hold, settling is not a meaningful measurement, so an absolute
     # floor applies.

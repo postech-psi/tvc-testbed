@@ -1,0 +1,41 @@
+# PX4 interface settings: manually editable. These must match the Pixhawk parameters;
+# the values and how they were set are recorded in docs/bringup_log.md.
+
+# New physical layout reported 2026-10-10, AFTER the recorded hover.
+# Top view: leg 1 is up; Pixhawk/GPS arrows point down, between legs 2 and 3.
+# Body +x follows that arrow (outer hinge line / inner motor-travel line), +y is
+# image-right, +z up. These are nominal directions; command polarity needs observation.
+configuration_id: post_hover_20261010
+mounting:
+  # Sensor -> body conversion: clockwise from the Pixhawk arrow to body +x.
+  forward_to_body_x_deg: 0.0
+  # Drawing reference only: COUNTER-clockwise from leg 1 to each arrow.
+  # Separate from sensor conversion; do not apply this angle to sensor rates.
+  forward_azimuth_from_leg1_deg: 180.0
+  gps_forward_azimuth_from_leg1_deg: 180.0
+
+# start: the world x axis is the vehicle's heading when the bridge starts, so roll starts at 0.
+# north: the world x axis is PX4's north (needs a trustworthy compass).
+heading_reference: start
+
+# PX4 output functions. Motor 1, 2 are AUX 1, 2; Servo 1, 2 are AUX 5, 6.
+motors:
+  a: 1
+  b: 2
+
+# PWM_AUX_MINn / CENTn / MAXn of each servo output. PX4 maps -1..0 onto min..center and
+# 0..1 onto center..max, so these three numbers define the servo value sent for an angle.
+servos:
+  inner: {servo: 1, pwm_min: 1352, pwm_center: 1524, pwm_max: 1710}
+  outer: {servo: 2, pwm_min: 1413, pwm_center: 1525, pwm_max: 1639}
+
+# RC as PX4 passes it on in manual_control_setpoint.
+# kill_aux: which aux field (1 to 6) carries the kill switch channel, so the Pi sees the
+# switch as well as PX4 does; 0: none. Needs RC_MAP_AUX1 = 6 on the Pixhawk (the same channel
+# as RC_MAP_KILL_SW; written 2026-10-06). Without it PX4 sends no value for aux1: the bridge
+# then reports the switch as not visible, and PX4 alone acts on it.
+# kill_threshold: aux value, -1 to 1, above which the switch counts as engaged. PX4's own
+# threshold RC_KILLSWITCH_TH = 0.75 of the channel range is +0.5 on this scale.
+rc:
+  kill_aux: 1
+  kill_threshold: 0.5

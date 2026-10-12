@@ -1,0 +1,30 @@
+# Vehicle services on the Raspberry Pi 5. Run from this directory on the Pi.
+#   docker compose up -d agent        start the PX4 <-> ROS 2 bridge (also restarts at boot)
+#   docker compose run --rm ros       shell with ROS 2, px4_msgs and this repo mounted
+name: tvc
+
+# Host networking and IPC so DDS discovery and shared memory work between containers.
+x-common: &common
+  network_mode: host
+  ipc: host
+  environment:
+    ROS_DOMAIN_ID: "0"
+
+services:
+  agent:
+    <<: *common
+    build: {context: ., target: agent}
+    image: tvc-agent:px4-1.17
+    devices: ["/dev/ttyAMA0:/dev/ttyAMA0"]
+    restart: unless-stopped
+
+  ros:
+    <<: *common
+    build: {context: ., target: ros}
+    image: tvc-ros:jazzy-px4-1.17
+    volumes:
+      - ../..:/workspace
+      - ${HOME}/tvc-logs:/logs
+    stdin_open: true
+    tty: true
+    profiles: ["manual"]

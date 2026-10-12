@@ -1,18 +1,19 @@
 """Optional estimated drag and ground effect; these parameters are not measured."""
-import numpy as np
+import math
 
 
 def drag_force_inertial(v_inertial, cd, ref_area, rho):
-    """Quadratic drag opposing the inertial velocity, in newtons (inertial frame).
+    """Quadratic drag opposing the inertial velocity, in newtons (inertial frame), as a tuple.
 
-    Returns a zero vector at rest or when any coefficient is non-positive, so an
+    Returns zeros at rest or when any coefficient is non-positive, so an
     unconfigured aero block contributes nothing.
     """
-    v = np.asarray(v_inertial, dtype=float)
-    speed = float(np.linalg.norm(v))
+    vx, vy, vz = v_inertial
+    speed = math.sqrt(vx * vx + vy * vy + vz * vz)
     if speed == 0.0 or cd <= 0.0 or ref_area <= 0.0 or rho <= 0.0:
-        return np.zeros(3)
-    return -0.5 * rho * cd * ref_area * speed * v
+        return (0.0, 0.0, 0.0)
+    k = -0.5 * rho * cd * ref_area * speed
+    return (k * vx, k * vy, k * vz)
 
 
 def ground_effect_factor(z, rotor_radius):

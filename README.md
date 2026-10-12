@@ -1,62 +1,47 @@
-# TVC simulation
+# TVC testbed
 
-This project simulates an electric vehicle with two counter-rotating propellers and a two-axis thrust-vectoring gimbal. It is the simulation foundation for the POSTECH UGRP demonstrator, with a future **Raspberry Pi 5 + Pixhawk 6C** hardware system.
+A reusable electric thrust-vector-control demonstrator for POSTECH UGRP 2026, team 3. Two counter-rotating propellers provide thrust; a two-axis gimbal steers it. Python control loops run on a Raspberry Pi through stock PX4 v1.17.0 on a Pixhawk 6C.
 
-**Start with the GUI.** It uses the same controller and physics as the terminal command. The default run recovers from a small tilt while holding 2 m altitude and horizontal position.
+**Start with the [current state and next actions](docs/bringup_log.md#current-state).** Hardware test permission never carries from an earlier session. Working rules are in [AGENTS.md](AGENTS.md).
 
-## Run on Windows
+## Documentation
 
-From this folder, using Python 3.10 or newer:
-
-```powershell
-python -m venv .venv
-.venv\Scripts\python -m pip install -r requirements.txt
-.venv\Scripts\python tvc.py gui
-```
-
-For terminal operation, use that same Python executable:
-
-```powershell
-.venv\Scripts\python tvc.py sim
-.venv\Scripts\python tvc.py sim --duration 10 --altitude 2.5
-.venv\Scripts\python tvc.py plot out/simulation.csv out/flight.png
-```
-
-`sim` saves `out/simulation.csv` and `out/simulation.png`. Runs with the same output prefix replace those files; use `--output out/my-run` to keep a separate run. The GUI has Run, Reset, Save CSV, and Play CAD motion buttons. Its plot toolbar saves images. GUI edits last for that session.
-
-## Run Gazebo through ROS
-
-Use the Linux devcontainer, or a Linux environment with ROS 2 Jazzy and Gazebo Harmonic. In VS Code, choose **Dev Containers: Reopen in Container** with Docker Desktop running. Build once in the container:
-
-The Dockerfile installs NumPy, SciPy, Matplotlib, and PyYAML through Ubuntu packages alongside ROS. The pip setup above is for your Windows virtual environment.
-
-```bash
-source /opt/ros/jazzy/setup.bash
-colcon build --symlink-install
-source install/setup.bash
-python3 tvc.py gazebo --headless
-```
-
-Stop with Ctrl+C, then run `python3 tvc.py plot out/gazebo.csv`. On Linux with a working graphical display, omit `--headless` for the Gazebo window. The Windows container does not configure display forwarding; the Python GUI runs directly on Windows.
-
-Run `source install/setup.bash` in each new ROS terminal. Rebuild after changing package files or adding modules. Gazebo constructs its model from the current settings at launch; there is no CAD-inertia generation step.
-
-## Where to look
-
-| I want to… | Open this |
+| Need | Read |
 |---|---|
-| Change mass, inertia, gimbal or motor values | [Vehicle settings](src/tvc_control/tvc_control/settings/vehicle.yaml) |
-| Tune the controller | [Controller gains](src/tvc_control/tvc_control/settings/gains.yaml) |
-| Understand a simulation step | [simulation.py](src/tvc_control/tvc_control/simulation.py) |
-| Follow the control calculations | [controller.py](src/tvc_control/tvc_control/control/controller.py) |
-| Understand ROS, Pixhawk, and every remaining file | [The guide](docs/GUIDE.md) |
+| Current readiness, open work, lessons and dated session history | [Bring-up log](docs/bringup_log.md) |
+| Assessment of our iteration process, low-pass filters and trim | [Controller development](docs/CONTROL_DEVELOPMENT.md) |
+| Test progression, acceptance criteria, run card and records | [Flight test plan](docs/FLIGHT_TEST.md) |
+| Architecture, frames, simulations, commands and file map | [Software guide](docs/GUIDE.md) |
+| Hardware access and team rules | [AGENTS.md](AGENTS.md) |
+| Measurement and experiment evidence | [Vehicle reports](docs/bringup_log.md#evidence-index) |
 
-The final CAD mesh is **appearance only**. Existing mass/inertia values and bench calibrations were retained; they are not automatically measurements of the final hardware. This currently demonstrates attitude/hover control, not a completed takeoff–descent–landing sequence or a hardware flight controller.
+Each subject has one owner above. Reports describe the configuration actually tested; settings files describe what the software currently loads. A dated success on a restraint is not a flight qualification.
 
-## Small check
+## Without hardware
+
+From the repository root:
 
 ```bash
-python -m unittest discover -s tests
+python -m pip install -r requirements.txt
+python -m pytest tests -q
+python tvc.py fly --pilot
+python tvc.py gui
+python -m ground_station --demo
 ```
 
-Only three short checks remain. Historical tools, extensive tests, reports, and previous layouts were saved outside this repo at `C:\Users\tae06\CODE\tvc-testbed-cleanup-20260920`. See the guide for recovery details.
+The rehearsal models a vehicle and a pilot. Its output is a prediction, not a validated flight envelope. See the [model limitations](docs/GUIDE.md#8-what-the-models-leave-out) before interpreting a successful run.
+
+## Repository layout
+
+| Path | Purpose |
+|---|---|
+| `src/tvc_control/tvc_control/control/` | Control law, allocation, flight sequence and stops; independent of ROS |
+| `src/tvc_control/tvc_control/physics/` | Plant and sensor models |
+| `src/tvc_control/tvc_control/ros/` | Vehicle and simulation ROS programs |
+| `src/tvc_control/tvc_control/settings/` | Vehicle data, gains, flight and PX4 interface settings |
+| `ground_station/` | Laptop display and recordings |
+| `tools/`, `tests/`, `config/`, `docker/` | Tools, checks, firmware parameter record and runtimes |
+| `docs/` | Maintained documentation and dated reports |
+| `out/`, `logs/` | Generated studies and vehicle records; excluded from Git |
+
+The Pi deployment is a copy, not a Git checkout. Deployment and hardware commands are documented in [AGENTS.md](AGENTS.md#5-how-to-reach-the-hardware) and the [run procedure](docs/FLIGHT_TEST.md#5-running-a-test). Commit or push only when the team asks.

@@ -3,11 +3,16 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 .venv/
+.pytest_cache/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# colcon products, when someone builds in the repository itself
 build/
 install/
 log/
+
+# What the programs write: simulation results, and the records of the real vehicle
 out/
-.DS_Store
-Thumbs.db
-.vscode/
-.pytest_cache/
+logs/

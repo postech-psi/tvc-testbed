@@ -21,17 +21,26 @@ class GimbalActuator:
     The delay is modeled as a FIFO of commands rather than a filter, because
     that is what a serial servo bus actually does -- the command sits in a
     queue, then executes in full.
+
+    RESONANCE (natural_hz, damping per ring) -- the servo carries the motor
+    stack, over 300 g, and answers like a mass on a spring: it overshoots and
+    rings near 10 to 12 Hz. Where a ring has a natural_hz, the delayed command
+    drives that second-order response and the slew limit caps its speed. With
+    natural_hz zero the ring moves at the slew limit straight to the command.
+    `accel` is each ring's angular acceleration over the last step, which the
+    rigid body needs for the stack's reaction on the body.
     """
 
     def __init__(self, params: VehicleParams):
         self.p = params
-        self.delta = np.zeros(2)   # current [delta1, delta2], rad
-        self._pending = []         # command FIFO, oldest first
+        self.reset()
 
     def reset(self):
-        """Return the servo to centre and empty the command FIFO."""
-        self.delta = np.zeros(2)
-        self._pending = []
+        """Return the servo to centre, at rest, and empty the command FIFO."""
+        self.delta = np.zeros(2)   # current [delta1, delta2], rad
+        self.rate = np.zeros(2)    # rad/s
+        self.accel = np.zeros(2)   # rad/s^2
+        self._pending = []         # command FIFO, oldest first
 
     def update(self, delta_cmd, dt):
         """Commanded deflection -> ACHIEVED deflection after deadtime and slew."""
@@ -53,9 +62,21 @@ class GimbalActuator:
             target = self.delta.copy()
 
         # gnc hands out plain tuples now; the plant is where they become arrays.
-        max_step = np.asarray(self.p.delta_rate_max, dtype=float) * dt
-        step = np.clip(target - self.delta, -max_step, max_step)
-        self.delta = self.delta + step
+        if not dt > 0:
+            return self.delta.copy()
+        rate_max = np.asarray(self.p.delta_rate_max, dtype=float)
+        wn = 2.0 * np.pi * np.asarray(self.p.delta_natural_hz, dtype=float)
+        zeta = np.asarray(self.p.delta_damping, dtype=float)
+        direct = (target - self.delta) / dt
+        # Mass on a spring, speed first and then angle (stable for wn * dt well under 1).
+        sprung = self.rate + (wn * wn * (target - self.delta) - 2.0 * zeta * wn * self.rate) * dt
+        rate = np.clip(np.where(wn > 0.0, sprung, direct), -rate_max, rate_max)
+        delta = np.clip(self.delta + rate * dt, self.p.delta_min, self.p.delta_max)
+        rate = (delta - self.delta) / dt            # a ring on its stop has stopped
+        # Only a sprung ring has an acceleration worth the name: a ring that jumps to its
+        # command at the slew limit would kick the body with an impulse nobody measured.
+        self.accel = np.where(wn > 0.0, (rate - self.rate) / dt, 0.0)
+        self.delta, self.rate = delta, rate
         return self.delta.copy()
 
 
@@ -161,3 +182,34 @@ class ActuatorChain:
             self.battery.update(self.current_per_n * T, dt)
             T = self.battery.derate(T)
         return delta, T, tau_p
+
+
+class FixedStepActuators:
+    """An ActuatorChain driven by a clock that does not tick at a fixed rate.
+
+    The chain's gimbal dead time is a FIFO counted in steps (round(deadtime / dt)), so it is
+    only the intended delay if dt is the same on every call. A ROS timer on simulated time
+    does not promise that: the executor can be late and then fire twice in a row. This class
+    keeps the chain on a fixed step and owes it the simulated time that has passed, so the
+    Gazebo path applies the same delay and lag as the Python simulation whatever the jitter.
+    The command is held (zero-order hold) between calls.
+    """
+
+    def __init__(self, chain: ActuatorChain, step_s):
+        if not step_s > 0.0:
+            raise ValueError("step_s must be positive")
+        self.chain = chain
+        self.step_s = float(step_s)
+        self._owed = 0.0
+        self._last = None
+
+    def advance(self, elapsed_s, delta_cmd, T_cmd, tau_p_cmd):
+        """Move simulated time on by elapsed_s -> (achieved delta, thrust, tau_P)."""
+        self._owed += max(0.0, float(elapsed_s))
+        n = int(self._owed / self.step_s + 1e-9)
+        if self._last is None:
+            n = max(n, 1)               # the chain starts settled on the first command
+        for _ in range(n):
+            self._last = self.chain.update(delta_cmd, T_cmd, tau_p_cmd, self.step_s)
+        self._owed = max(0.0, self._owed - n * self.step_s)
+        return self._last

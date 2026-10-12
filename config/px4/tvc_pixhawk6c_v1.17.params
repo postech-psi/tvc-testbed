@@ -1,0 +1,79 @@
+# TVC vehicle settings on top of PX4 v1.17.0, Pixhawk 6C, airframe 4001 (Generic Quadcopter).
+# Record of what was written to the Pixhawk on 2026-10-03; see docs/bringup_log.md.
+# QGroundControl parameter-file layout (Parameters > Tools > Load from file); loading it
+# from QGroundControl has not been tested. Sensor and RC calibration are not included.
+#
+# Vehicle-Id Component-Id Name Value Type   (type 6 = int32, 9 = float)
+1	1	CA_ROTOR_COUNT	2	6
+1	1	CA_ROTOR0_PX	0.0	9
+1	1	CA_ROTOR0_PY	0.0	9
+1	1	CA_ROTOR0_KM	0.05	9
+1	1	CA_ROTOR1_PX	0.0	9
+1	1	CA_ROTOR1_PY	0.0	9
+1	1	CA_ROTOR1_KM	-0.05	9
+1	1	PWM_AUX_FUNC1	101	6
+1	1	PWM_AUX_FUNC2	102	6
+1	1	PWM_AUX_FUNC3	0	6
+1	1	PWM_AUX_FUNC4	0	6
+1	1	PWM_AUX_TIM1	333	6
+1	1	PWM_AUX_FUNC5	201	6
+1	1	PWM_AUX_MIN5	1352	6
+1	1	PWM_AUX_CENT5	1524	6
+1	1	PWM_AUX_MAX5	1710	6
+1	1	PWM_AUX_DIS5	1524	6
+1	1	PWM_AUX_FUNC6	202	6
+1	1	PWM_AUX_MIN6	1413	6
+1	1	PWM_AUX_CENT6	1525	6
+1	1	PWM_AUX_MAX6	1639	6
+1	1	PWM_AUX_DIS6	1525	6
+1	1	NAV_RCL_ACT	6	6
+1	1	COM_OBL_RC_ACT	7	6
+1	1	COM_OF_LOSS_T	0.5	9
+1	1	RC_MAP_KILL_SW	6	6
+1	1	RC_MAP_OFFB_SW	7	6
+1	1	BAT1_N_CELLS	3	6
+# Holybro PM07 nominal scaling; written/read back 2026-10-03 after negative readings.
+# 18.182 nominal until 2026-10-06; then calibrated by the team in QGroundControl against a meter.
+1	1	BAT1_V_DIV	18.69622	9
+1	1	BAT1_A_PER_V	36.364	9
+# Read back over USB 2026-10-11 01:28. 4.05 and 3.6 (PX4's LiPo defaults) were written on
+# 2026-10-03; when they and the capacity changed is not in the log (QGroundControl's cache of
+# 2026-10-07 00:27 already had these values).
+1	1	BAT1_V_CHARGED	4.2	9
+1	1	BAT1_V_EMPTY	3.5	9
+1	1	BAT1_CAPACITY	2200	9
+# Current-sensor offset, written 2026-10-11 01:48 (was 0). From one charge: 827 mAh returned
+# against about 2030 mAh counted in 1.6 h. Not checked against a current meter; scale unchanged.
+1	1	BAT_V_OFFS_CURR	0.019	9
+1	1	SDLOG_MODE	1	6
+1	1	MAV_1_CONFIG	0	6
+1	1	UXRCE_DDS_CFG	102	6
+1	1	SER_TEL2_BAUD	921600	6
+#
+# Written 2026-10-06 (docs/bringup_log.md, evening section).
+# No compass in the arming checks or in the estimator: the two compasses disagreed by 73 to
+# 124 degrees and blocked arming; the bridge takes its heading reference at start.
+1	1	SYS_HAS_MAG	0	6
+1	1	EKF2_MAG_TYPE	5	6
+# The kill switch channel also passed to the Pi as aux1 (settings/px4.yaml, rc.kill_aux).
+1	1	RC_MAP_AUX1	6	6
+# Default log set plus the high-rate bit: every sample of attitude, rates and actuator
+# setpoints, for tuning and tools/analysis/loop_delay.py.
+1	1	SDLOG_PROFILE	17	6
+# TX12 channel order as measured: 1 roll, 2 pitch, 3 throttle, 4 yaw (was pitch 3, throttle 2).
+# The throttle channel's trim is its minimum, the pitch channel's its centre.
+1	1	RC_MAP_PITCH	2	6
+1	1	RC_MAP_THROTTLE	3	6
+1	1	RC2_TRIM	1494	9
+1	1	RC3_TRIM	983	9
+# A GPS module is connected. Indoors it has no fix; a fix arriving in flight would start GPS
+# fusion and move the height estimate. No GPS in the estimator, barometer as height reference.
+# INDOOR setting. Outdoors the team wants GPS (2026-10-06): set EKF2_GPS_CTRL back to 7 there,
+# and sort out the compass first (docs/bringup_log.md, open item 42).
+1	1	EKF2_GPS_CTRL	0	6
+1	1	EKF2_HGT_REF	0	6
+# Level horizon, 2026-10-10 rebuilt mounting: team checked two perpendicular directions
+# with a level, then commander calibrate level completed; parameters read back.
+# Before: X=2.606395, Y=-1.017472 deg. Restart persistence still pending.
+1	1	SENS_BOARD_X_OFF	0.997231	9
+1	1	SENS_BOARD_Y_OFF	-0.311755	9
