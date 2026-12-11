@@ -16,10 +16,12 @@ export const WINDOW_S = 30;
 const PAD_LEFT = 44, PAD_RIGHT = 8, PAD_TOP = 6, PAD_BOTTOM = 18;
 
 export class StripChart {
-  constructor(parent, { title, unit, series, digits = 2, minSpan = 0.1 }) {
+  constructor(parent, { title, unit, series, digits = 2, minSpan = 0.1, clock = null, maxGap = Infinity }) {
     this.series = series;
     this.digits = digits;
     this.unit = unit;
+    this.clock = clock;            // live receiver charts advance even after the link stops
+    this.maxGap = maxGap;
     this.minSpan = minSpan;        // the y-range never shrinks below this, so
     this.times = [];               // sensor noise is not blown up to full height
     this.values = series.map(() => []);
@@ -85,11 +87,15 @@ export class StripChart {
     this.times.push(t);
     values = values.map(v => (v === null || v === undefined ? NaN : v));
     values.forEach((v, i) => this.values[i].push(v));
+    this._trim(t);
+    values.forEach((v, i) => { this.latest[i].textContent = v === v ? v.toFixed(this.digits) : '--'; });
+  }
+
+  _trim(t) {
     while (this.times.length && this.times[0] < t - WINDOW_S) {
       this.times.shift();
       this.values.forEach(a => a.shift());
     }
-    values.forEach((v, i) => { this.latest[i].textContent = v === v ? v.toFixed(this.digits) : '--'; });
   }
 
   clear() {
@@ -99,6 +105,14 @@ export class StripChart {
   }
 
   draw() {
+    const newest = this.times.at(-1);
+    const tEnd = this.clock ? this.clock() : newest ?? 0;
+    if (this.clock) {
+      this._trim(tEnd);
+      if (newest === undefined || tEnd - newest >= this.maxGap) {
+        this.latest.forEach(el => { el.textContent = '--'; });
+      }
+    }
     this.root.querySelectorAll('.legend i').forEach(key => {
       key.style.background = colors.series[+key.dataset.series];
     });
@@ -114,8 +128,7 @@ export class StripChart {
     const step = niceStep((hi - lo) / 3);
     lo = Math.floor(lo / step) * step;
     hi = Math.ceil(hi / step) * step;
-
-    const tEnd = this.times.length ? this.times[this.times.length - 1] : 0;
+    if (this.clock) lo = Math.max(0, lo);    // satellite counts and accuracies are nonnegative
     const X = t => x1 - (tEnd - t) / WINDOW_S * (x1 - x0);
     const Y = v => y1 - (v - lo) / (hi - lo) * (y1 - y0);
 
@@ -144,20 +157,24 @@ export class StripChart {
     g.lineWidth = 2;
     g.lineJoin = g.lineCap = 'round';
     this.values.forEach((a, i) => {
-      if (a.length < 2) return;
       g.strokeStyle = colors.series[i];
       g.beginPath();
       let pen = false;
       for (let k = 0; k < a.length; k++) {
         if (a[k] !== a[k]) { pen = false; continue; }      // a gap
         const x = X(this.times[k]), y = Y(a[k]);
-        if (pen) g.lineTo(x, y); else g.moveTo(x, y);
+        if (pen && this.times[k] - this.times[k - 1] < this.maxGap) g.lineTo(x, y);
+        else {
+          g.moveTo(x, y);
+          if (this.clock) g.lineTo(x + 0.01, y);   // the round cap shows isolated samples
+        }
         pen = true;
       }
       g.stroke();
     });
 
     if (this.hoverX !== null && this.times.length) this._drawHover(g, X, Y, y0, y1, w, tEnd);
+    else this.tooltip.hidden = true;
   }
 
   _drawHover(g, X, Y, y0, y1, w, tEnd) {

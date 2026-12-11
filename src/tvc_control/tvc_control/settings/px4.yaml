@@ -5,7 +5,7 @@
 # Top view: leg 1 is up; Pixhawk/GPS arrows point down, between legs 2 and 3.
 # Body +x follows that arrow (outer hinge line / inner motor-travel line), +y is
 # image-right, +z up. These are nominal directions; command polarity needs observation.
-configuration_id: post_hover_20261010
+configuration_id: inner_travel_20261115
 mounting:
   # Sensor -> body conversion: clockwise from the Pixhawk arrow to body +x.
   forward_to_body_x_deg: 0.0
@@ -14,19 +14,41 @@ mounting:
   forward_azimuth_from_leg1_deg: 180.0
   gps_forward_azimuth_from_leg1_deg: 180.0
 
-# start: the world x axis is the vehicle's heading when the bridge starts, so roll starts at 0.
+# start: the world x axis is the initial heading, refreshed disarmed after compass alignment.
 # north: the world x axis is PX4's north (needs a trustworthy compass).
 heading_reference: start
 
-# PX4 output functions. Motor 1, 2 are AUX 1, 2; Servo 1, 2 are AUX 5, 6.
+# Written/read back after reboot on 2026-11-06 (height settings 2026-11-29); not a
+# calibration certificate.
+# These document PX4 configuration; the bridge never writes parameters.
+estimator:
+  SYS_HAS_MAG: 1
+  EKF2_MAG_TYPE: 0
+  EKF2_GPS_CTRL: 7             # lat/lon, altitude, 3D velocity
+  EKF2_HGT_REF: 0              # barometer is the long-term height reference
+  EKF2_BARO_CTRL: 1            # barometer still aids height
+  SENS_IMU_MODE: 1           # sensor hub selects IMU; single EKF and DDS flags agree
+  SENS_MAG_MODE: 1           # sensor hub selects magnetometer
+  EKF2_MULTI_IMU: 0
+  EKF2_MULTI_MAG: 0
+
+# A is the characterized upper rotor, B the characterized lower rotor.
+# Individual checks on 2026-11-15 observed Motor 1 (AUX 1) driving upper A and
+# Motor 2 (AUX 2) driving lower B. The November 3 routing belongs to those runs.
+# Servo 1, 2 are AUX 5, 6.
 motors:
   a: 1
   b: 2
 
+# Ground-station ARM readiness, checked again on the Pi at the instant of sending.
+arming:
+  max_throttle: 0.05
+  state_timeout_s: 0.5
+
 # PWM_AUX_MINn / CENTn / MAXn of each servo output. PX4 maps -1..0 onto min..center and
 # 0..1 onto center..max, so these three numbers define the servo value sent for an angle.
 servos:
-  inner: {servo: 1, pwm_min: 1352, pwm_center: 1524, pwm_max: 1710}
+  inner: {servo: 1, pwm_min: 1352, pwm_center: 1524, pwm_max: 2000}
   outer: {servo: 2, pwm_min: 1413, pwm_center: 1525, pwm_max: 1639}
 
 # RC as PX4 passes it on in manual_control_setpoint.

@@ -1,0 +1,80 @@
+{
+  "date_kst": "2026-11-04",
+  "scope": "Team-selected November U119 and U113, with four core historical flights. Full camera durations are replayed; highlights are navigation points, never clip boundaries.",
+  "time_basis": "Original camera presentation seconds; existing reviewed offsets map to first-arm-relative log seconds.",
+  "highlights": [
+    {
+      "id": "plus_return",
+      "ulog_id": 119,
+      "title": "작은 반동으로 돌아온 장면",
+      "category": "대표 복귀",
+      "video_start_s": 95.5,
+      "video_end_s": 101.5,
+      "poster_s": 97.6,
+      "event_id": "U119-powered_neutral-5-20",
+      "metric_kind": "return",
+      "reason": "상단·줄 외란과 해제 뒤 직립을 통과하고 첫 반대편 봉우리가 작게 나타납니다. 영상과 기울기·각속도·짐벌 명령을 함께 보기 좋은 대표 장면입니다.",
+      "context": "처음 손·줄 입력과 가까이 남은 손, 뒤의 재접근을 함께 보세요. 선택 복귀의 반동 수치는 복귀 방향에 투영한 값입니다.",
+      "recommendation": "발표의 대표 복귀 장면",
+      "markers": [
+        {
+          "video_s": 97.2,
+          "label": "손·줄 외란 뒤 해제 부근",
+          "kind": "visual"
+        },
+        {
+          "video_s": 99.2,
+          "label": "손이 다시 가까워짐",
+          "kind": "visual"
+        }
+      ]
+    },
+    {
+      "id": "stick_tracking",
+      "ulog_id": 113,
+      "title": "스틱 입력과 자세 반응",
+      "category": "입력 추종",
+      "video_start_s": 24.5,
+      "video_end_s": 37.5,
+      "poster_s": 31.5,
+      "metric_kind": "tracking",
+      "reason": "조종기 입력이 여러 번 바뀌고 중립으로 돌아오는 동안의 자세와 짐벌 명령을 볼 수 있습니다. 기록된 직접 손·줄 조작 구간보다 앞선 장면입니다.",
+      "context": "현재 실제 입력 최대값은 5° 설정입니다. 조종입력 그래프는 목표 각도 대신 원본 정규화 스틱 값으로 표시합니다.",
+      "recommendation": "라이브 플롯 재생에 가장 알맞은 입력 구간",
+      "markers": []
+    }
+  ],
+  "presentation_selection": [
+    {
+      "video": "IMG_3865.MP4",
+      "run": "U119",
+      "reason": "Team selected the small-rebound example; retain the full 144.3517 s recording."
+    },
+    {
+      "video": "IMG_3859.MP4",
+      "run": "U113",
+      "reason": "Team selected stick tracking; retain the full 62.083333 s recording."
+    },
+    {
+      "video": "KakaoTalk_20261011_041645072.mp4",
+      "run": "R9",
+      "reason": "Core sustained attitude/recovery reference with the team-reported slack safety line."
+    },
+    {
+      "video": "KakaoTalk_20261011_034129245.mp4",
+      "run": "R6b",
+      "reason": "Core large-rebound comparison with R9; retain the entire disturbed recovery record."
+    },
+    {
+      "video": "KakaoTalk_20261011_040245478.mp4",
+      "run": "R7",
+      "reason": "Earlier fast-gain flight with two meaningful powered rises."
+    },
+    {
+      "video": "KakaoTalk_20261011_043059880.mp4",
+      "run": "R11",
+      "reason": "Distinct full power-collapse evidence; one camera, not duplicate views."
+    }
+  ],
+  "presentation_only": "Hide other short, setup, repeated-camera and lower-priority presentation entries. Preserve every original and the complete analysis catalog; do not filter experimental statistics by presentation selection."
+}

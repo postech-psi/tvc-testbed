@@ -123,9 +123,9 @@ class ExperimentalControl(unittest.TestCase):
             self.assertEqual(self.step(ctrl, (-0.1, 0.2, 0.3)),
                              self.step(fresh, (-0.1, 0.2, 0.3)))
 
-    def test_only_the_candidate_gain_profile_runs_this_loop_on_the_vehicle(self):
+    def test_only_bounded_integral_profiles_run_this_loop_on_the_vehicle(self):
         params = load_vehicle_params()
-        default, candidate = load_gains(), load_gains("candidate")
+        default, candidate = load_gains(), load_gains("retuned")
         self.assertIs(type(TvcController(params, default).attitude), AttitudeController)
         chosen = TvcController(params, candidate).attitude
         self.assertIsInstance(chosen, ExperimentalAttitudeController)
@@ -142,6 +142,25 @@ class ExperimentalControl(unittest.TestCase):
         for limit in (-1.0, math.inf, (1.0,), (1.0, math.nan)):
             with self.assertRaises(ValueError):
                 self.candidate(limit=limit)
+
+    def test_fast_plus_bound_retains_allocation_antiwindup_and_unwind(self):
+        gains = load_gains('fast_plus')
+        ctrl = TvcController(load_vehicle_params(), gains).attitude
+        self.assertEqual(ctrl.integral_limit_rad_s2, (3.0, 3.0))
+        # A sustained rate error demands more than the actual rings can supply.
+        # The configured profile must still stop outward integration and allow
+        # an opposite error to unwind, including its unchanged output low-pass.
+        for _ in range(100):
+            ctrl.update(UPRIGHT, (-1.0, 0.0, 0.0), 0.0, 0.0, 10.36, .01,
+                        roll_hold=False)
+            self.assertLessEqual(abs(ctrl.lateral_integral_rad_s2[0]), 3.0)
+        self.assertTrue(ctrl.last_alloc.gimbal_saturated)
+        self.assertTrue(ctrl.last_integral_inhibited[0])
+        before = ctrl.lateral_integral_rad_s2[0]
+        ctrl.update(UPRIGHT, (1.0, 0.0, 0.0), 0.0, 0.0, 10.36, .01,
+                    roll_hold=False)
+        self.assertFalse(ctrl.last_integral_inhibited[0])
+        self.assertLess(ctrl.lateral_integral_rad_s2[0], before)
 
     def test_moment_response_maps_allocator_request_back_to_body_demand(self):
         angle, strength = math.radians(30.0), 0.8

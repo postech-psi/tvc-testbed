@@ -1,0 +1,261 @@
+{
+  "checked_on": "2026-11-10",
+  "scope": "Focused extension across information, nonlinear/adaptive control, predictive optimization, guidance, and learning computation. Not an exhaustive systematic review. No production edits, no simulations, no hardware, no author-code execution.",
+  "related_prior_audit": "learning_sources.json",
+  "source_count": 21,
+  "query_ledger": [
+    {
+      "cluster": "Data-dependent SOCP",
+      "queries": [
+        "\"data-driven\" \"predictive control\" \"second-order cone\" uncertainty parameter covariance",
+        "\"model predictive control\" \"ellipsoidal\" \"parametric uncertainty\" \"second order cone\"",
+        "\"Stochastic Data-Driven Predictive Control\" \"Identified Multi-Step Predictors\""
+      ],
+      "followup": "Read primary 2312.02758,2409.10405,2407.17277,2312.14788 and official author repositories"
+    },
+    {
+      "cluster": "Hidden actuation and delay",
+      "queries": [
+        "\"actuator\" \"unmeasured\" \"second-order cone\" control",
+        "\"delay\" \"identifiability\" \"predictive control\" \"output\" uncertainty",
+        "quadrotor active disturbance rejection control observer actuator dynamics delay experiment paper official"
+      ],
+      "followup": "Read 2611.00841 and2610.39126; older2011 closed-loop uncertain-delay ARX-OBF publisher abstract inspected only, not used for numerical claim"
+    },
+    {
+      "cluster": "Geometry and exact platform",
+      "queries": [
+        "\"thrust vector\" \"output feedback\" \"uncertainty\" \"predictive\"",
+        "thrust vector control reduced attitude control point transformation adaptive electric rocket servo backstepping",
+        "\"Simha\" \"Raha\" \"thrust\" \"Geometric\" control",
+        "\"Modeling, Control, and Hardware Development of a Thrust-Vector Coaxial UAV\""
+      ],
+      "followup": "QuadRocket full prior audit; primary IISc poster; exact coaxial-gimbal ISA2024 publisher; ERAU thesis abstract"
+    },
+    {
+      "cluster": "Adaptive/robust alternatives",
+      "queries": [
+        "quadrotor L1 adaptive control geometric controller L1Quad official code disturbance paper",
+        "geometric reduced attitude thrust vector control control point zero dynamics rocket nonlinear inversion stabilization experimental paper"
+      ],
+      "followup": "L1Quad method, assumptions, official controller source; prior composite/concurrent/Neural-Fly audits linked"
+    },
+    {
+      "cluster": "Nonlinear numerical methods",
+      "queries": [
+        "acados modular open source framework fast embedded optimal control real time iteration paper official",
+        "ALTRO augmented lagrangian trajectory optimization official paper github robotics 2019"
+      ],
+      "followup": "AS-RTI/zoRO methods and caveats; ALTRO author paper+algorithm documentation; officialacadosfeaturegallery"
+    },
+    {
+      "cluster": "Learned optimization",
+      "queries": [
+        "learning model predictive control warm start constraint prediction active set official code robotics paper",
+        "learning convex optimization warm starting guarantees active set prediction MPC robotics primal dual residual official code"
+      ],
+      "followup": "TransformerMPC primary method/code statement; Automatica2021 memory warm-start publisher lead only, not a reproduced method"
+    },
+    {
+      "cluster": "Planning/residual/tuning",
+      "queries": [
+        "Faessler Franchi Scaramuzza differential flatness quadrotor rotor drag accurate tracking 2018 github",
+        "data driven MPC quadrotor Gaussian process residual dynamics Torrente Kaufmann Foehn Scaramuzza 2021 github",
+        "model predictive path integral control quadrotor onboard dynamics delay official github paper",
+        "safe optimization multiple constraints quadrotor SafeOpt 2021 06019 github"
+      ],
+      "followup": "Primaryflatness,GP-MPC,MPPIUAV,SafeOpt-MC"
+    }
+  ],
+  "sources": [
+    {
+      "id": "balim_multistep",
+      "title": "Stochastic Data-Driven Predictive Control: Chance-Constraint Satisfaction with Identified Multi-step Predictors",
+      "url": "https://arxiv.org/html/2409.10405",
+      "read_scope": "Method equations 7–23, Assumption 1, numerical setup/timing, conclusion read",
+      "implementation": "https://github.com/haldunbalim/MultistepPredictors",
+      "code_status": "Official README/reproduction commands and MIT repository license verified; no execution",
+      "limits": "Gaussian finite-data approximation; open-loop chance result, not receding-horizon proof; server timing"
+    },
+    {
+      "id": "balim_d2pc",
+      "title": "From Data to Predictive Control: A Framework for Stochastic Linear Systems with Output Measurements",
+      "url": "https://arxiv.org/html/2407.17277",
+      "read_scope": "Introduction; uncertainty/output-feedback structure; Corollary 6.3 and equations 42–47 read",
+      "implementation": "https://github.com/haldunbalim/D2PC",
+      "code_status": "Official README lists EM, uncertainty, output-feedback synthesis and offline/online modules; MIT; no execution",
+      "limits": "Asymptotic uncertainty, structured stochastic LTI model, validated parameter set; offline SDP plus online SOCP"
+    },
+    {
+      "id": "yin_stochastic",
+      "title": "Stochastic Data-Driven Predictive Control: Regularization, Estimation, and Constraint Tightening",
+      "url": "https://arxiv.org/html/2312.02758",
+      "read_scope": "Prediction/covariance and tightening Corollary 11, algorithm and numerical comparison read",
+      "implementation": null,
+      "code_status": "No executable source verified in this extension",
+      "limits": "Conservative SOC surrogate, known noise assumptions; tuning-free penalty is not general safety"
+    },
+    {
+      "id": "chiuso_fce",
+      "title": "Harnessing Uncertainty for a Separation Principle in Direct Data-Driven Predictive Control",
+      "url": "https://arxiv.org/html/2312.14788",
+      "read_scope": "Theorem 1/Eq27 reread; prior official implementation audit reused",
+      "implementation": "https://github.com/marcofabris92/a-separation-principle-in-d3pc",
+      "code_status": "Prior pinned source audit in learning_sources.json; no new execution",
+      "limits": "Mean plus variance of affine predictor stays quadratic; author constrained-code caveat retained"
+    },
+    {
+      "id": "dinh_delay",
+      "title": "Robust Data-Driven Output Feedback for Systems With Unknown Input Delays",
+      "url": "https://arxiv.org/html/2611.00841",
+      "read_scope": "Abstract/introduction; Theorem 3, equation19, limitations/rank condition and Corollary2 read",
+      "implementation": null,
+      "code_status": "No official code verified",
+      "limits": "31Oct2026 preprint; SISO known order, fixed unknown delay, energy-bounded equation error; not switching-delay certificate"
+    },
+    {
+      "id": "l1quad",
+      "title": "L1Quad: L1 Adaptive Augmentation of Geometric Control for Agile Quadrotors With Performance Guarantees",
+      "url": "https://arxiv.org/html/2302.07208",
+      "read_scope": "Uncertainty model, Algorithm1, Assumptions1–2, performance analysis and limitations read",
+      "implementation": "https://github.com/sigma-pi/L1Quad",
+      "code_status": "Official README and mode_adaptive.cpp source read; not executed",
+      "limits": "Matched-only compensation; accurate noise-free-state assumption in theory; actual quadrotor flight evidence distinct"
+    },
+    {
+      "id": "aa_adrc",
+      "title": "Actuator-Aware Observer Inputs for Cascade ADRC of Quadrotors Under Rotor Lag, Measurement Delay and Sensor Noise",
+      "url": "https://arxiv.org/html/2610.39126",
+      "read_scope": "SectionsIV-A/B/C, actuator alignment equations, ablations, lag mismatch and evidence scope read",
+      "implementation": "https://github.com/Quang61123/actuator-aware-cascade-adrc",
+      "code_status": "Paper-linked author repository identified; code contents not inspected or run",
+      "limits": "29Oct2026 preprint, simulations and PX4 SITL, first-order rotor model; nominal budgets not robust guarantees"
+    },
+    {
+      "id": "chih_coaxial",
+      "title": "Dynamics modeling and nonlinear attitude controller design for a rocket-type unmanned aerial vehicle",
+      "url": "https://doi.org/10.1016/j.isatra.2024.06.029",
+      "read_scope": "Publisher abstract/highlights and bibliographic record only",
+      "implementation": null,
+      "code_status": "No official source located",
+      "limits": "ISA152(2024)15–27; coaxial gimbal, LMI-PID and LM allocation; publisher describes numerical validation"
+    },
+    {
+      "id": "north_coaxial",
+      "title": "Modeling, Control, and Hardware Development of a Thrust-Vector Coaxial UAV",
+      "url": "https://commons.erau.edu/edt/764/",
+      "read_scope": "Primary thesis repository abstract only",
+      "implementation": null,
+      "code_status": "No source inspection",
+      "limits": "2023 masters thesis; hardware flight validation distinct from linear-controller simulation"
+    },
+    {
+      "id": "quadrocket",
+      "title": "QuadRocket: An Aerial Robotic Testbed for Adaptive Thrust-Vector Control of Rocket-Like Vehicles",
+      "url": "https://arxiv.org/html/2607.02474",
+      "read_scope": "Prior full method/control-point/dynamic-surface/experiment audit reused; current primary abstract and citation reread",
+      "implementation": null,
+      "code_status": "No official executable source verified",
+      "limits": "Accepted TAES2026; actuator is a quadrotor, both orientations in mocap; not hidden servo actuator"
+    },
+    {
+      "id": "simha_poster",
+      "title": "Geometric Tracking Control of Axis-Symmetric, Thrust-Vectored Rigid Bodies on SE(3)",
+      "url": "https://eecs.iisc.ac.in/EECS2017/slides_posters/EECS_2017_paper_40.pdf",
+      "read_scope": "Primary IISc 2017 poster equations, abstract and Huygens control-point read",
+      "implementation": null,
+      "code_status": "No source verified",
+      "limits": "Poster/simulation-level lead; not asserted as a peer-reviewed journal result or hardware proof"
+    },
+    {
+      "id": "as_rti",
+      "title": "Advanced-Step Real-Time Iterations with Four Levels – New Error Bounds and Fast Implementation in acados",
+      "url": "https://arxiv.org/html/2403.07101",
+      "read_scope": "Method overview, Assumptions2–4/local convergence, numerical timing structure read",
+      "implementation": "https://github.com/acados/acados",
+      "code_status": "Official feature documentation and repository README read; source not executed",
+      "limits": "Local nonlinear SQP; preparation and feedback jointly count; no TVC runtime measurement"
+    },
+    {
+      "id": "acados",
+      "title": "acados: a modular open-source framework for fast embedded optimal control",
+      "url": "https://arxiv.org/abs/1910.13753",
+      "read_scope": "Author abstract, repository and official examples/features read",
+      "implementation": "https://github.com/acados/acados",
+      "code_status": "BSD2-Clause documented; compiled-C structure/HPIPM options verified via official docs",
+      "limits": "Solver platform, not a novel control law or general global-optimality result"
+    },
+    {
+      "id": "zoro",
+      "title": "Efficient Zero-Order Robust Optimization for Real-Time Model Predictive Control with acados",
+      "url": "https://arxiv.org/html/2311.04557",
+      "read_scope": "SectionsII–IV uncertainty/backoff update, local convergence and RTI implementation read",
+      "implementation": "https://github.com/acados/acados",
+      "code_status": "Official package/framework confirmed; no execution",
+      "limits": "Suboptimal feasible limit with assumptions; one RTI step does not inherit converged feasibility"
+    },
+    {
+      "id": "altro",
+      "title": "ALTRO: A Fast Solver for Constrained Trajectory Optimization",
+      "url": "https://thowell.github.io/documents/altro_iros.pdf",
+      "read_scope": "Author paper method/introduction plus full algorithm overview docs read",
+      "implementation": "https://github.com/RoboticExplorationLab/Altro.jl",
+      "code_status": "Official README/documentation read; no execution",
+      "limits": "iLQR+augmented Lagrangian+active-set polishing; nonlinear/local; original optimization benchmarks"
+    },
+    {
+      "id": "faessler_flatness",
+      "title": "Differential Flatness of Quadrotor Dynamics Subject to Rotor Drag for Accurate Tracking of High-Speed Trajectories",
+      "url": "https://rpg.ifi.uzh.ch/docs/RAL18_Faessler.pdf",
+      "read_scope": "Author paper abstract, model/feedforward description, primary code link and experimental scope read",
+      "implementation": "https://github.com/uzh-rpg/rpg_quadrotor_control",
+      "code_status": "Author-linked repository; no code execution",
+      "limits": "Quadrotor position/heading flatness not automatically applicable to coupled TVC rings"
+    },
+    {
+      "id": "torrente_gp",
+      "title": "Data-Driven MPC for Quadrotors",
+      "url": "https://arxiv.org/html/2102.05773",
+      "read_scope": "Primary model/residual motivation and physical experimental scope read; official README read",
+      "implementation": "https://github.com/uzh-rpg/data_driven_mpc",
+      "code_status": "Official GPL3 repository and acados dependency verified; no execution",
+      "limits": "High-speed aerodynamic residual; near-hover latent servo history requires different features/labels"
+    },
+    {
+      "id": "transformer_mpc",
+      "title": "TransformerMPC: Accelerating Model Predictive Control via Transformers",
+      "url": "https://arxiv.org/html/2409.09266",
+      "read_scope": "Method/active-constraint removal, offline verification, claimed numerical scope and code statement read",
+      "implementation": "https://transformer-mpc.github.io/",
+      "code_status": "Project Code link points to author profile; executable official code not verified; paper says later release",
+      "limits": "Warm start can improve time, not converged control optimum; offline finite verification is not universal new-flight guarantee"
+    },
+    {
+      "id": "mppi_uav",
+      "title": "Model Predictive Path Integral Control for Agile Unmanned Aerial Vehicles",
+      "url": "https://arxiv.org/html/2407.09812",
+      "read_scope": "Primary architecture, GPU/onboard claim and simulation/real flight scope read",
+      "implementation": null,
+      "code_status": "No official source verified in this extension",
+      "limits": "IROS2024 physical GPU-onboard evidence; not Pi CPU or convex/global solution"
+    },
+    {
+      "id": "safeopt_mc",
+      "title": "Bayesian optimization with safety constraints: safe and automatic parameter tuning in robotics",
+      "url": "https://doi.org/10.1007/s10994-021-06019-1",
+      "read_scope": "Original algorithm motivation, Section4 assumptions and physical experimental context read",
+      "implementation": "https://github.com/befelix/SafeOpt",
+      "code_status": "Primary article links Python implementation; no execution",
+      "limits": "Initial safe set, RKHS/GP calibration, subGaussian noise assumptions; gain optimizer not unrestricted hardware authorization"
+    },
+    {
+      "id": "lunar_scp",
+      "title": "Online Modeling and Sequential Convex Programming for Lunar Landing Trajectory Optimization",
+      "url": "https://arxiv.org/html/2607.02750",
+      "read_scope": "Abstract, dynamics/equations and method scope read; root audited lossless-relaxation assumptions",
+      "implementation": null,
+      "code_status": "No official executable source verified",
+      "limits": "July2026 preprint; RLS/EMA+SOCP already proposed; point-mass direction relaxation not delayed coupled TVC theorem"
+    }
+  ]
+}

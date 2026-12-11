@@ -1,0 +1,23 @@
+# Laptop ground station run choices. The launch saves the effective arguments on the Pi.
+connection:
+  discovery_hostname: 2026ugrp3.local
+  candidate_aliases: [ugrp3-hotspot, ugrp3-wifi]
+gains: [fast_plus, sim_tuned, pi_eso_delay]
+attitude_controllers:
+  pi: PI
+  pi_eso: PI + six-channel ESO
+  lqr_eso: Full LQR + six-channel ESO
+  lqr_eso_adaptive: Full LQR + ESO + adaptive residual
+presets:
+  bench:
+    label: Props-off bench
+    motors_enabled: false
+    motor_limit: 0.2
+    vertical: stick
+    pilot_lean_supported: false
+  pilot:
+    label: Pilot throttle, overhead safety line
+    motors_enabled: true
+    motor_limit: 1.0              # no motor cap below full range (2026-11-29, team)
+    vertical: stick
+    pilot_lean_supported: true

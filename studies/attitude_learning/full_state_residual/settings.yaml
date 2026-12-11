@@ -1,0 +1,28 @@
+# Common research limits. Output/PWM/travel limits come from the existing
+# vehicle settings and the three safeguards in the allocator.
+physics_step_s: 0.002
+transfer_s: 1.0
+secondary_washout_s: 3.0
+ring_trust_deg: [1.1, 1.1]
+motor_trust: [0.035, 0.035]
+residual_limit: [0.65, 0.65, 0.85, 3.0, 3.0, 4.0]
+# World x, y, z acceleration, then body-z angular acceleration.
+secondary_weights: [0.22, 0.22, 1.0, 0.20]
+regularization: 0.012
+lateral_tolerance_rad_s2: 0.06
+extra_families:
+  - name: heavier_low_voltage
+    force_n: 0.45
+    voltage_v: 10.50
+    mass_shift_kg: 0.05
+    inertia_scale: 1.10
+    thrust_scale: 0.94
+    motor_lag_scale: 1.35
+    directions_deg: [0, 180]
+  - name: combined_force_and_torque
+    force_n: 0.45
+    vertical_force_n: -0.50
+    axial_torque_nm: 0.014
+    torque_scale: 0.84
+    voltage_v: 11.15
+    directions_deg: [90, 270]

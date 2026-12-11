@@ -9,10 +9,12 @@ A reusable electric thrust-vector-control demonstrator for POSTECH UGRP 2026, te
 | Need | Read |
 |---|---|
 | Current readiness, open work, lessons and dated session history | [Bring-up log](docs/bringup_log.md) |
+| Watch the actual experiments, identify each clip and replay synchronized traces | [Visual experiment review: film, illustrated report and atlas](docs/vehicle/visual_experiment_review_20261028.md) |
 | Assessment of our iteration process, low-pass filters and trim | [Controller development](docs/CONTROL_DEVELOPMENT.md) |
 | Test progression, acceptance criteria, run card and records | [Flight test plan](docs/FLIGHT_TEST.md) |
 | Architecture, frames, simulations, commands and file map | [Software guide](docs/GUIDE.md) |
 | Hardware access and team rules | [AGENTS.md](AGENTS.md) |
+| Full data inventory, successful October 11 flight intervals, videos and missing records | [Research archive](docs/vehicle/research_archive_20261011.md) |
 | Measurement and experiment evidence | [Vehicle reports](docs/bringup_log.md#evidence-index) |
 
 Each subject has one owner above. Reports describe the configuration actually tested; settings files describe what the software currently loads. A dated success on a restraint is not a flight qualification.
@@ -30,6 +32,16 @@ python -m ground_station --demo
 ```
 
 The rehearsal models a vehicle and a pilot. Its output is a prediction, not a validated flight envelope. See the [model limitations](docs/GUIDE.md#8-what-the-models-leave-out) before interpreting a successful run.
+
+## Connect to the vehicle
+
+For field use, join the Pi's **`ugrp3`** Wi-Fi hotspot on the laptop. The Pi uses fixed address **`10.42.0.1`**, independent of school Wi-Fi or its changing DHCP address. Then start the local station, with QGroundControl closed for the radio:
+
+```bash
+python -m ground_station --pi ugrp3-hotspot --radio COM4
+```
+
+The station's display, controls and recordings do not need internet. If the Pi hotspot is the laptop's only network link, internet and the cloud assistant are unavailable until a separate internet link is provided. Campus Wi-Fi remains a manually selected backup through `ugrp3-wifi`. Check the connection and follow the [hardware access and run rules](AGENTS.md#5-how-to-reach-the-hardware) before starting a run; connecting does not start or arm the vehicle.
 
 ## Repository layout
 

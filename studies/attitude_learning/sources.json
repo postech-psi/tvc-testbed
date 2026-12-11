@@ -1,0 +1,112 @@
+{
+  "review_date_local": "2026-11-07",
+  "scope": "Primary-source fact check and offline design rationale; no hardware verification or production changes",
+  "sources": [
+    {
+      "id": "smeur_2016_attitude",
+      "title": "Adaptive Incremental Nonlinear Dynamic Inversion for Attitude Control of Micro Air Vehicles",
+      "authors": ["Ewoud J. J. Smeur", "Qiping Chu", "Guido C. H. E. de Croon"],
+      "year": 2016,
+      "publication": "Journal of Guidance, Control, and Dynamics 39(3), 450–461",
+      "doi": "10.2514/1.G001490",
+      "url": "https://research.tudelft.nl/en/publications/adaptive-incremental-nonlinear-dynamic-inversion-for-attitude-con-2/",
+      "primary": true,
+      "checked": "Author-institution metadata and abstract; official PDF retrieval failed. No claim of full-text inspection.",
+      "supports": ["Angular-acceleration based attitude INDI", "Control-effectiveness and delay treatment"],
+      "do_not_conflate_with": "AIAA conference DOI 10.2514/6.2016-1390"
+    },
+    {
+      "id": "cyclone_2019_v2",
+      "title": "Incremental Control and Guidance of Hybrid Aircraft Applied to a Tailsitter UAV",
+      "authors": ["E. J. J. Smeur", "M. Bronz", "G. C. H. E. de Croon"],
+      "version": "arXiv:1802.00714v2, 2019-09-25",
+      "doi": "10.2514/1.G004520",
+      "url": "https://arxiv.org/html/1802.00714v2",
+      "primary": true,
+      "checked": ["Section 2.2, equations 1–3", "Section 7"],
+      "supports": ["First-order command-to-actuator-state model with servo rate limit", "Matched filtering of acceleration and actuator baseline", "Effectiveness and actuator dynamics still needed"]
+    },
+    {
+      "id": "lindi_2026_v2",
+      "title": "Learned Incremental Nonlinear Dynamic Inversion for Quadrotors with and without Slung Payloads",
+      "authors": ["Eckart Cobo-Briesewitz", "Khaled Wahba", "Wolfgang Hönig"],
+      "version": "arXiv:2503.09441v2, 2026-04-14",
+      "url": "https://arxiv.org/html/2503.09441v2",
+      "primary": true,
+      "checked": ["Sections 3.1, 4.3, 5.4.1, 6", "Table 1"],
+      "supports": ["RPM-free inference but RPM used for successful teacher training", "18.27 versus 7.52 cm is circle-position INDI-PWM versus Lee comparison", "Offline spline targets are separate from inference inputs"],
+      "limitation": "A specific implementation's RPM result is not a universal impossibility theorem for model-based actuator-state INDI"
+    },
+    {
+      "id": "neural_fly_2022",
+      "title": "Neural-Fly Enables Rapid Learning for Agile Flight in Strong Winds",
+      "publication": "Science Robotics 7(66), eabm6597 (2022)",
+      "doi": "10.1126/scirobotics.abm6597",
+      "version_read": "arXiv:2205.06908v2, 2024-04-11",
+      "url": "https://arxiv.org/html/2205.06908v2",
+      "primary": true,
+      "checked": ["Results: UAV Design and Data Collection", "Materials and Methods: representation and architecture"],
+      "supports": ["Six conditions times two minutes; 50 Hz and 36000 points", "Offline representation plus online low-dimensional coefficients", "50 Hz outer position loop over PX4 attitude controller", "Previous PWM input"],
+      "limitation": "Does not validate direct TVC attitude control or establish that twelve minutes suffice for this vehicle"
+    },
+    {
+      "id": "pidnet_2026_preprint",
+      "title": "Robust PIDNet Control of a Dual-Actuator Thrust Vectoring Platform",
+      "version": "arXiv:2607.27793v1, 2026-07-30",
+      "url": "https://arxiv.org/html/2607.27793v1",
+      "metadata_url": "https://arxiv.org/abs/2607.27793",
+      "primary": true,
+      "checked": ["Abstract", "Section 5.1–5.5", "arXiv publication metadata"],
+      "journal_publication_status": "Unverified; no journal reference/related journal DOI in inspected arXiv record",
+      "supports": ["Encoder-equipped linear actuators, 500 Hz, 2-DOF rig", "RBF adaptation from actuator displacement errors", "Reported ITNE improvement is not free-flight recovery validation"]
+    },
+    {
+      "id": "actuator_space_dob_2026",
+      "title": "Data-Driven Disturbance-Observer-Based Actuator-Space Control of a Dual-Axis Thrust-Vectoring Platform",
+      "publication": "Applied Sciences 16(16), 8330 (2026)",
+      "doi": "10.3390/app16168330",
+      "url": "https://www.mdpi.com/2076-3417/16/16/8330",
+      "primary": true,
+      "checked": "Publisher-indexed metadata and abstract; direct page returned HTTP 429",
+      "limitation": "Different title/method from PIDNet; not evidence of PIDNet journal publication"
+    },
+    {
+      "id": "px4_117_angular_message",
+      "version": "PX4-Autopilot v1.17.0",
+      "url": "https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/msg/versioned/VehicleAngularVelocity.msg",
+      "raw_url": "https://raw.githubusercontent.com/PX4/PX4-Autopilot/v1.17.0/msg/versioned/VehicleAngularVelocity.msg",
+      "primary": true,
+      "supports": ["FRD angular rate and acceleration units", "timestamp_sample"]
+    },
+    {
+      "id": "px4_117_gyro_derivative",
+      "version": "PX4-Autopilot v1.17.0",
+      "url": "https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/modules/sensors/vehicle_angular_velocity/VehicleAngularVelocity.cpp#L705",
+      "raw_url": "https://raw.githubusercontent.com/PX4/PX4-Autopilot/v1.17.0/src/modules/sensors/vehicle_angular_velocity/VehicleAngularVelocity.cpp",
+      "primary": true,
+      "checked": "FilterAngularAcceleration and CalibrateAndPublish",
+      "supports": ["Causal gyro differencing and acceleration low-pass filter", "FRD rotation and derivative publication"]
+    },
+    {
+      "id": "px4_117_dds_topics",
+      "version": "PX4-Autopilot v1.17.0",
+      "url": "https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/modules/uxrce_dds_client/dds_topics.yaml#L52",
+      "raw_url": "https://raw.githubusercontent.com/PX4/PX4-Autopilot/v1.17.0/src/modules/uxrce_dds_client/dds_topics.yaml",
+      "primary": true,
+      "supports": ["vehicle_angular_velocity publication commented out in default build list"],
+      "limitation": "Source configuration inspection, not live vehicle topic readback"
+    }
+  ],
+  "local_sources_read_only": [
+    "src/tvc_control/tvc_control/physics/rigidbody.py",
+    "src/tvc_control/tvc_control/control/mathx.py",
+    "src/tvc_control/tvc_control/ros/px4_bridge.py",
+    "src/tvc_control/tvc_control/ros/px4_convert.py"
+  ],
+  "interpretation_boundaries": [
+    "A residual estimate is not an independently measured disturbance or actual actuator angle",
+    "Causal processing is not proof of causal physical identification",
+    "Synthetic held-out evaluation is not validation on real hardware",
+    "Voltage compensation remains deferred; all recommendations here are offline"
+  ]
+}

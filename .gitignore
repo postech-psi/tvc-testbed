@@ -16,3 +16,6 @@ log/
 # What the programs write: simulation results, and the records of the real vehicle
 out/
 logs/
+
+# Field imagery prepared from the operator's local georeferenced basemap.
+/ground_station/web/local_map/

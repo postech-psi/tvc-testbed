@@ -307,7 +307,8 @@ class GimbalAxisMap:
     """
 
     def __init__(self, gain_deg_per_us, neutral_pwm, min_deg, max_deg,
-                 rate_max_deg=180.0, natural_hz=0.0, damping=1.0, reaction_inertia=0.0):
+                 rate_max_deg=180.0, natural_hz=0.0, damping=1.0, reaction_inertia=0.0,
+                 high_pwm_extension=None):
         self.gain = float(gain_deg_per_us)
         self.neutral = float(neutral_pwm)
         self.min_deg = float(min_deg)
@@ -316,14 +317,36 @@ class GimbalAxisMap:
         self.natural_hz = float(natural_hz)
         self.damping = float(damping)
         self.reaction_inertia = float(reaction_inertia)
+        self.high_pwm_extension = None
+        if high_pwm_extension is not None:
+            # (start_pwm, end_pwm, end_deg): a straight line from the main calibration at
+            # start_pwm to the angle measured at end_pwm. Calibration only; min_deg/max_deg
+            # stay the commanded travel and may be narrower (inner, 2026-12-04).
+            start_pwm, end_pwm, end_deg = map(float, high_pwm_extension)
+            start_deg = self.gain * (start_pwm - self.neutral)
+            if not (math.isfinite(end_pwm) and math.isfinite(end_deg)
+                    and self.neutral < start_pwm < end_pwm
+                    and (end_deg - start_deg) * self.gain > 0.0):
+                raise ValueError('High-PWM extension must continue the calibrated servo direction')
+            slope = (end_deg - start_deg) / (end_pwm - start_pwm)
+            self.high_pwm_extension = (start_pwm, start_deg, slope)
 
     def pwm_to_deg(self, pwm):
         """This ring's PWM in microseconds -> deflection in degrees."""
+        if self.high_pwm_extension is not None:
+            start_pwm, start_deg, slope = self.high_pwm_extension
+            if pwm > start_pwm:
+                return start_deg + slope * (pwm - start_pwm)
         return self.gain * (pwm - self.neutral)
 
     def deg_to_pwm(self, deg):
         """Deflection in degrees -> PWM microseconds, clamped to this ring's travel."""
-        return self.neutral + self.clamp_deg(deg) / self.gain
+        deg = self.clamp_deg(deg)
+        if self.high_pwm_extension is not None:
+            start_pwm, start_deg, slope = self.high_pwm_extension
+            if (deg - start_deg) * slope > 0.0:
+                return start_pwm + (deg - start_deg) / slope
+        return self.neutral + deg / self.gain
 
     def clamp_deg(self, deg):
         """Clamp a deflection to this ring's own measured travel."""

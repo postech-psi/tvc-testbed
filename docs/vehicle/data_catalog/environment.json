@@ -1,0 +1,33 @@
+{
+  "audit_date_kst": "2026-10-15",
+  "python": "3.13.14",
+  "packages": {
+    "numpy": "2.4.3",
+    "PyYAML": "6.0.3",
+    "pyulog": "1.2.3",
+    "av": "18.1.0",
+    "Pillow": "12.2.0",
+    "matplotlib": "3.10.8",
+    "pytest": "9.1.1",
+    "scipy": "1.17.1"
+  },
+  "repository_base_commit": "5a16b15461dd311125e67dda904c5fee13c77d5a",
+  "note": "Audit implementation includes uncommitted changes; this is not the historical flight runtime.",
+  "source_sha256": {
+    "tools/analysis/archive_audit.py": "b50cdd4060f4a6e5e6600e21c61d6bbb23936c538ea38b8aeab1f18ea94971dd",
+    "tools/analysis/video_catalog.py": "689e66a93ecb7dc5ff4efc73312d9073626305274807a71b9b5c6a3023ac7708",
+    "tools/analysis/session_20261011.py": "94cbc581673b9a0b9b58bb9bc3a67ee7b7e74494f758ca84b14f7615f3f974c0",
+    "tests/test_archive_audit.py": "3e8af3140be06282add44299c9954d798e9115fc19811265a5606dbf0c6b51c2",
+    "tools/analysis/ulog_coverage.py": "280b062c2f13f7ad2d2578f522ad5f1f97e52794f5fb725fea643b882f4da086",
+    "tests/test_ulog_coverage.py": "4bec6f5a5c853ecf63f76ff4c044f71323e49b1f29501b5c255538f8441db74e",
+    "tools/analysis/flight_evidence.py": "fb0b3002949511cfc55eacac06caaeca556d20b541ea909a9a9184f77361445a",
+    "tools/analysis/verify_cleanup.py": "89658c13016655ce0914e791f6947738dd0044018a4a6c7f1368f30ba6e9c07d",
+    "tests/test_flight_evidence.py": "7b8fc0bb79bfe21a74d858396bfb948f27769c4429c8d7ef2ea22b6adfb98d9e",
+    "tools/analysis/flight_report.py": "98de2a0ea4415a0d761f6c7819444b45c2373cc7c0b02de0b0c6383dc3d72ff4",
+    "tools/analysis/lean_response.py": "cb21e77220870d6f602fb068fca28cbe0aa52b5856d10c999ffb2af98815b4de",
+    "src/tvc_control/tvc_control/control/allocation.py": "2148524c43c2995067a7ddbe492683c2c31524d7af0923a5a692979358dd4e5a",
+    "src/tvc_control/tvc_control/control/mathx.py": "4ca6efac87c063682048c451571b6a01e978367644d0e66b947b41a370ff7ca2",
+    "src/tvc_control/tvc_control/config.py": "d0b94752c49ebe0e64b641a58d87e4e84eb7e34f7eb6c2d76eba8c5def32af1b"
+  },
+  "followup": "Pi/video gain and censored recovery analysis, blocked coupling validation, and cleanup re-verification; 2026-10-15 KST. No hardware changes."
+}

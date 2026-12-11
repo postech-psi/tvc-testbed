@@ -25,10 +25,11 @@ from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 
 RECORDED = [
-    "/tvc/state", "/tvc/command", "/tvc/debug", "/tvc/autopilot", "/tvc/stop",
+    "/tvc/state", "/tvc/command", "/tvc/debug", "/tvc/autopilot", "/tvc/stop", "/tvc/position_hold", "/tvc/altitude_hold", "/tvc/position_test", "/tvc/landing", "/tvc/operator_result",
     "/fmu/out/vehicle_status_v1", "/fmu/out/failsafe_flags", "/fmu/out/battery_status_v1",
     "/fmu/out/manual_control_setpoint", "/fmu/out/vehicle_attitude", "/fmu/out/sensor_combined",
     "/fmu/out/vehicle_local_position_v1",
+    "/fmu/out/vehicle_gps_position",
     "/fmu/out/timesync_status", "/fmu/out/vehicle_command_ack", "/fmu/out/estimator_status_flags",
     "/fmu/in/actuator_motors", "/fmu/in/actuator_servos", "/fmu/in/offboard_control_mode",
     "/fmu/in/vehicle_command", "/rosout",
@@ -42,7 +43,8 @@ ARGUMENTS = {
     "height_m": ("-1.0", "height above the floor; negative: settings/flight.yaml"),
     "hold_s": ("-1.0", "seconds at height before landing; negative: settings/flight.yaml"),
     "thrust_fraction": ("-1.0", "fraction: thrust as a fraction of weight; negative: settings/flight.yaml"),
-    "gains": ("", "gain profile of settings/gains.yaml; empty: the file's default"),
+    "gains": ("", "gain profile from settings/gains.yaml (default: fast_plus for PI, sim_tuned otherwise)"),
+    "attitude_controller": ("pi", "pi, pi_eso, lqr, lqr_eso, lqr_eso_fixed, lqr_eso_adaptive, or indi"),
     "pilot_lean_supported": ("", "true: the right stick leans the vehicle at low thrust too; empty: settings/flight.yaml"),
     "pilot_lean_deg": ("-1.0", "lean at full right stick; negative: settings/flight.yaml"),
     "record": ("true", "false skips the rosbag"),
@@ -51,6 +53,17 @@ ARGUMENTS = {
 
 def setup(context):
     value = {name: LaunchConfiguration(name).perform(context) for name in ARGUMENTS}
+    from tvc_control.control.attitude_candidates import CONTROLLER_NAMES
+    from tvc_control.config import load_gains
+
+    method = value['attitude_controller']
+    if method not in CONTROLLER_NAMES:
+        raise ValueError('Unknown attitude controller %r' % method)
+    value['gains'] = value['gains'] or ('fast_plus' if method == 'pi' else 'sim_tuned')
+    if method != 'pi' and load_gains(value['gains']).i_accel_limit is None:
+        raise ValueError('Selected attitude controller requires a bounded lateral gain profile')
+    motors_enabled = value["motors_enabled"].lower() == "true"
+    motor_limit = float(value["motor_limit"])
     stamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
     folder = Path(value["logs"]) / ("%s_%s" % (stamp, value["run"]))
     folder.mkdir(parents=True, exist_ok=True)
@@ -71,8 +84,7 @@ def setup(context):
         encoding="utf-8")
 
     bridge = Node(package="tvc_control", executable="px4_bridge_node", output="screen",
-                  parameters=[{"motors_enabled": value["motors_enabled"].lower() == "true",
-                               "motor_limit": float(value["motor_limit"])}])
+                  parameters=[{"motors_enabled": motors_enabled, "motor_limit": motor_limit}])
     controller = Node(package="tvc_control", executable="controller_node", output="screen",
                       parameters=[{"task": "flight",
                                    "vertical": value["vertical"],
@@ -80,6 +92,9 @@ def setup(context):
                                    "hold_s": float(value["hold_s"]),
                                    "thrust_fraction": float(value["thrust_fraction"]),
                                    "gain_profile": value["gains"],
+                                   "attitude_controller": method,
+                                   "motors_enabled": motors_enabled,
+                                   "motor_limit": motor_limit,
                                    "pilot_lean_supported": value["pilot_lean_supported"],
                                    "pilot_lean_deg": float(value["pilot_lean_deg"]),
                                    "log_path": str(folder / "controller.csv")}])

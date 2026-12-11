@@ -46,25 +46,8 @@ profiles:
       kp_pos: 0.1
       kd_pos: 0.2
       max_tilt_deg: 8.0
-  # The lateral candidate of the 2026-10-10 hover comparison (docs/vehicle/hover_controller_comparison.md):
-  # stiffer loops, and an integral whose contribution is bounded to i_accel_limit [rad/s^2] and
-  # which may unwind while the gimbal is on a limit (control/experimental.py). In that comparison
-  # it recovered in the models with a short actuator delay and failed in every long-delay one.
-  # Not flight-validated. Asked for per run: vehicle.launch.py gains:=candidate. Roll, altitude
-  # and position are the default profile's.
-  candidate:
-    attitude:
-      kp_angle: 3.0
-      kp_rate: 6.0
-      ki_rate: 4.8
-      kd_rate: 0.0
-      i_limit: 50.0             # unused with i_accel_limit
-      i_accel_limit: 2.0
-      command_lowpass_hz: 3.5
-    roll: *roll
-    altitude: *altitude
-    position: *position
-  # The candidate with the angle gain taken back from 3 to 2, 2026-10-11. In R6b (candidate, on
+  # The 2026-10-10 `candidate` profile (3/6/4.8, 3.5 Hz, i_accel_limit 2; removed 2026-11-29)
+  # with the angle gain taken back from 3 to 2, 2026-10-11. In R6b (candidate, on
   # the top line near the weight) a hand push of 12 degrees swung back 11 degrees past upright with
   # a ring on its limit, and the swing took 3 to 4 s to die. A plant with the rings at 0.75 and
   # 0.9 of the model (the braking seen with a ring on its limit) and 65 ms of delay reproduces
@@ -84,20 +67,55 @@ profiles:
     roll: *roll
     altitude: *altitude
     position: *position
-  # More rate gain and a wider low-pass than `retuned`, for a faster and better damped answer,
-  # 2026-10-11. On the plant that reproduces R6b it settles a push on the line in 2.4 s where
-  # `retuned` takes 5.0 s, and a free knock in 1.7 s without overshoot. Its gain at 12 Hz is 3.1,
-  # against 1.7 for `retuned` and 7.0 for the set that shook the gimbal on 10-06; the model does
-  # not reproduce that shake, so only the vehicle can say whether this set has it. Try it on the
-  # line at half thrust first. Never run on the vehicle.
-  fast:
+  # 2026-11-04: team's requested next trial after the replacement-motor data/model review.
+  # Both P gains are 12.5% above the flown `fast` profile (2/8/4.8, 5 Hz; removed 2026-11-29);
+  # I, D, limits and filters otherwise unchanged.
+  # Small-command tracking candidate with a rebound/noise tradeoff, not flight-qualified.
+  # Evidence: docs/vehicle/model_update_and_next_gain_20261104.md.
+  # 2026-11-06: lateral I contribution bound 2 -> 3 rad/s^2 for the GPS trial.
+  # Observed steady error plus bounded I implies about 2.8 rad/s^2 bias demand.
+  # P/I/D gains and filters stay unchanged; allocator limits/anti-windup remain active.
+  fast_plus:
     attitude:
-      kp_angle: 2.0
-      kp_rate: 8.0
+      kp_angle: 2.25
+      kp_rate: 9.0
       ki_rate: 4.8
       kd_rate: 0.0
-      i_limit: 50.0             # unused with i_accel_limit
-      i_accel_limit: 2.0
+      i_limit: 50.0
+      i_accel_limit: 3.0
+      command_lowpass_hz: 5.0
+    roll: *roll
+    altitude: *altitude
+    position: *position
+
+  # 2026-11-29 simulation selection with added-delay development cases and a frozen
+  # 32-case evaluation (out/controller_tuning_20261129_full/RESULTS.md): 8/32 recovered against
+  # 6/32 for fast_plus. kp_rate stays at 9 (12 Hz ring response = fast_plus, measured-resonance
+  # guard). Altitude/roll re-screen kept the shared values. The November 29 flights used this profile.
+  # Earlier 2.5/10/6 selection (out/controller_tuning_20261129) was superseded.
+  sim_tuned:
+    attitude:
+      kp_angle: 3.0
+      kp_rate: 9.0
+      ki_rate: 7.2
+      kd_rate: 0.0
+      i_limit: 50.0
+      i_accel_limit: 3.0
+      command_lowpass_hz: 5.0
+    roll: *roll
+    altitude: *altitude
+    position: *position
+
+  # December 2 offline delay comparison for PI+ESO. Keep sim_tuned for replaying
+  # the November 29 flights with their original gains.
+  pi_eso_delay:
+    attitude:
+      kp_angle: 2.5
+      kp_rate: 9.0
+      ki_rate: 4.8
+      kd_rate: 0.0
+      i_limit: 50.0
+      i_accel_limit: 3.0
       command_lowpass_hz: 5.0
     roll: *roll
     altitude: *altitude

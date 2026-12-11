@@ -18,32 +18,168 @@
   <span class="label">RADIO</span>
   <span id="radio-label" class="status-text">NOT USED</span>
   <span class="divider"></span>
+  <span class="label">GPS</span>
+  <span id="gps-status" class="status-text" title="Receiver fix, satellites, and estimated horizontal accuracy from PX4">NO DATA</span>
+  <span class="divider"></span>
   <button id="rec" type="button" class="rec" disabled
-          title="Start or stop a recording of what this station receives (logs/ground/). A flight also records itself from arming to a few seconds after the disarm.">&#9679; REC</button>
+          title="Record what this station receives (logs/ground/). Flights record themselves.">&#9679; REC</button>
   <span id="rec-label" class="status-text">--</span>
   <span class="divider"></span>
 
+  <button id="arm" type="button" class="arm" disabled
+          title="Selects Offboard and arms. Needs the transmitter, low throttle and the kill switch released.">ARM</button>
+  <span id="arm-hint" class="status-text">WAITING FOR PI</span>
+  <span class="divider"></span>
+
   <button id="reset-view" type="button"
-          title="Clear the plots, the traces and the statistics on this page. The vehicle and the recording are not touched.">CLEAR</button>
+          title="Clear plots and statistics on this page">CLEAR</button>
   <button id="theme" type="button" aria-label="Switch between dark and light">&#9728;</button>
 </header>
+
+<section id="run-controls" class="run-controls" aria-label="Vehicle run" hidden>
+  <div class="run-actions compact-operation-bar">
+    <button id="start-run" type="button" disabled>START RUN</button>
+    <button id="end-run" type="button" disabled>END RUN</button>
+    <button id="pi-poweroff" type="button" hidden disabled>PI POWER OFF</button>
+    <span id="run-next">READY</span>
+    <span class="switch-control">
+      <select id="switch-controller" aria-label="Controller"></select>
+      <select id="switch-gains" aria-label="Gains"></select>
+      <button id="switch-apply" type="button" disabled title="Switch the running controller while disarmed">SWITCH</button>
+    </span>
+    <div id="network-control" class="network-control" aria-label="Pi 네트워크 연결" lang="ko" hidden>
+      <div class="control-choices" role="group" aria-label="Pi WiFi 선택">
+        <button id="network-campus" type="button" class="choice-pill" aria-pressed="false" disabled>학교 WiFi</button>
+        <button id="network-hotspot" type="button" class="choice-pill" aria-pressed="false" disabled>Pi 핫스팟</button>
+      </div>
+      <span id="network-current">현재: 확인 중</span>
+      <span id="network-ip" class="network-ip">IP --</span>
+      <span id="network-state" class="status-text" role="status">연결 확인 중</span>
+      <span id="network-result" role="status" hidden></span>
+    </div>
+    <div id="pi-connection" class="pi-connection" role="status" hidden>
+      <strong>PI RUN</strong>
+      <code id="pi-target" hidden></code>
+      <span id="pi-detail"></span>
+    </div>
+    <span id="run-result" role="status" hidden></span>
+  </div>
+  <form id="run-setup" hidden>
+    <div class="run-fields">
+      <label>Setup <select id="run-preset"></select></label>
+      <label>Controller <select id="run-attitude-controller"></select></label>
+      <label>Gains <select id="run-gains"></select></label>
+      <span id="run-settings"></span>
+    </div>
+    <div class="run-actions">
+      <button id="run-submit" type="submit">START CONTROLLER</button>
+      <button id="run-cancel" type="button">CANCEL</button>
+    </div>
+  </form>
+</section>
 
 <section class="mission" aria-label="Flight status">
   <div id="clock" class="mission-cell">KST --:--:--</div>
   <div id="flight-time" class="mission-cell muted">T+ --:--.-</div>
   <div id="phase-chip" class="chip idle">NO DATA</div>
   <div id="px4-state" class="mission-cell muted">PX4 --</div>
-  <div id="height-now" class="mission-cell muted">HEIGHT -- m</div>
+  <div id="height-now" class="mission-cell muted" title="Pi height estimate relative to its ground reference; not GPS altitude above mean sea level.">HEIGHT -- m</div>
   <div id="tilt-now" class="mission-cell muted">TILT --&deg;</div>
   <div id="battery" class="mission-cell muted">BAT -- V</div>
 </section>
+
+<!-- In the Map view these four sit in a column beside the map (station.css, .map-mode). -->
+<div id="operations" class="operations">
+<section id="position-control" class="position-control" aria-label="GPS horizontal hold" hidden>
+  <strong>GPS HOLD</strong>
+  <button id="position-hold-on" type="button" disabled title="Hold the current location">ON</button>
+  <button id="position-hold-off" type="button" disabled title="Return horizontal control to the transmitter.">OFF</button>
+  <span id="position-hold-state" class="status-text" role="status">WAITING FOR CONTROLLER</span>
+  <span id="position-hold-error" class="position-error">ERROR X -- · Y -- m</span>
+  <span id="position-hold-reason" class="muted"></span>
+  <span id="position-hold-request-result" class="status-text" role="status" hidden></span>
+  <span id="position-hold-vehicle-result" class="operator-reply" role="status" hidden></span>
+</section>
+
+<section id="altitude-control" class="position-control" aria-label="Altitude hold" hidden>
+  <strong>ALT HOLD</strong>
+  <span id="altitude-target-label" class="choice-label">TARGET</span>
+  <div id="altitude-hold-targets" class="control-choices" role="group" aria-labelledby="altitude-target-label">Waiting for height presets</div>
+  <button id="altitude-hold-on" type="button" disabled title="Hold the selected height">ON</button>
+  <button id="altitude-hold-off" type="button" disabled title="Leave height hold: in flight this starts LAND (descent at the LAND rate). Move the throttle stick to fly manually.">OFF → LAND</button>
+  <span id="altitude-hold-state" class="status-text" role="status">WAITING FOR CONTROLLER</span>
+  <span id="altitude-hold-applied" class="position-error">APPLIED TARGET --</span>
+  <span id="altitude-hold-reason" class="muted"></span>
+  <span id="altitude-hold-request-result" class="status-text" role="status" hidden></span>
+  <span id="altitude-hold-vehicle-result" class="operator-reply" role="status" hidden></span>
+</section>
+
+<section id="landing-control" class="position-control" aria-label="Controlled landing" hidden>
+  <strong>LAND</strong>
+  <button id="landing-on" type="button" disabled title="Descend slowly; STOP or kill switch after touchdown">LAND</button>
+  <button id="landing-off" type="button" disabled title="Return vertical control to transmitter throttle.">MANUAL</button>
+  <span id="landing-state" class="status-text" role="status">WAITING FOR CONTROLLER</span>
+  <span id="landing-speed" class="position-error">DESCENT --</span>
+  <span id="landing-reason" class="muted"></span>
+  <span id="landing-request-result" class="status-text" role="status" hidden></span>
+  <span id="landing-vehicle-result" class="operator-reply" role="status" hidden></span>
+</section>
+
+<section id="position-test-control" class="position-control" aria-label="Flight test" hidden>
+  <strong>FLIGHT TEST</strong>
+  <select id="flight-test-kind" aria-label="Flight test">
+    <option value="path">GPS PATH</option>
+    <option value="xz">XZ PATH · GPS + ALT</option>
+    <option value="xz_tall">XZ TALL · 최대 4 m · GPS + ALT</option>
+    <option value="forward_2m_ff">FORWARD 2 m · FF</option>
+    <option value="right_2m_ff">RIGHT 2 m · FF</option>
+    <option value="lean_forward">LEAN 5° · FORWARD</option>
+    <option value="lean_back">LEAN 5° · BACK</option>
+    <option value="lean_right">LEAN 5° · RIGHT</option>
+    <option value="lean_left">LEAN 5° · LEFT</option>
+    <option value="alt_step">ALT STEP · DOWN / RETURN</option>
+  </select>
+  <div id="xy-shapes" class="control-choices" role="group" aria-label="Horizontal test pattern">
+    <button id="position-test-forward" type="button" class="choice-pill" aria-pressed="true" aria-label="앞뒤 왕복" disabled><span class="choice-icon" aria-hidden="true">↕</span> 앞뒤</button>
+    <button id="position-test-right" type="button" class="choice-pill" aria-pressed="false" aria-label="좌우 왕복" disabled><span class="choice-icon" aria-hidden="true">↔</span> 좌우</button>
+    <button id="position-test-square" type="button" class="choice-pill" aria-pressed="false" aria-label="사각형, 선택 거리는 한 변의 길이" disabled><span class="choice-icon" aria-hidden="true">□</span> 사각형</button>
+    <button id="position-test-circle" type="button" class="choice-pill" aria-pressed="false" aria-label="원, 선택 거리는 지름" disabled><span class="choice-icon" aria-hidden="true">○</span> 원</button>
+    <button id="position-test-figure_eight" type="button" class="choice-pill" aria-pressed="false" aria-label="8자, 선택 거리는 전체 폭" disabled><span class="choice-icon" aria-hidden="true">∞</span> 8자</button>
+  </div>
+  <div id="xz-shapes" class="control-choices" role="group" aria-label="XZ path shape" hidden>
+    <button id="xz-shape-xz_updown" type="button" class="choice-pill" aria-pressed="false" aria-label="수직 상승 후 같은 자리로 하강" disabled><span class="choice-icon" aria-hidden="true">⇅</span> 상하</button>
+    <button id="xz-shape-xz_hop" type="button" class="choice-pill" aria-pressed="true" aria-label="포물선으로 올라갔다 앞쪽에 내려옴" disabled><span class="choice-icon" aria-hidden="true">⌒</span> 호핑</button>
+    <button id="xz-shape-xz_hop_return" type="button" class="choice-pill" aria-pressed="false" aria-label="호핑 후 같은 궤적으로 되돌아옴" disabled><span class="choice-icon" aria-hidden="true">⌒↺</span> 호핑 왕복</button>
+    <button id="xz-shape-xz_ramp" type="button" class="choice-pill" aria-pressed="false" aria-label="대각선 상승 후 같은 선으로 하강" disabled><span class="choice-icon" aria-hidden="true">⟋</span> 경사 왕복</button>
+    <button id="xz-shape-xz_box" type="button" class="choice-pill" aria-pressed="false" aria-label="수직 사각형" disabled><span class="choice-icon" aria-hidden="true">□</span> 사각형</button>
+    <button id="xz-shape-xz_circle" type="button" class="choice-pill" aria-pressed="false" aria-label="수직 원, 지름은 상승 높이" disabled><span class="choice-icon" aria-hidden="true">○</span> 원</button>
+    <button id="xz-shape-xz_mission" type="button" class="choice-pill" aria-pressed="false" aria-label="수직 이륙, 상승 전진, 제동 하강" disabled><span class="choice-icon" aria-hidden="true">↗↘</span> 미션</button>
+    <button id="xz-shape-xz_text_ugrp" type="button" class="choice-pill" aria-pressed="false" aria-label="글자 UGRP 쓰기" disabled>UGRP</button>
+    <button id="xz-shape-xz_text_psi" type="button" class="choice-pill" aria-pressed="false" aria-label="글자 PSI 쓰기" disabled>PSI</button>
+  </div>
+  <span id="position-test-distance-label" class="choice-label">편도</span>
+  <div id="position-test-distances" class="control-choices" role="group" aria-labelledby="position-test-distance-label">
+    <button id="position-test-distance-2" type="button" class="choice-pill" aria-pressed="true" disabled>2 m</button>
+    <button id="position-test-distance-4" type="button" class="choice-pill" aria-pressed="false" disabled>4 m</button>
+  </div>
+  <button id="position-test-start" type="button" disabled>START</button>
+  <button id="position-test-stop" type="button" disabled title="Cancel the experiment and return to hold or pilot control">STOP TEST</button>
+  <span id="position-test-state" class="status-text" role="status">WAITING FOR CONTROLLER</span>
+  <span id="position-test-progress" class="position-error">NO TEST</span>
+  <span id="position-test-target" class="position-error">TARGET X -- · Y -- m</span>
+  <span id="xz-readout" class="position-error" hidden>XZ +-- m · E_X -- · E_Z -- · Y DEV -- m</span>
+  <span id="position-test-reason" class="muted"></span>
+  <span id="position-test-request-result" class="status-text" role="status" hidden></span>
+  <span id="position-test-vehicle-result" class="operator-reply" role="status" hidden></span>
+</section>
+</div>
 
 <div id="alert" class="alert" hidden></div>
 
 <main>
   <div class="row-top">
     <section class="panel">
-      <div class="panel-head"><h2>ATTITUDE</h2><span class="head-note">from behind; gold leg is leg 1</span></div>
+      <div class="panel-head"><h2>ATTITUDE</h2></div>
       <div class="canvas-box"><canvas id="attitude"></canvas></div>
       <div class="readout">
         <span>PITCH <b id="att-pitch">--</b></span>
@@ -62,7 +198,7 @@
     </section>
 
     <section class="panel">
-      <div class="panel-head"><h2>ACTUATORS</h2><span id="gimbal-note" class="head-note">gimbal command and motors</span></div>
+      <div class="panel-head"><h2>ACTUATORS</h2><span id="gimbal-note" class="head-note"></span></div>
       <div class="canvas-box"><canvas id="gimbal"></canvas></div>
       <div class="readout">
         <span>THRUST <b id="thrust-value">--</b></span>
@@ -71,7 +207,7 @@
     </section>
 
     <section class="panel">
-      <div class="panel-head"><h2>HEIGHT</h2><span class="head-note">above the floor</span></div>
+      <div class="panel-head"><h2>HEIGHT</h2></div>
       <div class="canvas-box"><canvas id="height"></canvas></div>
       <div class="readout">
         <span>CLIMB <b id="climb-value">--</b></span>
@@ -80,18 +216,59 @@
   </div>
 
   <section class="panel plots">
-    <div class="panel-head"><h2>PLOTS</h2><span class="head-note">last 30 s</span></div>
+    <div class="panel-head plots-head">
+      <h2 id="plot-heading">PLOTS</h2><span class="head-note" id="plot-note">last 30 s</span>
+      <div class="plot-select" aria-label="Select view">
+        <button id="show-flight" type="button" aria-pressed="true" aria-controls="plot-row">Flight</button>
+        <button id="show-gps" type="button" aria-pressed="false" aria-controls="gps-plots">GPS</button>
+        <button id="show-map" type="button" aria-pressed="false" aria-controls="gps-map">Map</button>
+        <button id="show-xz" type="button" aria-pressed="false" aria-controls="xz-view">XZ</button>
+      </div>
+      <button id="mark-outdoors" type="button" hidden disabled>MARK OUTDOORS</button>
+    </div>
     <div id="plot-row" class="plot-row"></div>
+    <div id="gps-plots" class="plot-row" hidden></div>
+    <section id="gps-map" aria-label="Offline field satellite map" hidden>
+      <div class="map-head">
+        <span id="map-status" role="status">Waiting for GPS</span>
+        <div class="map-zoom" aria-label="Map zoom">
+          <button type="button" id="map-site" aria-pressed="true">Full site</button>
+          <button type="button" id="map-close" aria-pressed="false">60 m detail</button>
+        </div>
+      </div>
+      <div class="canvas-box map-frame">
+        <canvas id="map-canvas" aria-label="North-up satellite imagery, field landmark and recent measured vehicle track"></canvas>
+        <span id="map-empty" role="status">Loading offline imagery…</span>
+      </div>
+      <div class="map-caption">
+        <span class="map-legend"><i class="landmark-key"></i><span id="map-landmark" lang="ko">현장</span><i class="track-key"></i>Vehicle · last 30 s</span>
+        <span id="map-source"></span>
+      </div>
+    </section>
+    <section id="xz-view" aria-label="Side view of the XZ path" hidden>
+      <div class="canvas-box"><canvas id="xz-canvas" aria-label="Planned XZ path, moving reference and measured vehicle position"></canvas></div>
+      <div class="map-caption">
+        <span class="map-legend"><i class="xz-key planned"></i>Planned<i class="xz-key reference"></i>Reference<i class="xz-key vehicle"></i>Vehicle (GPS X, estimated height)</span>
+        <span id="xz-caption">forward = body +x at bridge start · height above take-off floor</span>
+      </div>
+    </section>
+    <div id="gps-readout" class="readout gps-readout" hidden>
+      <span>FIX <b id="gps-fix">--</b></span>
+      <span>POSITION <b id="gps-position">--</b></span>
+      <span title="GPS altitude above mean sea level, not height above the ground.">GPS ALT MSL <b id="gps-altitude">--</b></span>
+      <span title="The receiver's estimated vertical accuracy; not a measured error against true altitude.">VERTICAL ACCURACY (REPORTED) <b id="gps-vertical-accuracy">--</b></span>
+      <span>SAMPLE AGE <b id="gps-age">--</b></span>
+    </div>
   </section>
 
   <div class="row-bottom">
     <section class="panel log">
-      <div class="panel-head"><h2>EVENTS</h2><span class="head-note">vehicle, PX4, station</span></div>
+      <div class="panel-head"><h2>EVENTS</h2></div>
       <div id="log" class="log-body" tabindex="0" aria-label="Event log"></div>
     </section>
 
-    <section class="panel">
-      <div class="panel-head"><h2>FLIGHT</h2><span class="head-note">since arming</span></div>
+    <section class="panel stats-panel">
+      <div class="panel-head"><h2>FLIGHT</h2></div>
       <dl class="kv">
         <div class="hero"><dt>AIR TIME</dt><dd id="st-time">0.0 s</dd></div>
         <div><dt>MAX HEIGHT</dt><dd id="st-height">--</dd></div>
@@ -115,10 +292,10 @@
     </section>
 
     <section class="panel stop">
-      <div class="panel-head"><h2>STOP</h2><span class="head-note">motors off, disarm</span></div>
+      <div class="panel-head"><h2>STOP</h2></div>
       <div class="stop-body">
         <button id="stop" type="button" class="estop" disabled
-                title="Ends the flight through the Pi: motors off, gimbal centred, disarmed. Needs the Pi link; the transmitter's kill switch does not.">STOP<small>SPACE BAR</small></button>
+                title="Motors off and disarm through the Pi">STOP<small>SPACE BAR</small></button>
       </div>
     </section>
   </div>

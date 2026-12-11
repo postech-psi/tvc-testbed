@@ -107,7 +107,7 @@ def load(path=None):
         L=L,
         gimbal_max_deg=gim["max_deg"],
         gimbal_rate_max_deg=gim["rate_max_deg"],
-        gimbal_deadtime_s=gim.get("deadtime_s", 0.0),
+        gimbal_deadtime_s=gim.get("deadtime_s", 0.0) + gim.get("flight_extra_deadtime_s", 0.0),
         max_rot_velocity=rot["max_rot_velocity"],
         motor_constant=rot["motor_constant"],
         moment_constant=rot["moment_constant"],
@@ -148,6 +148,9 @@ def load_vehicle_params(path=None):
         a["gain_deg_per_us"], a["neutral_pwm"], a["min_deg"], a["max_deg"],
         a.get("rate_max_deg", 180.0), a.get("natural_hz", 0.0), a.get("damping", 1.0),
         a.get("reaction_inertia_kg_m2", 0.0),
+        high_pwm_extension=(None if a.get("high_pwm_extension") is None else
+                            (a["high_pwm_extension"]["start_us"], a["high_pwm_extension"]["end_us"],
+                             a["high_pwm_extension"]["end_deg"])),
     ) for k, a in (v.gimbal_axes or {}).items()} or None
 
     aero = v.raw.get("aero") or {}
@@ -213,8 +216,16 @@ _FLIGHT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
 def load_flight(path=None):
     """Read settings/flight.yaml: the stops, the flight profile, the control settings and
     the simulated room."""
-    with open(path or _FLIGHT_PATH, encoding="utf-8") as f:
-        return yaml.safe_load(f)
+    filename = path or _FLIGHT_PATH
+    with open(filename, encoding="utf-8") as f:
+        settings = yaml.safe_load(f)
+    model_file = settings.get('residual_model_file')
+    if model_file:
+        if os.path.basename(model_file) != model_file:
+            raise ValueError('residual_model_file must name a file beside flight.yaml')
+        with open(os.path.join(os.path.dirname(filename), model_file), encoding='utf-8') as source:
+            settings['attitude_candidates']['residual'] = yaml.safe_load(source)
+    return settings
 
 
 def load_flight_profile(flight=None, **overrides):

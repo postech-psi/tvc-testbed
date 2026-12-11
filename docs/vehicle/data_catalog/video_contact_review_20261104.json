@@ -1,0 +1,924 @@
+{
+  "date_kst": "2026-11-04",
+  "reviewer": "assistant visual review of preserved camera frames",
+  "review_method": "All files decoded; all overviews inspected; 1-second sheets generated for all clips. Dense new-trial interaction pages and R6b/R9 selected returns reviewed, with 0.4/0.5-second detail sheets. Intervals are broad retrospective review annotations, not every contact onset at frame resolution.",
+  "annotation_timing_uncertainty_s": 1.0,
+  "force_measurement_available": false,
+  "user_observations": [
+    {
+      "source": "team clarification in this chat on 2026-11-04",
+      "text": "예전에도 줄 때문에 장력을 받아 반대로 툭 되돌아오거나 손으로 많이 쳤어."
+    },
+    {
+      "source": "team clarification in this chat on 2026-11-04",
+      "text": "상당한 경우 조금만한 외란은 손으로 친거고 갑작스럽게 크게 회전하거나 완전 반대로 가거나 하는 경우는 줄때문인 경우가 많아"
+    }
+  ],
+  "interpretation": "Team observations describe frequent causes, not an amplitude-based classifier. A straight visible string does not measure tension, hands clear does not establish zero external force, and a suspended body does not establish unsupported hover.",
+  "new_videos": [
+    {
+      "video": "IMG_3855.MP4",
+      "ulog_id": 109,
+      "offset_s": 1.5,
+      "working_tolerance_s": 0.6,
+      "status": "event_supported",
+      "anchors": [
+        {
+          "log_after_arm_s": 6.45,
+          "video_pts_s": 4.875,
+          "event": "motor rise",
+          "implied_offset_s": 1.575,
+          "residual_s": 0.075
+        },
+        {
+          "log_after_arm_s": 33.2,
+          "video_pts_s": 31.825,
+          "event": "motor shutdown / onset of coasting",
+          "implied_offset_s": 1.375,
+          "residual_s": -0.125
+        }
+      ],
+      "handling_intervals": [],
+      "camera_unusable_intervals_pts_s": [
+        [
+          0,
+          1
+        ]
+      ],
+      "observations": [
+        {
+          "start_pts_s": 28,
+          "end_pts_s": 34.5,
+          "observation": "Visible rise, lateral sweep and reversal without a visible direct hand impact; line load unmeasured."
+        }
+      ]
+    },
+    {
+      "video": "IMG_3856.MP4",
+      "ulog_id": 110,
+      "offset_s": 8.36,
+      "working_tolerance_s": 0.75,
+      "status": "event_supported",
+      "anchors": [
+        {
+          "log_after_arm_s": 11.9,
+          "video_pts_s": 3.325,
+          "event": "motor rise",
+          "implied_offset_s": 8.575,
+          "residual_s": 0.215
+        },
+        {
+          "log_after_arm_s": 19.1,
+          "video_pts_s": 10.825,
+          "event": "landing throttle reduction",
+          "implied_offset_s": 8.275,
+          "residual_s": -0.085
+        }
+      ],
+      "handling_intervals": [
+        {
+          "start_pts_s": 13.5,
+          "end_pts_s": 19,
+          "kind": "body_hand",
+          "observation": "Operator reaches to and holds the upper frame."
+        },
+        {
+          "start_pts_s": 21,
+          "end_pts_s": 29.49,
+          "kind": "possible_handling",
+          "observation": "Operator close to body, later reaches down."
+        }
+      ],
+      "camera_unusable_intervals_pts_s": [
+        [
+          0,
+          8
+        ]
+      ],
+      "observations": [
+        {
+          "start_pts_s": 13.5,
+          "end_pts_s": 19,
+          "observation": "Handling is predominantly after the main powered interval; not an input to the earlier powered response."
+        }
+      ]
+    },
+    {
+      "video": "IMG_3857.MP4",
+      "include_in_review": false,
+      "review_exclusion_reason": "Team requested removal of meaningless short clips: 0.233 s setup fragment without an identifiable flight event. Original retained in source archive.",
+      "ulog_id": null,
+      "offset_s": null,
+      "working_tolerance_s": null,
+      "status": "setup_clip_unassigned",
+      "anchors": [],
+      "handling_intervals": [],
+      "camera_unusable_intervals_pts_s": [
+        [
+          0,
+          0.2334
+        ]
+      ],
+      "observations": [
+        {
+          "start_pts_s": 0,
+          "end_pts_s": 0.2334,
+          "observation": "Only seven decoded frames; no unique flight identity can be established."
+        }
+      ]
+    },
+    {
+      "video": "IMG_3858.MP4",
+      "ulog_id": 111,
+      "offset_s": 10.38,
+      "working_tolerance_s": 0.75,
+      "status": "sequence_and_end_events_supported",
+      "anchors": [
+        {
+          "log_after_arm_s": 14.1,
+          "video_pts_s": 3.825,
+          "event": "throttle/audio strengthening",
+          "implied_offset_s": 10.275,
+          "residual_s": -0.105
+        },
+        {
+          "log_after_arm_s": 30.8,
+          "video_pts_s": 20.375,
+          "event": "brief motor reduction",
+          "implied_offset_s": 10.425,
+          "residual_s": 0.045
+        },
+        {
+          "log_after_arm_s": 31.45,
+          "video_pts_s": 21.075,
+          "event": "final motor shutdown",
+          "implied_offset_s": 10.375,
+          "residual_s": -0.005
+        }
+      ],
+      "handling_intervals": [],
+      "camera_unusable_intervals_pts_s": [
+        [
+          0,
+          2
+        ],
+        [
+          19.6,
+          21.42
+        ]
+      ],
+      "observations": [
+        {
+          "start_pts_s": 14.5,
+          "end_pts_s": 19.6,
+          "observation": "Large rise with operator on TX and no visible body impact; subsequent tip occurs as camera turns away."
+        }
+      ]
+    },
+    {
+      "video": "IMG_3859.MP4",
+      "ulog_id": 113,
+      "offset_s": -0.83,
+      "working_tolerance_s": 0.5,
+      "status": "event_supported",
+      "anchors": [
+        {
+          "log_after_arm_s": 5.45,
+          "video_pts_s": 6.225,
+          "event": "motor rise",
+          "implied_offset_s": -0.775,
+          "residual_s": 0.055
+        },
+        {
+          "log_after_arm_s": 59.05,
+          "video_pts_s": 59.875,
+          "event": "motor reduction",
+          "implied_offset_s": -0.825,
+          "residual_s": 0.005
+        }
+      ],
+      "handling_intervals": [
+        {
+          "start_pts_s": 40,
+          "end_pts_s": 42,
+          "kind": "body_or_tether_handling",
+          "observation": "Hand reaches upper frame / nearby line."
+        },
+        {
+          "start_pts_s": 43.5,
+          "end_pts_s": 46,
+          "kind": "body_or_tether_handling",
+          "observation": "Hand at upper body and line, then release."
+        },
+        {
+          "start_pts_s": 47.5,
+          "end_pts_s": 54.5,
+          "kind": "possible_handling",
+          "observation": "Operator and camera move; body partially occluded."
+        },
+        {
+          "start_pts_s": 60.5,
+          "end_pts_s": 62.09,
+          "kind": "body_hand",
+          "observation": "Upper-frame contact after powered interval ends."
+        }
+      ],
+      "camera_unusable_intervals_pts_s": [
+        [
+          0,
+          6
+        ],
+        [
+          47.5,
+          50.5
+        ]
+      ],
+      "observations": [
+        {
+          "start_pts_s": 46,
+          "end_pts_s": 47.5,
+          "observation": "Visible swing after upper-frame/line handling."
+        },
+        {
+          "start_pts_s": 60.5,
+          "end_pts_s": 62.09,
+          "observation": "Final contact follows the logged main thrust reduction."
+        }
+      ]
+    },
+    {
+      "video": "IMG_3860.MP4",
+      "ulog_id": 114,
+      "offset_s": 1.19,
+      "working_tolerance_s": 0.5,
+      "status": "event_supported",
+      "anchors": [
+        {
+          "log_after_arm_s": 7.5,
+          "video_pts_s": 6.325,
+          "event": "motor rise",
+          "implied_offset_s": 1.175,
+          "residual_s": -0.015
+        },
+        {
+          "log_after_arm_s": 34.7,
+          "video_pts_s": 33.275,
+          "event": "brief throttle reduction",
+          "implied_offset_s": 1.425,
+          "residual_s": 0.235
+        },
+        {
+          "log_after_arm_s": 89.45,
+          "video_pts_s": 88.325,
+          "event": "final throttle reduction",
+          "implied_offset_s": 1.125,
+          "residual_s": -0.065
+        }
+      ],
+      "handling_intervals": [
+        {
+          "start_pts_s": 29,
+          "end_pts_s": 32,
+          "kind": "body_or_tether_handling",
+          "observation": "Hand at upper frame / tether, then visibly releases."
+        },
+        {
+          "start_pts_s": 51,
+          "end_pts_s": 55.5,
+          "kind": "possible_handling",
+          "observation": "Operator approaches and occludes body."
+        },
+        {
+          "start_pts_s": 56.5,
+          "end_pts_s": 89.31,
+          "kind": "body_or_tether_handling",
+          "observation": "Repeated upper-frame touches and line manipulation."
+        }
+      ],
+      "camera_unusable_intervals_pts_s": [
+        [
+          0,
+          3
+        ]
+      ],
+      "observations": [
+        {
+          "start_pts_s": 33,
+          "end_pts_s": 36,
+          "observation": "Large return follows the visible 29-32 s handling; no constant-force assumption is warranted."
+        }
+      ]
+    },
+    {
+      "video": "IMG_3861.MP4",
+      "ulog_id": 115,
+      "offset_s": -1.19,
+      "working_tolerance_s": 0.8,
+      "status": "event_supported_with_coasting_uncertainty",
+      "anchors": [
+        {
+          "log_after_arm_s": 3.9,
+          "video_pts_s": 5.025,
+          "event": "motor rise",
+          "implied_offset_s": -1.125,
+          "residual_s": 0.065
+        },
+        {
+          "log_after_arm_s": 27.1,
+          "video_pts_s": 28.775,
+          "event": "final motor sound decay",
+          "implied_offset_s": -1.675,
+          "residual_s": -0.485
+        }
+      ],
+      "handling_intervals": [
+        {
+          "start_pts_s": 25,
+          "end_pts_s": 28.7,
+          "kind": "body_or_tether_handling",
+          "observation": "Hand extends to upper body before final large rotation."
+        },
+        {
+          "start_pts_s": 28.7,
+          "end_pts_s": 30.5,
+          "kind": "body_hand",
+          "observation": "Operator reaches to catch or steady body after large turn."
+        }
+      ],
+      "camera_unusable_intervals_pts_s": [
+        [
+          0,
+          1
+        ],
+        [
+          29.5,
+          32.1
+        ]
+      ],
+      "observations": [
+        {
+          "start_pts_s": 17,
+          "end_pts_s": 18.5,
+          "observation": "Brief visible rise / swing before direct hand handling."
+        },
+        {
+          "start_pts_s": 27,
+          "end_pts_s": 28.7,
+          "observation": "Large turn follows reaching and handling; last tilt stop remains a real logged event."
+        }
+      ]
+    },
+    {
+      "video": "IMG_3862.MP4",
+      "ulog_id": 116,
+      "offset_s": 6.85,
+      "working_tolerance_s": 0.8,
+      "status": "provisional_single_end_anchor",
+      "anchors": [
+        {
+          "log_after_arm_s": 34.4,
+          "video_pts_s": 27.575,
+          "event": "motor shutdown / coasting",
+          "implied_offset_s": 6.825,
+          "residual_s": -0.025
+        }
+      ],
+      "handling_intervals": [
+        {
+          "start_pts_s": 17,
+          "end_pts_s": 24.5,
+          "kind": "possible_handling",
+          "observation": "Operator near body; hand extended but contact not continuously resolved."
+        },
+        {
+          "start_pts_s": 24.5,
+          "end_pts_s": 28.5,
+          "kind": "body_or_tether_handling",
+          "observation": "Hand reaches upper frame / tether before large tip."
+        }
+      ],
+      "camera_unusable_intervals_pts_s": [
+        [
+          0,
+          1
+        ],
+        [
+          28.5,
+          29.21
+        ]
+      ],
+      "observations": [
+        {
+          "start_pts_s": 26,
+          "end_pts_s": 27.5,
+          "observation": "Upper hand and large body turn overlap the final tilt-stop sequence; chronology supports U116 over audio-only alternatives."
+        }
+      ]
+    },
+    {
+      "video": "IMG_3863.MP4",
+      "ulog_id": 117,
+      "offset_s": 3.46,
+      "working_tolerance_s": 0.5,
+      "status": "event_supported",
+      "anchors": [
+        {
+          "log_after_arm_s": 8.4,
+          "video_pts_s": 4.875,
+          "event": "motor rise",
+          "implied_offset_s": 3.525,
+          "residual_s": 0.065
+        },
+        {
+          "log_after_arm_s": 41.75,
+          "video_pts_s": 38.175,
+          "event": "brief throttle reduction",
+          "implied_offset_s": 3.575,
+          "residual_s": 0.115
+        },
+        {
+          "log_after_arm_s": 89.35,
+          "video_pts_s": 85.925,
+          "event": "motor shutdown",
+          "implied_offset_s": 3.425,
+          "residual_s": -0.035
+        }
+      ],
+      "handling_intervals": [
+        {
+          "start_pts_s": 31.5,
+          "end_pts_s": 38,
+          "kind": "body_or_tether_handling",
+          "observation": "Repeated upper-frame touches."
+        },
+        {
+          "start_pts_s": 43.5,
+          "end_pts_s": 69.5,
+          "kind": "body_or_tether_handling",
+          "observation": "Repeated upper-frame handling / tether lifts."
+        },
+        {
+          "start_pts_s": 71,
+          "end_pts_s": 78,
+          "kind": "body_or_tether_handling",
+          "observation": "Operator beside body with repeated upper hand actions."
+        },
+        {
+          "start_pts_s": 79.5,
+          "end_pts_s": 84.5,
+          "kind": "body_or_tether_handling",
+          "observation": "Further touches and releases before final excursion."
+        },
+        {
+          "start_pts_s": 87.5,
+          "end_pts_s": 88.94,
+          "kind": "body_hand",
+          "observation": "Catch/handling after main stop."
+        }
+      ],
+      "camera_unusable_intervals_pts_s": [
+        [
+          0,
+          2
+        ]
+      ],
+      "observations": [
+        {
+          "start_pts_s": 85,
+          "end_pts_s": 86.5,
+          "observation": "Large final turn follows prior handling and release; catch occurs later."
+        }
+      ]
+    },
+    {
+      "video": "IMG_3864.MP4",
+      "ulog_id": 118,
+      "offset_s": 6.78,
+      "working_tolerance_s": 0.6,
+      "status": "multi_event_supported",
+      "anchors": [
+        {
+          "log_after_arm_s": 8.1,
+          "video_pts_s": 1.275,
+          "event": "motor rise",
+          "implied_offset_s": 6.825,
+          "residual_s": 0.045
+        },
+        {
+          "log_after_arm_s": 64.65,
+          "video_pts_s": 57.925,
+          "event": "throttle reduction",
+          "implied_offset_s": 6.725,
+          "residual_s": -0.055
+        },
+        {
+          "log_after_arm_s": 98.95,
+          "video_pts_s": 92.275,
+          "event": "brief throttle reduction",
+          "implied_offset_s": 6.675,
+          "residual_s": -0.105
+        },
+        {
+          "log_after_arm_s": 105.9,
+          "video_pts_s": 99.175,
+          "event": "motor shutdown",
+          "implied_offset_s": 6.725,
+          "residual_s": -0.055
+        }
+      ],
+      "handling_intervals": [
+        {
+          "start_pts_s": 7.5,
+          "end_pts_s": 54.5,
+          "kind": "body_or_tether_handling",
+          "observation": "Repeated touches, upper-frame holds and line lifts."
+        },
+        {
+          "start_pts_s": 59,
+          "end_pts_s": 72.5,
+          "kind": "body_or_tether_handling",
+          "observation": "Upper-frame contact and extended line manipulation."
+        },
+        {
+          "start_pts_s": 74,
+          "end_pts_s": 100.52,
+          "kind": "tether_handling",
+          "observation": "Long raised-hand line manipulation, with intermittent upper-frame contact."
+        }
+      ],
+      "camera_unusable_intervals_pts_s": [
+        [
+          0,
+          7
+        ]
+      ],
+      "observations": [
+        {
+          "start_pts_s": 87,
+          "end_pts_s": 93,
+          "observation": "Raised hand holds line above body; absence of a direct body hit does not imply absence of force."
+        },
+        {
+          "start_pts_s": 98,
+          "end_pts_s": 100,
+          "observation": "Large final excursion is during ongoing line/upper-frame handling."
+        }
+      ]
+    },
+    {
+      "video": "IMG_3865.MP4",
+      "ulog_id": 119,
+      "offset_s": -17.95,
+      "working_tolerance_s": 0.5,
+      "status": "multi_event_supported",
+      "anchors": [
+        {
+          "log_after_arm_s": 4.8,
+          "video_pts_s": 22.675,
+          "event": "motor rise",
+          "implied_offset_s": -17.875,
+          "residual_s": 0.075
+        },
+        {
+          "log_after_arm_s": 62.95,
+          "video_pts_s": 80.925,
+          "event": "temporary motor shutdown",
+          "implied_offset_s": -17.975,
+          "residual_s": -0.025
+        },
+        {
+          "log_after_arm_s": 65.65,
+          "video_pts_s": 83.425,
+          "event": "motor restart",
+          "implied_offset_s": -17.775,
+          "residual_s": 0.175
+        },
+        {
+          "log_after_arm_s": 115.45,
+          "video_pts_s": 133.425,
+          "event": "late motor reduction",
+          "implied_offset_s": -17.975,
+          "residual_s": -0.025
+        },
+        {
+          "log_after_arm_s": 117.85,
+          "video_pts_s": 135.775,
+          "event": "motor restart",
+          "implied_offset_s": -17.925,
+          "residual_s": 0.025
+        },
+        {
+          "log_after_arm_s": 122.8,
+          "video_pts_s": 140.825,
+          "event": "final main thrust reduction",
+          "implied_offset_s": -18.025,
+          "residual_s": -0.075
+        }
+      ],
+      "handling_intervals": [
+        {
+          "start_pts_s": 49.5,
+          "end_pts_s": 58.5,
+          "kind": "body_or_tether_handling",
+          "observation": "Upper-frame contacts and line lifts."
+        },
+        {
+          "start_pts_s": 68.5,
+          "end_pts_s": 78,
+          "kind": "body_or_tether_handling",
+          "observation": "Repeated touching and releasing."
+        },
+        {
+          "start_pts_s": 80.5,
+          "end_pts_s": 104.5,
+          "kind": "body_or_tether_handling",
+          "observation": "Operator near/holding upper body or line; partial occlusion."
+        },
+        {
+          "start_pts_s": 107.5,
+          "end_pts_s": 112,
+          "kind": "body_or_tether_handling",
+          "observation": "Reach/catch and lift."
+        },
+        {
+          "start_pts_s": 114.5,
+          "end_pts_s": 133,
+          "kind": "body_or_tether_handling",
+          "observation": "Repeated upper-frame touches and raised-line manipulation."
+        }
+      ],
+      "camera_unusable_intervals_pts_s": [],
+      "observations": [
+        {
+          "start_pts_s": 67,
+          "end_pts_s": 72,
+          "observation": "Previously measured large-lobe return overlaps another visible handling action."
+        },
+        {
+          "start_pts_s": 96,
+          "end_pts_s": 102,
+          "observation": "Visible upper-frame/line input and release precede the measured small-lobe return. The hand remains nearby and reaches again later; continuous contact throughout the return is not established."
+        },
+        {
+          "start_pts_s": 118,
+          "end_pts_s": 122,
+          "observation": "Raised hand lifts the tether/body; this is not unsupported hovering."
+        },
+        {
+          "start_pts_s": 133,
+          "end_pts_s": 140.5,
+          "observation": "Operator releases and later steps away; low-motion portion retained separately."
+        }
+      ]
+    }
+  ],
+  "old_videos": [
+    {
+      "video": "KakaoTalk_20261011_023358597.mp4",
+      "handling_intervals": [
+        {
+          "start_pts_s": 34,
+          "end_pts_s": 49,
+          "kind": "body_hand",
+          "observation": "Late operator reach and hand disturbances in half-weight support trial."
+        }
+      ],
+      "note": "R2/R3 association remains probable, not upgraded by duplicate-source verification."
+    },
+    {
+      "video": "KakaoTalk_20261011_023407004.mp4",
+      "handling_intervals": [
+        {
+          "start_pts_s": 0,
+          "end_pts_s": 28,
+          "kind": "body_or_tether_handling",
+          "observation": "Setup/handling continues near motor start."
+        },
+        {
+          "start_pts_s": 50,
+          "end_pts_s": 69,
+          "kind": "body_or_tether_handling",
+          "observation": "Repeated visible body/line disturbances."
+        }
+      ],
+      "note": "Timed half-weight R3b; the separate unarmed R3 attempt is not this camera match."
+    },
+    {
+      "video": "KakaoTalk_20261011_023408035.mp4",
+      "handling_intervals": [
+        {
+          "start_pts_s": 0,
+          "end_pts_s": 5,
+          "kind": "body_hand",
+          "observation": "Pre-ramp setup touch."
+        }
+      ],
+      "note": "No visible direct hand contact in the powered overview; recorded floor restraints remain a physical input."
+    },
+    {
+      "video": "KakaoTalk_20261011_023845855.mp4",
+      "handling_intervals": [],
+      "note": "No direct hand contact resolved in overview. Body is small; absence of contact cannot certify a slack line."
+    },
+    {
+      "video": "KakaoTalk_20261011_024642658.mp4",
+      "handling_intervals": [],
+      "note": "No direct hand impact resolved during principal powered segment; recorded floor restraints retained."
+    },
+    {
+      "video": "KakaoTalk_20261011_034118235.mp4",
+      "handling_intervals": [],
+      "note": "Short rapid rise/large swing with hands on TX in view; no direct body hit resolved; support force unknown."
+    },
+    {
+      "video": "KakaoTalk_20261011_034129245.mp4",
+      "handling_intervals": [
+        {
+          "start_pts_s": 41,
+          "end_pts_s": 45.3,
+          "kind": "body_or_tether_handling",
+          "observation": "Operator reaches upper frame / line."
+        },
+        {
+          "start_pts_s": 49.2,
+          "end_pts_s": 50.4,
+          "kind": "body_hand",
+          "observation": "Visible lateral hand push."
+        },
+        {
+          "start_pts_s": 51.3,
+          "end_pts_s": 52.4,
+          "kind": "body_hand",
+          "observation": "Another upper-frame contact."
+        },
+        {
+          "start_pts_s": 56.3,
+          "end_pts_s": 57.4,
+          "kind": "body_hand",
+          "observation": "Hand reaches/pushes frame just before selected amplified return."
+        }
+      ],
+      "note": "Selected crossing ~camera57.78 s follows visible hand input; force and line loading unmeasured, not equal to R9 input."
+    },
+    {
+      "video": "KakaoTalk_20261011_040245478.mp4",
+      "handling_intervals": [],
+      "note": "No direct body hit visible in overview during sustained thrust; large later sweep with operator on TX; line force unmeasured."
+    },
+    {
+      "video": "KakaoTalk_20261011_041231753.mp4",
+      "handling_intervals": [
+        {
+          "start_pts_s": 57,
+          "end_pts_s": 66,
+          "kind": "body_hand",
+          "observation": "Late catch/handling, mainly after logged thrust reduction."
+        }
+      ],
+      "note": "Side camera. Upper/body motion under line present; hands-on-TX interval is not a tension sensor."
+    },
+    {
+      "video": "KakaoTalk_20261011_041239057.mp4",
+      "handling_intervals": [
+        {
+          "start_pts_s": 48,
+          "end_pts_s": 50,
+          "kind": "possible_handling",
+          "observation": "Operator close at end; alternate side camera resolves later handling."
+        }
+      ],
+      "note": "Same R8b as alternate camera, not an independent trial."
+    },
+    {
+      "video": "KakaoTalk_20261011_041645072.mp4",
+      "handling_intervals": [
+        {
+          "start_pts_s": 8.5,
+          "end_pts_s": 11,
+          "kind": "body_hand",
+          "observation": "Visible upper-frame reach."
+        },
+        {
+          "start_pts_s": 22.5,
+          "end_pts_s": 25.8,
+          "kind": "body_or_tether_handling",
+          "observation": "Left-side person approaches/reaches."
+        },
+        {
+          "start_pts_s": 29.5,
+          "end_pts_s": 32.3,
+          "kind": "body_hand",
+          "observation": "Right-side hand disturbance."
+        },
+        {
+          "start_pts_s": 39,
+          "end_pts_s": 41,
+          "kind": "body_hand",
+          "observation": "Another hand input."
+        },
+        {
+          "start_pts_s": 45.5,
+          "end_pts_s": 48.5,
+          "kind": "body_hand",
+          "observation": "Repeated touch."
+        },
+        {
+          "start_pts_s": 53,
+          "end_pts_s": 56.5,
+          "kind": "body_hand",
+          "observation": "Left-side repeated hand input."
+        },
+        {
+          "start_pts_s": 57.5,
+          "end_pts_s": 59,
+          "kind": "body_hand",
+          "observation": "Right-side touch."
+        },
+        {
+          "start_pts_s": 62.5,
+          "end_pts_s": 65.5,
+          "kind": "body_hand",
+          "observation": "Further reach/disturbance."
+        },
+        {
+          "start_pts_s": 68,
+          "end_pts_s": 70.5,
+          "kind": "possible_handling",
+          "observation": "Near-body reach."
+        },
+        {
+          "start_pts_s": 80,
+          "end_pts_s": 82.1,
+          "kind": "body_hand",
+          "observation": "Hand reaches frame."
+        },
+        {
+          "start_pts_s": 83,
+          "end_pts_s": 84.2,
+          "kind": "body_hand",
+          "observation": "Hand contact before selected return."
+        },
+        {
+          "start_pts_s": 86.7,
+          "end_pts_s": 88.5,
+          "kind": "body_hand",
+          "observation": "Later hand reach."
+        }
+      ],
+      "note": "Keep October28 direct team statement that R9 safety string was slack; new general statement about frequent old tether events does not identify a particular R9 force or revoke its quiet-flight evidence."
+    },
+    {
+      "video": "KakaoTalk_20261011_042515772.mp4",
+      "handling_intervals": [
+        {
+          "start_pts_s": 39,
+          "end_pts_s": 43,
+          "kind": "body_or_tether_handling",
+          "observation": "Late two-person body/line handling after motor stop."
+        }
+      ],
+      "note": "Close view is occluded by foreground operator in parts of thrust segment; alternate camera retained."
+    },
+    {
+      "video": "KakaoTalk_20261011_042518796.mp4",
+      "handling_intervals": [],
+      "note": "Alternate R10b view shows same flight. No direct hit resolved in overview before stop; same trial is not counted twice."
+    },
+    {
+      "video": "KakaoTalk_20261011_043059880.mp4",
+      "handling_intervals": [
+        {
+          "start_pts_s": 36,
+          "end_pts_s": 87,
+          "kind": "body_or_tether_handling",
+          "observation": "Repeated upper-line lifts, direct frame touches and low-frame handling."
+        },
+        {
+          "start_pts_s": 88,
+          "end_pts_s": 95,
+          "kind": "possible_handling",
+          "observation": "People close and body partly occluded."
+        }
+      ],
+      "note": "Do not attribute measured battery collapse to the gain or erase the real power event because handling occurred."
+    },
+    {
+      "video": "KakaoTalk_20261011_043109806.mp4",
+      "handling_intervals": [
+        {
+          "start_pts_s": 33.5,
+          "end_pts_s": 84.5,
+          "kind": "body_or_tether_handling",
+          "observation": "Alternate view confirms repeated upper-line and low-frame handling."
+        },
+        {
+          "start_pts_s": 88,
+          "end_pts_s": 96,
+          "kind": "body_or_tether_handling",
+          "observation": "Late hand/line interaction."
+        }
+      ],
+      "note": "Alternate R11 view, not independent trial; prior single-end clock tolerance preserved."
+    }
+  ]
+}

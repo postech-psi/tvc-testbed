@@ -1,0 +1,270 @@
+{
+  "schema": "tvc_adaptive_setups_literature_v1",
+  "review_date": "2026-11-07",
+  "scope": "Offline research hypotheses; no production changes or third-party code execution.",
+  "prior_review": "../flight_domain/sources.json",
+  "sources": [
+    {
+      "id": "hanover2022",
+      "title": "Performance, Precision, and Payloads: Adaptive Nonlinear MPC for Quadrotors",
+      "venue": "RA-L 2022",
+      "url": "https://arxiv.org/html/2109.04210",
+      "doi": "10.1109/LRA.2021.3131690",
+      "read_scope": "Fulltext method III-D and experiments/discussion; matched uncertainty filtering and nonintegrating-baseline qualification.",
+      "relevance": "Payload/model mismatch; not evidence of superiority over PID I/ESO.",
+      "code_files": []
+    },
+    {
+      "id": "binz2020",
+      "title": "Actuator modelling for attitude control using incremental nonlinear dynamic inversion",
+      "venue": "2020",
+      "url": "https://journals.sagepub.com/doi/10.1177/1756829320961925",
+      "doi": "10.1177/1756829320961925",
+      "read_scope": "Publisher fulltext introduction/actuator-model analysis read earlier in this research; later fetch timed out. No original code verified.",
+      "relevance": "Lag/delay and model mismatch affect INDI feedback dynamics.",
+      "code_files": []
+    },
+    {
+      "id": "blaha2024",
+      "title": "Flying a Quadrotor with Unknown Actuators and Sensor Configuration",
+      "venue": "IMAV 2024 preprint",
+      "url": "https://arxiv.org/html/2409.01080",
+      "doi": null,
+      "read_scope": "Fulltext method and official support/firmware source; measured motor speed appears in public identification implementation.",
+      "relevance": "RLS needs excitation; not command-only independent servo/thrust/inertia identification.",
+      "code_files": [
+        {
+          "repo": "tudelft/indiflightSupport",
+          "commit": "40c1409e6fddc488f30cff1f834ec3db219db221",
+          "path": "README.md",
+          "url": "https://github.com/tudelft/indiflightSupport/blob/40c1409e6fddc488f30cff1f834ec3db219db221/README.md",
+          "sha256": "dc862a846092d32b10783b0d823082576c6e9ca1c52a7bdaa5f270b069eb222d",
+          "local_cache": "out/attitude_learning/adaptive_setups/literature_sources/tudelft__indiflightSupport__README.md"
+        },
+        {
+          "repo": "tudelft/indiflightSupport",
+          "commit": "40c1409e6fddc488f30cff1f834ec3db219db221",
+          "path": "LICENSE",
+          "url": "https://github.com/tudelft/indiflightSupport/blob/40c1409e6fddc488f30cff1f834ec3db219db221/LICENSE",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "local_cache": "out/attitude_learning/adaptive_setups/literature_sources/tudelft__indiflightSupport__LICENSE"
+        },
+        {
+          "repo": "tudelft/indiflightSupport",
+          "commit": "40c1409e6fddc488f30cff1f834ec3db219db221",
+          "path": "Documentation/Controllers/estimationPipeline/motorRLS.py",
+          "url": "https://github.com/tudelft/indiflightSupport/blob/40c1409e6fddc488f30cff1f834ec3db219db221/Documentation/Controllers/estimationPipeline/motorRLS.py",
+          "sha256": "6d126671c173c1c7b951f70f4d934dcaebe0ac8bb1ea8f9775ef943024611ffb",
+          "local_cache": "out/attitude_learning/adaptive_setups/literature_sources/tudelft__indiflightSupport__Documentation__Controllers__estimationPipeline__motorRLS.py"
+        },
+        {
+          "repo": "tudelft/indiflightSupport",
+          "commit": "40c1409e6fddc488f30cff1f834ec3db219db221",
+          "path": "Documentation/Papers/IMAV2024/README.md",
+          "url": "https://github.com/tudelft/indiflightSupport/blob/40c1409e6fddc488f30cff1f834ec3db219db221/Documentation/Papers/IMAV2024/README.md",
+          "sha256": "9b5361be98a8f832b0304f5e1c2df588125c246371f63b5db5aaf0c76b831766",
+          "local_cache": "out/attitude_learning/adaptive_setups/literature_sources/tudelft__indiflightSupport__Documentation__Papers__IMAV2024__README.md"
+        },
+        {
+          "repo": "tudelft/indiflight",
+          "commit": "b165ae1271ca37627d607fe550576267207583c3",
+          "path": "src/main/flight/learner.c",
+          "url": "https://github.com/tudelft/indiflight/blob/b165ae1271ca37627d607fe550576267207583c3/src/main/flight/learner.c",
+          "sha256": "b4771e438908b2a8c2cbf76d3f8b86d70481f76fb9da9a1919b4f34485c97986",
+          "local_cache": "out/attitude_learning/adaptive_setups/literature_sources/tudelft__indiflight__src__main__flight__learner.c"
+        },
+        {
+          "repo": "tudelft/indiflight",
+          "commit": "b165ae1271ca37627d607fe550576267207583c3",
+          "path": "src/main/flight/indi.c",
+          "url": "https://github.com/tudelft/indiflight/blob/b165ae1271ca37627d607fe550576267207583c3/src/main/flight/indi.c",
+          "sha256": "9320f326a2d31b82e8de15eda8b2802eb50ddb9a1b1feadb982619032f79eb70",
+          "local_cache": "out/attitude_learning/adaptive_setups/literature_sources/tudelft__indiflight__src__main__flight__indi.c"
+        },
+        {
+          "repo": "tudelft/indiflight",
+          "commit": "b165ae1271ca37627d607fe550576267207583c3",
+          "path": "src/main/common/rls.c",
+          "url": "https://github.com/tudelft/indiflight/blob/b165ae1271ca37627d607fe550576267207583c3/src/main/common/rls.c",
+          "sha256": "0434bd697d36a8b12598d1a17d3a4c856b34f861fd83ee571d6b5c43b71dc773",
+          "local_cache": "out/attitude_learning/adaptive_setups/literature_sources/tudelft__indiflight__src__main__common__rls.c"
+        }
+      ]
+    },
+    {
+      "id": "neurallander2019",
+      "title": "Neural Lander: Stable Drone Landing Control Using Learned Dynamics",
+      "venue": "ICRA 2019",
+      "url": "https://arxiv.org/html/1811.08027",
+      "doi": "10.1109/ICRA.2019.8794351",
+      "read_scope": "Fulltext sections III-IV/VI; author 1D simulator README and real-data learning notebook.",
+      "relevance": "State/input-dependent force learning, with height/velocity features; not our attitude residual.",
+      "code_files": [
+        {
+          "repo": "GuanyaShi/neural_lander_sim_1d",
+          "commit": "30ab04cb5ac3fd4fa55cd2a168ee28aa679f5e9b",
+          "path": "README.md",
+          "url": "https://github.com/GuanyaShi/neural_lander_sim_1d/blob/30ab04cb5ac3fd4fa55cd2a168ee28aa679f5e9b/README.md",
+          "sha256": "959dc7a4b26b007b451f5ac6e0be4ca575b9fdb4892604cfc2ae68b136e31ad7",
+          "local_cache": "out/attitude_learning/adaptive_setups/literature_sources/GuanyaShi__neural_lander_sim_1d__README.md"
+        },
+        {
+          "repo": "GuanyaShi/neural_lander_sim_1d",
+          "commit": "30ab04cb5ac3fd4fa55cd2a168ee28aa679f5e9b",
+          "path": "realdata/learning_fa.ipynb",
+          "url": "https://github.com/GuanyaShi/neural_lander_sim_1d/blob/30ab04cb5ac3fd4fa55cd2a168ee28aa679f5e9b/realdata/learning_fa.ipynb",
+          "sha256": "5b83fa2749be8d75862ccd29f55cb0b790cda20d30416f21c6f98dfdbde1e038",
+          "local_cache": "out/attitude_learning/adaptive_setups/literature_sources/GuanyaShi__neural_lander_sim_1d__realdata__learning_fa.ipynb"
+        }
+      ]
+    },
+    {
+      "id": "spitzer2021",
+      "title": "Feedback Linearization for Quadrotors with a Learned Acceleration Error Model",
+      "venue": "ICRA 2021",
+      "url": "https://arxiv.org/html/2105.13527",
+      "doi": null,
+      "read_scope": "Fulltext III-C equations19-23 and actuator-delay/hardware sections; author site verifies identity but exact ILC repo-paper linkage not established.",
+      "relevance": "Random-Fourier acceleration model plus analytic derivatives anticipates repeating spatial disturbances.",
+      "code_files": [
+        {
+          "repo": "alspitz/quadrotor-ilc",
+          "commit": "892742aff2d1d13024e20d0b1759cb18e812cf32",
+          "path": "LICENSE",
+          "url": "https://github.com/alspitz/quadrotor-ilc/blob/892742aff2d1d13024e20d0b1759cb18e812cf32/LICENSE",
+          "sha256": "06cef345124a1a57ada3273577d7b8b59107ee0f1f96287929b150c4ba88406a",
+          "local_cache": "out/attitude_learning/adaptive_setups/literature_sources/alspitz__quadrotor-ilc__LICENSE"
+        },
+        {
+          "repo": "alspitz/quadrotor-ilc",
+          "commit": "892742aff2d1d13024e20d0b1759cb18e812cf32",
+          "path": "ilc.py",
+          "url": "https://github.com/alspitz/quadrotor-ilc/blob/892742aff2d1d13024e20d0b1759cb18e812cf32/ilc.py",
+          "sha256": "ca514f64ead3abd5ea1a674164dcf99b874439dea29ad7c47b4ddcbb92f59f41",
+          "local_cache": "out/attitude_learning/adaptive_setups/literature_sources/alspitz__quadrotor-ilc__ilc.py"
+        },
+        {
+          "repo": "alspitz/quadrotor-ilc",
+          "commit": "892742aff2d1d13024e20d0b1759cb18e812cf32",
+          "path": "ilc_models/base.py",
+          "url": "https://github.com/alspitz/quadrotor-ilc/blob/892742aff2d1d13024e20d0b1759cb18e812cf32/ilc_models/base.py",
+          "sha256": "1af206c92e038bc192f5677e225d830f50858d3818d6434eb42a07860bd3f655",
+          "local_cache": "out/attitude_learning/adaptive_setups/literature_sources/alspitz__quadrotor-ilc__ilc_models__base.py"
+        }
+      ]
+    },
+    {
+      "id": "schoellig2012",
+      "title": "Optimization-based iterative learning for precise quadrocopter trajectory tracking",
+      "venue": "Autonomous Robots 33:103-127, 2012",
+      "url": "https://doi.org/10.1007/s10514-012-9283-2",
+      "doi": "10.1007/s10514-012-9283-2",
+      "read_scope": "Primary author-indexed abstract read; historical author PDF returns404. Detailed equations taken from accessible Pereida paper, not claimed fulltext.",
+      "relevance": "Constrained optimization and iteration-domain disturbance filtering for repeated task.",
+      "code_files": []
+    },
+    {
+      "id": "hehn2014",
+      "title": "A frequency domain iterative learning algorithm for high-performance, periodic quadrocopter maneuvers",
+      "venue": "Mechatronics24:954-965,2014",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0957415814001561",
+      "doi": "10.1016/j.mechatronics.2014.09.013",
+      "read_scope": "Publisher abstract/introduction and author-indexed text; historical author PDF returns404; no exact official code verified.",
+      "relevance": "Fourier feedback-reference corrections for repeated periodic trajectory.",
+      "code_files": []
+    },
+    {
+      "id": "pereida2018",
+      "title": "Transfer Learning for High-Precision Trajectory Tracking Through L1 Adaptive Feedback and Iterative Learning",
+      "venue": "arXiv1807.05289v1,2018",
+      "url": "https://arxiv.org/html/1807.05289",
+      "doi": null,
+      "read_scope": "Fulltext section3.2 equations24-29, assumptions5-6 and experiments.",
+      "relevance": "Serial robust feedback plus constrained Kalman/optimization ILC; not projected Q-gradient reproduction.",
+      "code_files": []
+    },
+    {
+      "id": "krishnamoorthy2014",
+      "title": "Design and Implementation of Repetitive Control based Noncausal Zero-Phase Iterative Learning Control",
+      "venue": "arXiv1408.2490v1,2014",
+      "url": "https://arxiv.org/html/1408.2490",
+      "doi": null,
+      "read_scope": "Fulltext equations14-32 and finite-horizon caveats.",
+      "relevance": "P/PD/transpose-gradient and Q filtering; special finite-horizon convergence conditions not automatically portable.",
+      "code_files": []
+    },
+    {
+      "id": "nekoo2025",
+      "title": "Experimental iterative learning control of a quadrotor in flight: A derivation of the state-dependent Riccati equation method",
+      "venue": "Robotica2025",
+      "url": "https://doi.org/10.1017/S0263574725102919",
+      "doi": "10.1017/S0263574725102919",
+      "read_scope": "Publisher abstract and official supplemental PD MATLAB/experimental Python source read, not executed.",
+      "relevance": "Experimental Python beta_translation=.05, beta_attitude=0; do not claim demonstrated attitude learning.",
+      "code_files": [],
+      "publisher_archive": {
+        "url": "https://static.cambridge.org/content/id/urn%3Acambridge.org%3Aid%3Aarticle%3AS0263574725102919/resource/name/S0263574725102919sup002.rar",
+        "sha256": "24a2a9a0949e892e982f02a208eb81d7833470911288c30ed384cda766c6ef3d",
+        "read_files": [
+          {
+            "path": "Supplementary Material/Section_6_1_MATLAB codes of simulations/Run_02_Quadrotor_PD_Learning.m",
+            "sha256": "f94a6148c9f21f32512b0bca3d38420b894d9af4c27f319c2b4e142bacb8b550",
+            "local_cache": "out/attitude_learning/adaptive_setups/literature_sources/nekoo2025__Run_02_Quadrotor_PD_Learning.m"
+          },
+          {
+            "path": "Supplementary Material/Section_6_2_Python codes of experiments/saeed_optitrack_my_read_controller_SDRE_circular_tracking_Learning.py",
+            "sha256": "846beacf92b7825f8c9f199a215f78c619e2a133cdb78152f44dd2eb5457f158",
+            "local_cache": "out/attitude_learning/adaptive_setups/literature_sources/nekoo2025__saeed_optitrack_my_read_controller_SDRE_circular_tracking_Learning.py"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mathworks_ilc",
+      "title": "Iterative Learning Control implementation documentation",
+      "venue": "MathWorks R2026b, block sinceR2024b",
+      "url": "https://www.mathworks.com/help/slcontrol/ug/iterative-learning-control.html",
+      "doi": null,
+      "read_scope": "Official PD/gradient/inverse law and sample-index documentation.",
+      "relevance": "Implementation reference, not a new primary research paper.",
+      "code_files": []
+    },
+    {
+      "id": "pannocchia_bemporad2007",
+      "title": "Combined Design of Disturbance Model and Observer for Offset-free Model Predictive Control",
+      "venue": "IEEE Transactions on Automatic Control52,2007",
+      "url": "https://cse.lab.imtlucca.it/~bemporad/publications/papers/ieeetac-distmodel.pdf",
+      "read_scope": "Original author PDF, equations1-6 and sectionIV observer/target/QP formulation.",
+      "relevance": "Offset-free tracking requires detectable augmentation, feasible target and vanishing output prediction error, not ESO label alone.",
+      "code_files": []
+    },
+    {
+      "id": "linsen2022",
+      "title": "Optimal Thrust Vector Control of an Electric Small-Scale Rocket Prototype",
+      "venue": "ICRA2022,1996–2002",
+      "url": "https://doi.org/10.1109/ICRA46639.2022.9811938",
+      "read_scope": "Re-read pinned official PolyMPC TVC application:13states,2secondhorizon,servo/average-differentialpropellercommandinputs,angle/rateconstraints,LQRterminalcost. Linkedflightrepositorynotaccessible.",
+      "code_files": [
+        {
+          "repo": "PREDICT-EPFL/polympc",
+          "commit": "1f712f12a96b98e45f2807d79b21683712f811e4",
+          "path": "docs/source/applications.rst",
+          "url": "https://github.com/PREDICT-EPFL/polympc/blob/1f712f12a96b98e45f2807d79b21683712f811e4/docs/source/applications.rst",
+          "raw_url": "https://raw.githubusercontent.com/PREDICT-EPFL/polympc/1f712f12a96b98e45f2807d79b21683712f811e4/docs/source/applications.rst",
+          "local_cache": "out/attitude_learning/flight_domain/literature_sources/PREDICT-EPFL__polympc__applications.rst",
+          "sha256": "a4b684d1999a90fdbe78f6ec8b62ff705eb8cbe1a9e57a5970cddf735e6be99d",
+          "lines": 636
+        }
+      ],
+      "code_relation": "Official author/project code reference; currentpin not asserted exactpaperexperimentcommit.",
+      "primary_access_url": "https://infoscience.epfl.ch/bitstreams/ad287a78-7931-46c9-8028-1e541a1e3a40/download",
+      "reused_from_prior_review": true
+    }
+  ],
+  "code_policy": {
+    "indiflightSupport": "GPL-3.0-or-later notice and license inspected. No source copied into controller.",
+    "neural_lander_sim_1d": "No LICENSE file in inspected tree. Author demonstration rather than full flight reproduction.",
+    "quadrotor-ilc": "MIT license inspected. Exact publication-release linkage not verified.",
+    "nekoo_supplement": "Official publisher archive, SHA-pinned; only two explicitly named source members read without execution."
+  }
+}

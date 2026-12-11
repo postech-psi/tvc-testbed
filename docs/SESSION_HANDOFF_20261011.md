@@ -1,5 +1,8 @@
 # 2026-10-11 세션 인계 — 조종기 기울기 응답 시험부터 재개
 
+> **2026-10-15 보관 주석:** 이 문서는 R2–R11 이전의 인계 기록입니다. 최신 상태는 [bringup_log](bringup_log.md#current-state), 성공 비행 구간·영상·마지막 배터리 이벤트와 누락 데이터는 [연구 아카이브](vehicle/research_archive_20261011.md)를 보세요. 아래 재개 지시문을 현재 시험 계획으로 사용하지 마세요.
+
+
 **2026-10-11 02:00 추가.** 아래 §3의 코드 작업(낮은 추력에서 조종기 기울기 입력 허용)은 완료·배포했고, 후보 게인도 실행 인자로 고를 수 있다. 배터리는 재충전했다. 이후 상태와 변경 내용은 [bringup_log의 해당 기록](bringup_log.md#2026-10-11-0121-to-0200-records-audit-stick-input-and-candidate-gains-deployed), 시험 순서 R0–R4는 [FLIGHT_TEST](FLIGHT_TEST.md#restrained-rc-target-response)를 따른다. 아래 본문은 01:21 시점의 기록이며, `session.json`은 00:42까지만 갱신됐고 `handoff_pwm_final.txt`에는 출력값이 들어 있지 않다.
 
 이 문서는 10-10 23:49 KST에 시작한 실험을 다른 대화에서 이어가기 위한 작업 지시서다. 종료 시점의 실제 상태는 [bringup_log의 Current state](bringup_log.md#current-state), 결과의 근거는 [방향·지연 보고서 §9–12](vehicle/frame_and_delay_validation.md#9-2026-10-11-새-배치의-센서서보-방향-실측), 시험 절차는 [FLIGHT_TEST](FLIGHT_TEST.md)가 소유한다. 아래 명령을 한꺼번에 실행하는 자동 아밍 스크립트가 아니다.
@@ -140,7 +143,7 @@ python tools/px4/px4_mavlink.py COM4 57600 "sh:pwm_out status"
 
 ## 6. 기록 위치와 해석 주의
 
-- 닫힌 최종 CSV·rosbag·설정·run.txt: `logs/pi/20261011_session_archive/`. 그 아래 실행 폴더 이름과 결과는 [보고서 §11](vehicle/frame_and_delay_validation.md#11-같은-세션의-프로펠러-장착-추력-시험)에 있다. Pi 원본도 보존했다.
+- 닫힌 최종 CSV·rosbag·설정·run.txt: `logs/pi/<run>/` (2026-10-15 최종본 통합; 정리 전 위치는 cleanup ledger에 기록). 그 아래 실행 폴더 이름과 결과는 [보고서 §11](vehicle/frame_and_delay_validation.md#11-같은-세션의-프로펠러-장착-추력-시험)에 있다. Pi 원본도 보존했다.
 - 묶음 `logs/bench/20261010_reframe/20261011_handoff_records.tar.gz`, 파일 해시 `handoff_records_manifest.json`. 이전 `logs/pi/<run>/` 일부는 실행 중 복사본과 내용이 달라 최종본을 별도 경로에 보관했다. 오래된 부분 복사본으로 분석하지 않는다.
 - 전체 세션 인덱스: `logs/bench/20261010_reframe/session.json`. 원본 배포 archive/manifest, PX4 수평 보정, 개별 서보 ACK도 같은 폴더에 있다.
 - 방향 그림 `out/direction_audit/direction_check.png`, 재생 `replay.csv`, 수치 `summary.json`; 사용한 분석은 같은 bench 폴더의 `direction_quick_audit.py`. 초기 그림/일부 요약은 별도 도구 호출로 만들었으므로 이 스크립트 하나가 모든 출력 파일을 재생성한다고 주장하지 않는다.

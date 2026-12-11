@@ -2,6 +2,9 @@
 # Record of what was written to the Pixhawk on 2026-10-03; see docs/bringup_log.md.
 # QGroundControl parameter-file layout (Parameters > Tools > Load from file); loading it
 # from QGroundControl has not been tested. Sensor and RC calibration are not included.
+# 2026-11-15 physical check: function 101 on AUX 1 drives the upper rotor (A).
+# Function 102 on AUX 2 drives the lower rotor (B). The function IDs were unchanged.
+# Pair the 2000 µs Servo 1 ceiling with the November 15 controller angle map.
 #
 # Vehicle-Id Component-Id Name Value Type   (type 6 = int32, 9 = float)
 1	1	CA_ROTOR_COUNT	2	6
@@ -19,7 +22,7 @@
 1	1	PWM_AUX_FUNC5	201	6
 1	1	PWM_AUX_MIN5	1352	6
 1	1	PWM_AUX_CENT5	1524	6
-1	1	PWM_AUX_MAX5	1710	6
+1	1	PWM_AUX_MAX5	2000	6
 1	1	PWM_AUX_DIS5	1524	6
 1	1	PWM_AUX_FUNC6	202	6
 1	1	PWM_AUX_MIN6	1413	6
@@ -45,16 +48,19 @@
 # Current-sensor offset, written 2026-10-11 01:48 (was 0). From one charge: 827 mAh returned
 # against about 2030 mAh counted in 1.6 h. Not checked against a current meter; scale unchanged.
 1	1	BAT_V_OFFS_CURR	0.019	9
-1	1	SDLOG_MODE	1	6
+# 2026-12-09: team requested ARM-to-DISARM ULogs. Saved/read back 1 -> 0 over USB;
+# logger restarted without the boot-logging (-e) flag and confirmed idle: Not logging.
+1	1	SDLOG_MODE	0	6
 1	1	MAV_1_CONFIG	0	6
 1	1	UXRCE_DDS_CFG	102	6
 1	1	SER_TEL2_BAUD	921600	6
 #
 # Written 2026-10-06 (docs/bringup_log.md, evening section).
-# No compass in the arming checks or in the estimator: the two compasses disagreed by 73 to
-# 124 degrees and blocked arming; the bridge takes its heading reference at start.
-1	1	SYS_HAS_MAG	0	6
-1	1	EKF2_MAG_TYPE	5	6
+# 2026-11-06: GPS horizontal hold needs an Earth-referenced initial heading.
+# Re-enabled, saved and read back after reboot; external 396809 selected, both healthy.
+# Historical 73--124 degree disagreement remains recorded; loaded interference unverified.
+1	1	SYS_HAS_MAG	1	6
+1	1	EKF2_MAG_TYPE	0	6
 # The kill switch channel also passed to the Pi as aux1 (settings/px4.yaml, rc.kill_aux).
 1	1	RC_MAP_AUX1	6	6
 # Default log set plus the high-rate bit: every sample of attitude, rates and actuator
@@ -66,14 +72,32 @@
 1	1	RC_MAP_THROTTLE	3	6
 1	1	RC2_TRIM	1494	9
 1	1	RC3_TRIM	983	9
-# A GPS module is connected. Indoors it has no fix; a fix arriving in flight would start GPS
-# fusion and move the height estimate. No GPS in the estimator, barometer as height reference.
-# INDOOR setting. Outdoors the team wants GPS (2026-10-06): set EKF2_GPS_CTRL back to 7 there,
-# and sort out the compass first (docs/bringup_log.md, open item 42).
-1	1	EKF2_GPS_CTRL	0	6
+# 2026-11-06: GPS_CTRL 0 -> 5 enabled longitude/latitude and 3D velocity.
+# 2026-11-29, at the team's request: GPS_CTRL 5 -> 7 (GNSS altitude fused). HGT_REF was
+# set 0 -> 1, then back to 0 the same afternoon: the barometer remains the long-term
+# height reference (EKF2_BARO_CTRL=1). Read back after reboot indoors with no fix:
+# GNSS height not yet seen fusing.
+1	1	EKF2_GPS_CTRL	7	6
 1	1	EKF2_HGT_REF	0	6
+# 2026-11-06: stock DDS estimator_status_flags is instance 0. Use the documented
+# single-EKF mode so health and vehicle state refer to the same instance. Sensor
+# hub voting/failover remains; multi-EKF comparison is no longer active.
+# SENS_IMU_MODE 0 -> 1, EKF2_MULTI_IMU 3 -> 0; other two already 1/0.
+# Saved and read back after reboot; ekf2 status reports only ekf2:0.
+1	1	SENS_IMU_MODE	1	6
+1	1	SENS_MAG_MODE	1	6
+1	1	EKF2_MULTI_IMU	0	6
+1	1	EKF2_MULTI_MAG	0	6
 # Level horizon, 2026-10-10 rebuilt mounting: team checked two perpendicular directions
 # with a level, then commander calibrate level completed; parameters read back.
 # Before: X=2.606395, Y=-1.017472 deg. Restart persistence still pending.
 1	1	SENS_BOARD_X_OFF	0.997231	9
 1	1	SENS_BOARD_Y_OFF	-0.311755	9
+1	1	COM_FLTT_LOW_ACT	1	6
+1	1	COM_RCL_EXCEPT	4	6
+# Custom TVC v1.17 firmware, saved and read back after reboot 2026-12-04.
+# No downward range sensor installed. Reject ordinary DISARM while armed.
+# Operator confirms touchdown and ends the flight through STOP or RC KILL.
+1	1	COM_TVC_GUARD	1	6
+1	1	TVC_LND_PWM	1100.0	9
+1	1	TVC_LND_DIST	0.15	9

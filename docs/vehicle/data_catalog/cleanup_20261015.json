@@ -1,0 +1,570 @@
+{
+  "date_kst": "2026-10-15",
+  "authorization": "User permitted deletion of data with no useful information; preserve all unique experiment evidence.",
+  "status": "completed",
+  "actions": [
+    {
+      "action": "replace_incomplete_prefix",
+      "path": "logs/pi/20261010_153438_reframe_hang_control_baseline/bag/bag_0.mcap",
+      "source": "logs/pi/20261011_session_archive/20261010_153438_reframe_hang_control_baseline/bag/bag_0.mcap",
+      "old_bytes": 55304192,
+      "new_bytes": 64542396,
+      "old_sha256": "8afb71317e6cf341a63ab26725dd4d0f3557b31e66b57e92b739e8e3cb99ba66",
+      "new_sha256": "ac7c616b7260b0dcf11bdd14ac0a4eb042df6226d6212a55e88473828eee6d28",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_153438_reframe_hang_control_baseline/bag/bag_0.mcap",
+      "retained": "logs/pi/20261010_153438_reframe_hang_control_baseline/bag/bag_0.mcap",
+      "bytes": 64542396,
+      "sha256": "ac7c616b7260b0dcf11bdd14ac0a4eb042df6226d6212a55e88473828eee6d28",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_153438_reframe_hang_control_baseline/bag/metadata.yaml",
+      "retained": "logs/pi/20261010_153438_reframe_hang_control_baseline/bag/metadata.yaml",
+      "bytes": 15151,
+      "sha256": "f25eee7e15678a2293f21df432a61f54ed70fafbdf74c46480c602e91f14bc4a",
+      "completed": true
+    },
+    {
+      "action": "replace_incomplete_prefix",
+      "path": "logs/pi/20261010_153438_reframe_hang_control_baseline/controller.csv",
+      "source": "logs/pi/20261011_session_archive/20261010_153438_reframe_hang_control_baseline/controller.csv",
+      "old_bytes": 12814270,
+      "new_bytes": 15189102,
+      "old_sha256": "4641c0624c295885994a7292212b303930a8e34d395a8ad05d6970ba07f74783",
+      "new_sha256": "4c8ac4b571c261a6993ad0f232ae49ae2357d11d7086ffede343338a73e0ea87",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_153438_reframe_hang_control_baseline/controller.csv",
+      "retained": "logs/pi/20261010_153438_reframe_hang_control_baseline/controller.csv",
+      "bytes": 15189102,
+      "sha256": "4c8ac4b571c261a6993ad0f232ae49ae2357d11d7086ffede343338a73e0ea87",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_153438_reframe_hang_control_baseline/run.txt",
+      "retained": "logs/pi/20261010_153438_reframe_hang_control_baseline/run.txt",
+      "bytes": 352,
+      "sha256": "aedc6bb25ad81ec9f9ea66f7ffa4aaa9e245e7eddae9a1be42af333c002b60f9",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_153438_reframe_hang_control_baseline/settings/flight.yaml",
+      "retained": "logs/pi/20261010_153438_reframe_hang_control_baseline/settings/flight.yaml",
+      "bytes": 4541,
+      "sha256": "907034ea5b6d249fd8c64b753a95c7cfae9b684c8e3a20465e6e7d590390118c",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_153438_reframe_hang_control_baseline/settings/gains.yaml",
+      "retained": "logs/pi/20261010_153438_reframe_hang_control_baseline/settings/gains.yaml",
+      "bytes": 2252,
+      "sha256": "a7245a235f0e15362b382a0d115a4dde2b7e2fba4f32a5a77c258714f08b04cf",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_153438_reframe_hang_control_baseline/settings/px4.yaml",
+      "retained": "logs/pi/20261010_153438_reframe_hang_control_baseline/settings/px4.yaml",
+      "bytes": 2082,
+      "sha256": "528b915b56d6de7b851098304d4c2e546f941dd43a32531576424a954da6f3fb",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_153438_reframe_hang_control_baseline/settings/vehicle.yaml",
+      "retained": "logs/pi/20261010_153438_reframe_hang_control_baseline/settings/vehicle.yaml",
+      "bytes": 11601,
+      "sha256": "49751b48c4feef9ef18292ae851bfaf207effaf1c1be704efb0326168e043290",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_154027_reframe_hang_control_repeat1/bag/bag_0.mcap",
+      "retained": "logs/pi/20261010_154027_reframe_hang_control_repeat1/bag/bag_0.mcap",
+      "bytes": 32956639,
+      "sha256": "8d718cb0a36b2f9f7bb2a4a6521a6def05e05b3f62b31e27a28144d393b0f3b1",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_154027_reframe_hang_control_repeat1/bag/metadata.yaml",
+      "retained": "logs/pi/20261010_154027_reframe_hang_control_repeat1/bag/metadata.yaml",
+      "bytes": 15148,
+      "sha256": "56ce3c9830de1dcb2033aac049843bdcc847f4f0ff98657f539aa35381cb6366",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_154027_reframe_hang_control_repeat1/controller.csv",
+      "retained": "logs/pi/20261010_154027_reframe_hang_control_repeat1/controller.csv",
+      "bytes": 7779949,
+      "sha256": "51631b97453635fb7f7b852ff6b54ed7244e21e2e83cd174125cbd6795a08c75",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_154027_reframe_hang_control_repeat1/run.txt",
+      "retained": "logs/pi/20261010_154027_reframe_hang_control_repeat1/run.txt",
+      "bytes": 351,
+      "sha256": "4b92a6e443e270a28af6daeab8a5c09ed5e4db536275a6b74255e2b1bfd6ae21",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_154027_reframe_hang_control_repeat1/settings/flight.yaml",
+      "retained": "logs/pi/20261010_154027_reframe_hang_control_repeat1/settings/flight.yaml",
+      "bytes": 4541,
+      "sha256": "907034ea5b6d249fd8c64b753a95c7cfae9b684c8e3a20465e6e7d590390118c",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_154027_reframe_hang_control_repeat1/settings/gains.yaml",
+      "retained": "logs/pi/20261010_154027_reframe_hang_control_repeat1/settings/gains.yaml",
+      "bytes": 2252,
+      "sha256": "a7245a235f0e15362b382a0d115a4dde2b7e2fba4f32a5a77c258714f08b04cf",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_154027_reframe_hang_control_repeat1/settings/px4.yaml",
+      "retained": "logs/pi/20261010_154027_reframe_hang_control_repeat1/settings/px4.yaml",
+      "bytes": 2082,
+      "sha256": "528b915b56d6de7b851098304d4c2e546f941dd43a32531576424a954da6f3fb",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_154027_reframe_hang_control_repeat1/settings/vehicle.yaml",
+      "retained": "logs/pi/20261010_154027_reframe_hang_control_repeat1/settings/vehicle.yaml",
+      "bytes": 11601,
+      "sha256": "49751b48c4feef9ef18292ae851bfaf207effaf1c1be704efb0326168e043290",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_154327_reframe_hang_control_direction_kill/bag/bag_0.mcap",
+      "retained": "logs/pi/20261010_154327_reframe_hang_control_direction_kill/bag/bag_0.mcap",
+      "bytes": 74644336,
+      "sha256": "6a602a087e4a2bb7c5ad961b74ac121841166f52ae3a272bae599499f8293a87",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_154327_reframe_hang_control_direction_kill/bag/metadata.yaml",
+      "retained": "logs/pi/20261010_154327_reframe_hang_control_direction_kill/bag/metadata.yaml",
+      "bytes": 15151,
+      "sha256": "771677e0137a2f0377be68efac4d85f76c809123bb962a10529c3e5f9de50ff1",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_154327_reframe_hang_control_direction_kill/controller.csv",
+      "retained": "logs/pi/20261010_154327_reframe_hang_control_direction_kill/controller.csv",
+      "bytes": 17921223,
+      "sha256": "6ccde4a02410aecee87a8556f13d75986ac5f697ce40b0860a2a020f162424cc",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_154327_reframe_hang_control_direction_kill/run.txt",
+      "retained": "logs/pi/20261010_154327_reframe_hang_control_direction_kill/run.txt",
+      "bytes": 358,
+      "sha256": "989f3756a5cebdddc29e2b157cce162f68754760fac9350369f07122ab5a7f12",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_154327_reframe_hang_control_direction_kill/settings/flight.yaml",
+      "retained": "logs/pi/20261010_154327_reframe_hang_control_direction_kill/settings/flight.yaml",
+      "bytes": 4541,
+      "sha256": "907034ea5b6d249fd8c64b753a95c7cfae9b684c8e3a20465e6e7d590390118c",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_154327_reframe_hang_control_direction_kill/settings/gains.yaml",
+      "retained": "logs/pi/20261010_154327_reframe_hang_control_direction_kill/settings/gains.yaml",
+      "bytes": 2252,
+      "sha256": "a7245a235f0e15362b382a0d115a4dde2b7e2fba4f32a5a77c258714f08b04cf",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_154327_reframe_hang_control_direction_kill/settings/px4.yaml",
+      "retained": "logs/pi/20261010_154327_reframe_hang_control_direction_kill/settings/px4.yaml",
+      "bytes": 2082,
+      "sha256": "528b915b56d6de7b851098304d4c2e546f941dd43a32531576424a954da6f3fb",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_154327_reframe_hang_control_direction_kill/settings/vehicle.yaml",
+      "retained": "logs/pi/20261010_154327_reframe_hang_control_direction_kill/settings/vehicle.yaml",
+      "bytes": 11601,
+      "sha256": "49751b48c4feef9ef18292ae851bfaf207effaf1c1be704efb0326168e043290",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_155539_reframe_direction_repeat_bounded/bag/bag_0.mcap",
+      "retained": "logs/pi/20261010_155539_reframe_direction_repeat_bounded/bag/bag_0.mcap",
+      "bytes": 40203183,
+      "sha256": "a9c614bd515f75f1b86adc5d6b8783a4e7bec0ee8e7240a9584784a7a7c96176",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_155539_reframe_direction_repeat_bounded/bag/metadata.yaml",
+      "retained": "logs/pi/20261010_155539_reframe_direction_repeat_bounded/bag/metadata.yaml",
+      "bytes": 15152,
+      "sha256": "b808ab2882f9f701fdbd7cd569a3bb5a7c4ba19359b2cc31a1125d811fb86930",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_155539_reframe_direction_repeat_bounded/controller.csv",
+      "retained": "logs/pi/20261010_155539_reframe_direction_repeat_bounded/controller.csv",
+      "bytes": 11277273,
+      "sha256": "8db77afb0ec2a83660f1d2328e434a8d30a2cb14b23f1b16e7918726268b5c42",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_155539_reframe_direction_repeat_bounded/run.txt",
+      "retained": "logs/pi/20261010_155539_reframe_direction_repeat_bounded/run.txt",
+      "bytes": 356,
+      "sha256": "df1939443bbb13c5cb9b0155e0ac83494e5bfbff857da76c247268b99aa97cf9",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_155539_reframe_direction_repeat_bounded/settings/flight.yaml",
+      "retained": "logs/pi/20261010_155539_reframe_direction_repeat_bounded/settings/flight.yaml",
+      "bytes": 4541,
+      "sha256": "907034ea5b6d249fd8c64b753a95c7cfae9b684c8e3a20465e6e7d590390118c",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_155539_reframe_direction_repeat_bounded/settings/gains.yaml",
+      "retained": "logs/pi/20261010_155539_reframe_direction_repeat_bounded/settings/gains.yaml",
+      "bytes": 2252,
+      "sha256": "a7245a235f0e15362b382a0d115a4dde2b7e2fba4f32a5a77c258714f08b04cf",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_155539_reframe_direction_repeat_bounded/settings/px4.yaml",
+      "retained": "logs/pi/20261010_155539_reframe_direction_repeat_bounded/settings/px4.yaml",
+      "bytes": 2082,
+      "sha256": "528b915b56d6de7b851098304d4c2e546f941dd43a32531576424a954da6f3fb",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_155539_reframe_direction_repeat_bounded/settings/vehicle.yaml",
+      "retained": "logs/pi/20261010_155539_reframe_direction_repeat_bounded/settings/vehicle.yaml",
+      "bytes": 3500,
+      "sha256": "3d8d85a7b1905851f72062fd218bbdcc8ac709fe80dbbde4a719455634d09447",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_160549_reframe_kill_gate/bag/bag_0.mcap",
+      "retained": "logs/pi/20261010_160549_reframe_kill_gate/bag/bag_0.mcap",
+      "bytes": 6094649,
+      "sha256": "1fda007d5399454905f77582b869fe346ba2f5277566223b46880a348630e7df",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_160549_reframe_kill_gate/bag/metadata.yaml",
+      "retained": "logs/pi/20261010_160549_reframe_kill_gate/bag/metadata.yaml",
+      "bytes": 15131,
+      "sha256": "a44157efc8ebd672299e592b284975c4a3ab6e6f721be15ac3cd3379f040ca3d",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_160549_reframe_kill_gate/controller.csv",
+      "retained": "logs/pi/20261010_160549_reframe_kill_gate/controller.csv",
+      "bytes": 1360384,
+      "sha256": "09666e74f7ad8c3789879c584eab042d6f168a61f88716568fee87022f57779d",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_160549_reframe_kill_gate/run.txt",
+      "retained": "logs/pi/20261010_160549_reframe_kill_gate/run.txt",
+      "bytes": 340,
+      "sha256": "3245489270b1af5dfc6ca87172ccfd44836b45f3e3f47fc4d299161fe05b97d5",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_160549_reframe_kill_gate/settings/flight.yaml",
+      "retained": "logs/pi/20261010_160549_reframe_kill_gate/settings/flight.yaml",
+      "bytes": 4541,
+      "sha256": "907034ea5b6d249fd8c64b753a95c7cfae9b684c8e3a20465e6e7d590390118c",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_160549_reframe_kill_gate/settings/gains.yaml",
+      "retained": "logs/pi/20261010_160549_reframe_kill_gate/settings/gains.yaml",
+      "bytes": 2252,
+      "sha256": "a7245a235f0e15362b382a0d115a4dde2b7e2fba4f32a5a77c258714f08b04cf",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_160549_reframe_kill_gate/settings/px4.yaml",
+      "retained": "logs/pi/20261010_160549_reframe_kill_gate/settings/px4.yaml",
+      "bytes": 2082,
+      "sha256": "528b915b56d6de7b851098304d4c2e546f941dd43a32531576424a954da6f3fb",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_160549_reframe_kill_gate/settings/vehicle.yaml",
+      "retained": "logs/pi/20261010_160549_reframe_kill_gate/settings/vehicle.yaml",
+      "bytes": 11601,
+      "sha256": "49751b48c4feef9ef18292ae851bfaf207effaf1c1be704efb0326168e043290",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_160940_neutral_thrust1200/commands.json",
+      "retained": "logs/pi/20261010_160940_neutral_thrust1200/commands.json",
+      "bytes": 367,
+      "sha256": "bc89b6cd2e93ae234ccfc23a75560373fbf598e0cef741004c75f0f776ac0c8d",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_160940_neutral_thrust1200/sensor.csv",
+      "retained": "logs/pi/20261010_160940_neutral_thrust1200/sensor.csv",
+      "bytes": 437105,
+      "sha256": "2dbbd90a182cf61f5ab847fa1cbbfda866f42c53d646005c7fa582b8d384d537",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_161446_reframe_hanging_thrust50_baseline/bag/bag_0.mcap",
+      "retained": "logs/pi/20261010_161446_reframe_hanging_thrust50_baseline/bag/bag_0.mcap",
+      "bytes": 12238252,
+      "sha256": "a04318fb52d57776bd35eefb58643a146abbb5ca1a98399bb690a77b4a1d9f02",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_161446_reframe_hanging_thrust50_baseline/bag/metadata.yaml",
+      "retained": "logs/pi/20261010_161446_reframe_hanging_thrust50_baseline/bag/metadata.yaml",
+      "bytes": 15135,
+      "sha256": "600e1d6678e1ad1b1f14bdc613a089ed29249813359dec1a76e10436cebab100",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_161446_reframe_hanging_thrust50_baseline/controller.csv",
+      "retained": "logs/pi/20261010_161446_reframe_hanging_thrust50_baseline/controller.csv",
+      "bytes": 3031188,
+      "sha256": "88b380cc77a50f7d7d9fa8cc64ea5360727a1251357e9884347cf253d423a288",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_161446_reframe_hanging_thrust50_baseline/run.txt",
+      "retained": "logs/pi/20261010_161446_reframe_hanging_thrust50_baseline/run.txt",
+      "bytes": 355,
+      "sha256": "c800b5e0d62293db418df26dc1c9e1d6ac1c468928b7e553ea1f55cdf9c4d2d1",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_161446_reframe_hanging_thrust50_baseline/settings/flight.yaml",
+      "retained": "logs/pi/20261010_161446_reframe_hanging_thrust50_baseline/settings/flight.yaml",
+      "bytes": 4541,
+      "sha256": "907034ea5b6d249fd8c64b753a95c7cfae9b684c8e3a20465e6e7d590390118c",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_161446_reframe_hanging_thrust50_baseline/settings/gains.yaml",
+      "retained": "logs/pi/20261010_161446_reframe_hanging_thrust50_baseline/settings/gains.yaml",
+      "bytes": 2252,
+      "sha256": "a7245a235f0e15362b382a0d115a4dde2b7e2fba4f32a5a77c258714f08b04cf",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_161446_reframe_hanging_thrust50_baseline/settings/px4.yaml",
+      "retained": "logs/pi/20261010_161446_reframe_hanging_thrust50_baseline/settings/px4.yaml",
+      "bytes": 2082,
+      "sha256": "528b915b56d6de7b851098304d4c2e546f941dd43a32531576424a954da6f3fb",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_161446_reframe_hanging_thrust50_baseline/settings/vehicle.yaml",
+      "retained": "logs/pi/20261010_161446_reframe_hanging_thrust50_baseline/settings/vehicle.yaml",
+      "bytes": 3500,
+      "sha256": "c99d875dcfc20310fa2b280f5d4d54f67633f38f4cb5bc6a202874522934e60a",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_161640_reframe_hanging_thrust50_fullrange/bag/bag_0.mcap",
+      "retained": "logs/pi/20261010_161640_reframe_hanging_thrust50_fullrange/bag/bag_0.mcap",
+      "bytes": 49033592,
+      "sha256": "9f1a439c150a24c1da3bf6b94bfb429ff1e005a5ef70b8401da3ef97dd95f304",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_161640_reframe_hanging_thrust50_fullrange/bag/metadata.yaml",
+      "retained": "logs/pi/20261010_161640_reframe_hanging_thrust50_fullrange/bag/metadata.yaml",
+      "bytes": 15151,
+      "sha256": "15da8742997511de7f6349a7741fdcedbb8b5cc6a0b805efa71ccd4136892bba",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_161640_reframe_hanging_thrust50_fullrange/controller.csv",
+      "retained": "logs/pi/20261010_161640_reframe_hanging_thrust50_fullrange/controller.csv",
+      "bytes": 11362719,
+      "sha256": "f560e8a5ce55f1678ab0d060bf07c3805fd1b77d2f6aeefad8f2da67dd4bb3e7",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_161640_reframe_hanging_thrust50_fullrange/run.txt",
+      "retained": "logs/pi/20261010_161640_reframe_hanging_thrust50_fullrange/run.txt",
+      "bytes": 356,
+      "sha256": "0cc8e48d849e4c336cccb2acdfb87f51f2c6864116248af270e0356a7100b67b",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_161640_reframe_hanging_thrust50_fullrange/settings/flight.yaml",
+      "retained": "logs/pi/20261010_161640_reframe_hanging_thrust50_fullrange/settings/flight.yaml",
+      "bytes": 4541,
+      "sha256": "907034ea5b6d249fd8c64b753a95c7cfae9b684c8e3a20465e6e7d590390118c",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_161640_reframe_hanging_thrust50_fullrange/settings/gains.yaml",
+      "retained": "logs/pi/20261010_161640_reframe_hanging_thrust50_fullrange/settings/gains.yaml",
+      "bytes": 2252,
+      "sha256": "a7245a235f0e15362b382a0d115a4dde2b7e2fba4f32a5a77c258714f08b04cf",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_161640_reframe_hanging_thrust50_fullrange/settings/px4.yaml",
+      "retained": "logs/pi/20261010_161640_reframe_hanging_thrust50_fullrange/settings/px4.yaml",
+      "bytes": 2082,
+      "sha256": "528b915b56d6de7b851098304d4c2e546f941dd43a32531576424a954da6f3fb",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261010_161640_reframe_hanging_thrust50_fullrange/settings/vehicle.yaml",
+      "retained": "logs/pi/20261010_161640_reframe_hanging_thrust50_fullrange/settings/vehicle.yaml",
+      "bytes": 11601,
+      "sha256": "49751b48c4feef9ef18292ae851bfaf207effaf1c1be704efb0326168e043290",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261011_direction_repeat_bounded_console.txt",
+      "retained": "logs/pi/20261011_direction_repeat_bounded_console.txt",
+      "bytes": 8988,
+      "sha256": "fb72a49c8241ee093ce7ea290167bbf3e7857f9bad2766428c17a8294281dba4",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261011_direction_repeat_settings/change.json",
+      "retained": "logs/pi/20261011_direction_repeat_settings/change.json",
+      "bytes": 371,
+      "sha256": "68a3acc14adf1bcac0bf9fedf5781e32faa072691f8bb4554da56adeade5888f",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261011_direction_repeat_settings/vehicle_before.yaml",
+      "retained": "logs/pi/20261011_direction_repeat_settings/vehicle_before.yaml",
+      "bytes": 11601,
+      "sha256": "49751b48c4feef9ef18292ae851bfaf207effaf1c1be704efb0326168e043290",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261011_hanging_thrust50_baseline_console.txt",
+      "retained": "logs/pi/20261011_hanging_thrust50_baseline_console.txt",
+      "bytes": 6022,
+      "sha256": "d21bf5e1b6dfe4c172d90cd6b6fbc996c4b9e653c0afd4c548cdce6821c8b4d2",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261011_hanging_thrust50_fullrange_console.txt",
+      "retained": "logs/pi/20261011_hanging_thrust50_fullrange_console.txt",
+      "bytes": 9775,
+      "sha256": "03f489a5a8be9db272001acb9a683df48c0bc43d8bfbe0744018a49907b20346",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261011_hanging_thrust50_settings/change.json",
+      "retained": "logs/pi/20261011_hanging_thrust50_settings/change.json",
+      "bytes": 715,
+      "sha256": "52e5e980c9fa335ad8f1975e8d3c0cf152e28cfd4f648ddcd121f7f9204f8184",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_session_archive/20261011_hanging_thrust50_settings/vehicle_before.yaml",
+      "retained": "logs/pi/20261011_hanging_thrust50_settings/vehicle_before.yaml",
+      "bytes": 11601,
+      "sha256": "49751b48c4feef9ef18292ae851bfaf207effaf1c1be704efb0326168e043290",
+      "completed": true
+    },
+    {
+      "action": "remove_exact_duplicate",
+      "path": "logs/pi/20261011_handoff_records.tar.gz",
+      "retained": "logs/bench/20261010_reframe/20261011_handoff_records.tar.gz",
+      "bytes": 105829683,
+      "sha256": "3aceb4995661c1ab525502eb670be8a574a2b00a9bb047a52bd0f35f08e9f1ca",
+      "completed": true
+    },
+    {
+      "action": "remove_empty_file",
+      "path": "logs/bench/20261010_reframe/ground_station.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "completed": true
+    },
+    {
+      "action": "remove_empty_file",
+      "path": "logs/bench/20261010_reframe/gui_pi_only.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "completed": true
+    }
+  ],
+  "net_bytes_released": 442573694
+}

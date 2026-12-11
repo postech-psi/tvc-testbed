@@ -1,0 +1,179 @@
+{
+  "checked_on": "2026-11-10",
+  "scope": "Primary papers and author implementations. Read-only source inspection; no author code executed or copied into production.",
+  "code_manifest": "out/attitude_learning/research_selection/literature/learning/code_manifest.json",
+  "papers": [
+    {
+      "id": "elokda2021",
+      "title": "Data-enabled predictive control for quadcopters",
+      "venue": "International Journal of Robust and Nonlinear Control, 2021",
+      "doi": "10.1002/rnc.5686",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9291934/",
+      "inspection": "Full method, experiments and code/data links read",
+      "equation_or_section": "Hankel data consistency, regularization, outer position loop and 25 Hz experiment",
+      "implementation": "https://gitlab.ethz.ch/elokdae/crazyflie-deepc-simulation",
+      "implementation_status": "Author repository landing found; contents not retrievable in this audit, not executed",
+      "our_boundary": "Existing body-rate inner loop and mocap outer position experiment; not direct servo attitude control"
+    },
+    {
+      "id": "coulson2019deepc",
+      "title": "Data-Enabled Predictive Control: In the Shallows of the DeePC",
+      "url": "https://arxiv.org/abs/1811.05890",
+      "inspection": "Abstract and foundational formulation via subsequent full primary papers",
+      "our_boundary": "LTI informative-trajectory assumptions; no nonlinear hardware guarantee"
+    },
+    {
+      "id": "coulson2019robust",
+      "title": "Regularized and Distributionally Robust Data-Enabled Predictive Control",
+      "url": "https://arxiv.org/abs/1903.06804",
+      "inspection": "Abstract; regularization role corroborated in full later primary papers",
+      "our_boundary": "Distributional guarantees require specified ambiguity and stochastic assumptions"
+    },
+    {
+      "id": "dorfler2022",
+      "title": "Bridging direct and indirect data-driven control formulations via regularizations and relaxations",
+      "url": "https://arxiv.org/html/2101.01273",
+      "inspection": "Full Sections IV/V on regularization and identification relationship",
+      "our_boundary": "Same-data SPC and projection regularization are necessary comparators; generic norm penalties are not equivalent"
+    },
+    {
+      "id": "mattsson2024",
+      "title": "On the Equivalence of Direct and Indirect Data-Driven Predictive Control Approaches",
+      "url": "https://arxiv.org/html/2403.05860",
+      "inspection": "Introduction, equivalence results and regularization interpretation read",
+      "our_boundary": "Direct formulation does not inherently add information or dominate a matched predictor"
+    },
+    {
+      "id": "dinkla_cldeepc",
+      "title": "Closed-loop data-enabled predictive control and its equivalence with closed-loop subspace predictive control",
+      "url": "https://arxiv.org/html/2402.14374",
+      "inspection": "Method, closed-loop noise issue and predictor equivalence read; official code read",
+      "implementation": "https://github.com/TUDelft-DataDrivenControl/Automatica2024_CL-DeePC",
+      "commit": "a68df8afaeb636531794c8daca7665c577b74283",
+      "license": "MIT",
+      "code_files_read": ["README.md", "CITATION.md", "LICENSE.md", "src/@CL_DeePC/CL_DeePC.m", "src/@Generalized_DeePC/make_YALMIP_solver.m", "src/@Generalized_DeePC/optimizer_solve.m"],
+      "our_boundary": "Official options have implementation restrictions; no execution or arbitrary estimator-consistency claim"
+    },
+    {
+      "id": "wang2023iv",
+      "title": "Data-driven predictive control using closed-loop data: An instrumental variable approach",
+      "url": "https://arxiv.org/abs/2309.05916",
+      "inspection": "Abstract lead",
+      "our_boundary": "Candidate for feedback-noise bias; not implemented or validated here"
+    },
+    {
+      "id": "breschi2023gamma",
+      "title": "Data-driven predictive control in a stochastic setting: a unified framework",
+      "url": "https://arxiv.org/abs/2203.10846",
+      "primary_pdf": "https://re.public.polimi.it/bitstream/11311/1260823/2/11311-1260823_Breschi.pdf",
+      "inspection": "Primary abstract and method framing; later FCE full method read",
+      "our_boundary": "Separate initial-condition and future trajectory optimization; no new vehicle implementation"
+    },
+    {
+      "id": "chiuso2025fce",
+      "title": "Harnessing uncertainty for a separation principle in direct data-driven predictive control",
+      "venue": "Automatica 173 (2025) 112070",
+      "doi": "10.1016/j.automatica.2024.112070",
+      "url": "https://arxiv.org/html/2312.14788",
+      "inspection": "Full introduction, Theorem 1 equations27 and implementation source inspected",
+      "implementation": "https://github.com/marcofabris92/a-separation-principle-in-d3pc",
+      "commit": "a467dc3c2a3641d4fd16e97dae5e7d7e92eaecd0",
+      "license": "No license located; not vendored",
+      "code_files_read": ["README.md", "dpc_ini.m", "ol_DeePC.m", "reg_weight.m"],
+      "our_boundary": "Covariance-aware quadratic loss under predictor assumptions; author warns constrained CVX code insufficiently tested"
+    },
+    {
+      "id": "pereida2018ilc",
+      "title": "Transfer Learning for High-Precision Trajectory Tracking Through L1 Adaptive Feedback and Iterative Learning",
+      "url": "https://arxiv.org/html/1807.05289",
+      "inspection": "Full repeated-task formulation and equations24-29; reused in earlier adaptive-setups audit",
+      "our_boundary": "Our ILC is independent finite-basis adaptation, not the original iteration Kalman estimator or full L1 feedback"
+    },
+    {
+      "id": "bristow2008",
+      "title": "Weighting Matrix Design for Robust Monotonic Convergence in Norm Optimal Iterative Learning Control",
+      "venue": "American Control Conference, 2008",
+      "doi": "10.1109/ACC.2008.4587213",
+      "url": "https://scholarsmine.mst.edu/mec_aereng_facwork/3393/",
+      "inspection": "Primary author repository abstract",
+      "our_boundary": "SISO LTI bounded multiplicative uncertainty result; our three-model mean-cost QP does not inherit robust monotonic theorem"
+    },
+    {
+      "id": "parikh2019",
+      "title": "Integral Concurrent Learning: Adaptive Control with Parameter Convergence without PE or State Derivatives",
+      "venue": "International Journal of Adaptive Control and Signal Processing, 2019",
+      "doi": "10.1002/acs.2945",
+      "url": "https://arxiv.org/html/1512.03464",
+      "primary_pdf": "https://scc-lab.github.io/Preprints/SCC.Parikh.Kamalapurkar.ea2019.pdf",
+      "inspection": "Method and finite-excitation condition read",
+      "our_boundary": "Integral measurements avoid derivatives but not finite rank or a correct regressor; unknown ring dynamics remain"
+    },
+    {
+      "id": "neuralfly2022",
+      "title": "Neural-Fly enables rapid learning for agile flight in strong winds",
+      "url": "https://arxiv.org/abs/2205.06908",
+      "implementation": "https://github.com/aerorobotics/neural-fly",
+      "inspection": "Prior flight_domain source audit and current README/source relevance check",
+      "our_boundary": "Force/position residual representation; body-attitude adaptation is an explicit transplant with latent-actuation label error"
+    },
+    {
+      "id": "lindi2026",
+      "title": "Learned Incremental Nonlinear Dynamic Inversion for Quadrotors with and without Slung Payloads",
+      "url": "https://arxiv.org/html/2503.09441v2",
+      "inspection": "Primary full text and prior source audit; teacher/actuator-information distinction retained",
+      "our_boundary": "Training and deployment sensor assumptions differ; no encoder-free TVC recovery proof"
+    },
+    {
+      "id": "pidnet2026",
+      "title": "Robust PIDNet Control of a Dual-Actuator Thrust Vectoring Platform",
+      "url": "https://arxiv.org/html/2607.27793",
+      "inspection": "Abstract, platform geometry, control/adaptation equations and experimental setup read",
+      "our_boundary": "Actuator-displacement feedback on fixed-base linear-actuator rig; convex Lyapunov analysis is not a convex online optimizer"
+    },
+    {
+      "id": "calme2026dddob",
+      "title": "Data-Driven Disturbance-Observer-Based Actuator-Space Control of a Dual-Axis Thrust-Vectoring Platform",
+      "authors": ["Connor Calme", "Lundon Salley", "Luis F. Zapata-Rivera", "Aldo J. Munoz-Vazquez"],
+      "venue": "Applied Sciences 16(16), 8330, 21 August2026",
+      "doi": "10.3390/app16168330",
+      "url": "https://www.mdpi.com/2076-3417/16/16/8330",
+      "inspection": "Full method, sections4-6, experimental section8, discussion and data statement read",
+      "implementation_status": "No official public implementation verified; data author-on-request",
+      "our_boundary": "Encoder data required; dual-motor HIL, not free-flight body control. Tracking proof starts with saturation inactive and gain alignment. Own algebraic audit: Proposition2 strict contraction does not hold in allowed delta=0 edge case because orthogonal eigenvalue is1. Reported positive-regularization experiment is distinct."
+    },
+    {
+      "id": "epfl2022tvc",
+      "title": "Optimal Thrust Vector Control of an Electric Small-Scale Rocket Prototype",
+      "doi": "10.1109/ICRA46639.2022.9811938",
+      "url": "https://infoscience.epfl.ch/record/288898/files/TVCDronePaper_ICRA2022.pdf",
+      "inspection": "Publisher abstract read, prior official PolyMPC application source audit reused; PDF fetch currently429. Closest free-flight TVC MPC/estimation prior art",
+      "our_boundary": "TVC plus MPC plus observer is already established; new contribution must be more specific"
+    },
+    {
+      "id": "quadrocket2026",
+      "title": "QuadRocket: An Aerial Robotic Testbed for Adaptive Thrust-Vector Control of Rocket-Like Vehicles",
+      "venue": "Accepted IEEE Transactions on Aerospace and Electronic Systems, 2026",
+      "doi": "10.1109/TAES.2026.3706328",
+      "url": "https://arxiv.org/html/2607.02474",
+      "inspection": "Full model/control-point transformation, adaptation, dynamic-surface and flight setup/results read",
+      "implementation_status": "No official executable repository verified",
+      "our_boundary": "Quadrotor actuator and externally measured orientations differ from hidden servo state; constant-disturbance theory is not arbitrary-push recovery"
+    },
+    {
+      "id": "manchester2010",
+      "title": "Input Design for System Identification via Convex Relaxation",
+      "url": "https://arxiv.org/html/1009.5614",
+      "inspection": "Full method and relaxation/rounding interpretation read",
+      "our_boundary": "Library-weight logdet allocation is convex; general amplitude-constrained waveform synthesis is not automatically convex"
+    },
+    {
+      "id": "hildebrand2009",
+      "title": "Closed-loop Optimal Input Design: the Partial Correlation Approach",
+      "venue": "IFAC2009",
+      "doi": "10.3182/20090706-3-FR-2004.00154",
+      "url": "https://www.sciencedirect.com/science/article/pii/S1474667016387687",
+      "inspection": "Primary abstract and LMI moment formulation description",
+      "our_boundary": "Closed-loop design requires model-class and correlation assumptions; not executed here"
+    }
+  ]
+}

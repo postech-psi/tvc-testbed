@@ -1,0 +1,209 @@
+{
+  "date_kst": "2026-11-04",
+  "source_catalogue": "docs/vehicle/data_catalog/flight_session_20261104.json",
+  "description": "Whole-record model/gain analysis before independently reviewed video contact windows; no claim of improved universal physical forecast",
+  "settings": [
+    {
+      "path": "out/session_model_20261104/settings/flight.yaml",
+      "sha256": "c62fbcc924904d34684550e1278f34af6e1d6cf8fb3eec01c521cabcbc914463"
+    },
+    {
+      "path": "out/session_model_20261104/settings/gains.yaml",
+      "sha256": "504d2b8747790db52211cebdd54d730eef28fd8f04b10fafd3024ae461d326ea"
+    },
+    {
+      "path": "out/session_model_20261104/settings/px4.yaml",
+      "sha256": "7d9512fb50c2c031205c26f18f2145ebafc159129542c775f19ec24d9e297961"
+    },
+    {
+      "path": "out/session_model_20261104/settings/vehicle.yaml",
+      "sha256": "8a54c6523273bd8b33ee2edb2f1bd8dbffbb5a31ad48ca5387f7616e8b4a29a6"
+    }
+  ],
+  "programs": [
+    {
+      "path": "tools/analysis/session_model_20261104.py",
+      "sha256": "f4f284cef42aedd5cdb857f3ed63cb7b8f45d895f8bb874d37c493812807036b"
+    },
+    {
+      "path": "tests/test_session_model.py",
+      "sha256": "13f597fdc1d03baf7dff8c007f921e5d41c1410aee638f25a149b0112ab4d0d6"
+    },
+    {
+      "path": "tools/analysis/r6b_r9_prediction.py",
+      "sha256": "00d0dc793dabfb73131e82d5befbc7517351e81cc18d7f19eab9d1d5d2ddf625"
+    },
+    {
+      "path": "tools/analysis/replacement_model_validation.py",
+      "sha256": "7d5869f6cb1ad824ca7f4851c11978310496e8125f270adc2b3d982d3578af71"
+    },
+    {
+      "path": "src/tvc_control/tvc_control/physics/actuators.py",
+      "sha256": "023f4e876720906ecc8e67dd937eb54918865328db8682d1a9d4b1c8ff62667e"
+    },
+    {
+      "path": "src/tvc_control/tvc_control/physics/rigidbody.py",
+      "sha256": "7fc52d08c7ac9ab38c5e6924fdc5ad11345aad8d43a1a5aace64a76f45319f11"
+    },
+    {
+      "path": "src/tvc_control/tvc_control/control/flight.py",
+      "sha256": "d1bff87cbdb76960cb82316119d6811690099f4e7745dffa842f290a3bc7a8b0"
+    }
+  ],
+  "generated_files": [
+    {
+      "path": "out/session_model_20261104/preparation.json",
+      "bytes": 8920,
+      "sha256": "00b8e4da1e2c3b81790a156230ade0c6f4757b8d682d32383c77ccfd3efad3ed"
+    },
+    {
+      "path": "out/session_model_20261104/forecast_errors.csv",
+      "bytes": 817334,
+      "sha256": "95eb11f7922251ff83ff4e9af676f9a217820e5f08a7afc432b1db403bc1e872"
+    },
+    {
+      "path": "out/session_model_20261104/forecast_scores.csv",
+      "bytes": 41200,
+      "sha256": "690ef2fb76291c216cb2c73955aad8cda8f2e0b66a15195916db35f778fdaafa"
+    },
+    {
+      "path": "out/session_model_20261104/validation.json",
+      "bytes": 2481,
+      "sha256": "5641dffae20697be90eb72b761f6408b2625e37b22c6032064f5a4149b92150e"
+    },
+    {
+      "path": "out/session_model_20261104/path_errors.csv",
+      "bytes": 119115,
+      "sha256": "78af236502ae0fc4218500c43d69e63b722f47eaaacb2222432ad7fa140e6ea1"
+    },
+    {
+      "path": "out/session_model_20261104/path_scores.csv",
+      "bytes": 3608,
+      "sha256": "a18ee80c68fa2e6980b607999a3594d2c2e41caed43c68518f6c68fb1d45dbfa"
+    },
+    {
+      "path": "out/session_model_20261104/whole_flight_selection.csv",
+      "bytes": 1238,
+      "sha256": "09944cbf5a99a15d97d33e2cee3847e472b6b90ade9282f2f246ebbbdc024962"
+    },
+    {
+      "path": "out/session_model_20261104/diagnostics.json",
+      "bytes": 6199,
+      "sha256": "8845a13e10a7144c4e96d5b806fbc6a78342750b4fc84a8a65021479a081efdd"
+    },
+    {
+      "path": "out/session_model_20261104/recovery_predictions.csv",
+      "bytes": 30578,
+      "sha256": "761995cc729c81c7db7af431ca8cf7ff91b7bde867b247e54d8b143fad32ff88"
+    },
+    {
+      "path": "out/session_model_20261104/recovery_scores.csv",
+      "bytes": 1452,
+      "sha256": "54c2e1b6b2a15b16b4826f23af381fee933e426d33619581aaaad3a69c57368a"
+    },
+    {
+      "path": "out/session_model_20261104/gain_coarse.csv",
+      "bytes": 41697,
+      "sha256": "71afd8ca7fda14917daed5c1a2620998ad7cb10be8f7a515200bb10d0c411907"
+    },
+    {
+      "path": "out/session_model_20261104/gain_coarse_summary.csv",
+      "bytes": 2691,
+      "sha256": "109dc1517fc5747f06eb176d2e6f68b7e384dc1919ba1c73b81847938d131b29"
+    },
+    {
+      "path": "out/session_model_20261104/gain_coarse_method.json",
+      "bytes": 3429,
+      "sha256": "57bd9d23fdc248d4b59ee1bc5568055b4df5583c5aabb06b058a624c856a52d4"
+    },
+    {
+      "path": "out/session_model_20261104/gain_robust.csv",
+      "bytes": 152206,
+      "sha256": "3048046adec59932cd4049b441e86658f129f9fa162df82b26828bf415e32e32"
+    },
+    {
+      "path": "out/session_model_20261104/gain_robust_summary.csv",
+      "bytes": 961,
+      "sha256": "f9dcd2f6bd1fcdf7edfc4ca03fc1aadf291f6f1f6686faa83c4fb40c89aeb9de"
+    },
+    {
+      "path": "out/session_model_20261104/gain_robust_method.json",
+      "bytes": 3430,
+      "sha256": "11e8a3824a14359a96b24e768e663f8f965bfb383a9fdffa4bb084cf9c1f134e"
+    },
+    {
+      "path": "out/session_model_20261104/gain_paired_summary.csv",
+      "bytes": 1298,
+      "sha256": "c96636bb83be8ef9dc04ae03cd3578ce21921c8066de0491918289cb476ab195"
+    },
+    {
+      "path": "out/session_model_20261104/gain_paired_cases.csv",
+      "bytes": 126771,
+      "sha256": "85f1c96e2244dc6d33f08bf168945e0efa16640db563013b7b018078df411ced"
+    },
+    {
+      "path": "out/session_model_20261104/all_flown_gains.csv",
+      "bytes": 9069,
+      "sha256": "cfe446ba89ba5404ed0a8fd40b49904c09fa01fc63ce683914f052054416c658"
+    },
+    {
+      "path": "out/session_model_20261104/gain_history.json",
+      "bytes": 19454,
+      "sha256": "d2091039a248889f7bbe52cfb69d9510232b8feb84733de89842ebf80d82e959"
+    },
+    {
+      "path": "out/session_model_20261104/command_burden.csv",
+      "bytes": 1269,
+      "sha256": "355eaf5c4539b9274449dfeae8199911a8cf2ba5e5889c0f780d35f66aef5e6c"
+    },
+    {
+      "path": "out/session_model_20261104/integration_step_check.csv",
+      "bytes": 3701,
+      "sha256": "7b5ac53967f2fc378d92514bc307d374e0cccdd5f833fb70ce0735d24ab86b49"
+    },
+    {
+      "path": "out/session_model_20261104/model_and_gain_comparison.png",
+      "bytes": 198723,
+      "sha256": "2fecc9795c6e85a99541c880f9d8ae8ca156fd46c872cf1abdb0f297fd321b83"
+    },
+    {
+      "path": "out/session_model_20261104/model_and_gain_comparison.svg",
+      "bytes": 147691,
+      "sha256": "d184d1b33456fb32a22c0f6c62340a4426e57e693875925a92f6c8a457f5341c"
+    }
+  ],
+  "checks": {
+    "forecast_origins": 164,
+    "held_out_origins": 106,
+    "prediction_endpoint_rows": 7380,
+    "coarse_gain_rollouts": 372,
+    "stress_gain_rollouts": 1296,
+    "recovery_rows": 216,
+    "identical_origins_across_methods": true,
+    "training_validation_ids_disjoint": true,
+    "future_boundary_audits": [
+      {
+        "ulog_id": 114,
+        "origin_s": 46.00169999999999,
+        "maximum_absolute_difference": 0.0,
+        "future_states_outputs_poisoned": true
+      },
+      {
+        "ulog_id": 119,
+        "origin_s": 58.002193999999996,
+        "maximum_absolute_difference": 0.0,
+        "future_states_outputs_poisoned": true
+      }
+    ],
+    "synthetic_physics_and_analysis_tests": "15 passed in 1.28s",
+    "integration_check_max_settling_s": 0.02,
+    "integration_check_max_rebound_deg": 0.0435501855146487,
+    "no_hardware_access": true,
+    "no_deployed_gain_or_stick_changes": true
+  },
+  "stage_source_hashes": {
+    "preparation": "8c8d8e690e0bb48dd66f3b183caac62dc7d5d0f9dd55a1ad7d787963f588739a",
+    "validation": "f8e239af8cd6be33eb402a2e2dd72e7a37593e5e300e830b7b076a7f0c4e309f",
+    "note": "Stages were authored incrementally; these generation-time hashes are retained. The final source above reproduces the numerical methods and archives new execution source snapshots."
+  }
+}

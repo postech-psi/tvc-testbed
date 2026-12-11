@@ -24,12 +24,15 @@ class SitlIsolation(unittest.TestCase):
         self.env = dict(os.environ, PX4_DIR=str(self.base / "px4"),
                         TVC_WS=str(self.base / "ws"), TVC_SITL_RUN=str(self.base / "run"))
         self.env.pop("TVC_SITL_DOMAIN_ID", None)
+        self.env.pop("TVC_SITL_BUILD", None)
         self.marker = self.base / "unexpected-process"
-        binary = self.base / "px4/build/px4_sitl_default/bin/px4"
+        self.build = self.base / "px4/build/px4_sitl_nolockstep"
+        binary = self.build / "bin/px4"
         binary.parent.mkdir(parents=True)
         binary.write_text("#!/bin/sh\ntouch '" + str(self.marker) + "'\nexit 99\n")
         binary.chmod(0o755)
-        self.rcs = self.base / "px4/build/px4_sitl_default/etc/init.d-posix/rcS"
+        (self.build / "px4_boardconfig.h").write_text("#define CONFIG_BOARD_NOLOCKSTEP 1\n")
+        self.rcs = self.build / "etc/init.d-posix/rcS"
         self.rcs.parent.mkdir(parents=True)
         self.rcs.write_text("# intentionally missing required isolation hooks\n")
 
@@ -55,6 +58,22 @@ class SitlIsolation(unittest.TestCase):
         result = self.command(HELPER, "start")
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("before client start", result.stderr)
+        self.assertFalse(self.marker.exists())
+
+    def test_lockstep_or_unknown_clock_build_is_rejected_before_any_process(self):
+        for header in ("", "#define CONFIG_BOARD_LOCKSTEP 1\n"):
+            with self.subTest(header=header):
+                (self.build / "px4_boardconfig.h").write_text(header)
+                result = self.command(HELPER, "start")
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("no-lockstep", result.stderr)
+                self.assertFalse(self.marker.exists())
+
+    def test_explicit_build_override_is_checked_instead_of_default(self):
+        self.env["TVC_SITL_BUILD"] = str(self.base / "missing alternate build")
+        result = self.command(HELPER, "start")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn(self.env["TVC_SITL_BUILD"], result.stdout)
         self.assertFalse(self.marker.exists())
 
     def test_hooks_after_client_start_are_rejected(self):

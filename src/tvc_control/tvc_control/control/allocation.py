@@ -192,6 +192,25 @@ def allocated_body_moment(delta, T, tau_p, params: VehicleParams):
             my + params.cg_trim_x * T, tau_p * ci * co)
 
 
+def allocate_ring_target(delta_des, Mz, T_des, params: VehicleParams):
+    """Bound a direct ring request and allocate thrust and body-z moment."""
+    thrust = clamp(T_des, params.T_min, params.T_max)
+    delta = tuple(clamp(v, lo, hi) for v, lo, hi in
+                  zip(delta_des, params.delta_min, params.delta_max))
+    loss = math.cos(delta[0]) * math.cos(delta[1])
+    axial = Mz / max(loss, 1e-6)
+    torque = clamp(axial, *roll_limits(thrust, params))
+    u_a, u_b, T1, T2 = motor_setpoint(thrust, torque, params)
+    requested = allocated_body_moment(delta_des, thrust, torque, params)
+    return Allocation(delta_cmd=delta, T_cmd=thrust, tau_p=torque, T1=T1, T2=T2,
+                      u_a=u_a, u_b=u_b, gimbal_saturated=any(
+                          not isclose(want, got) for want, got in zip(delta_des, delta)),
+                      roll_saturated=not isclose(axial, torque),
+                      thrust_saturated=not isclose(T_des, thrust),
+                      requested_moment=(*requested[:2], Mz),
+                      achieved_moment=allocated_body_moment(delta, thrust, torque, params))
+
+
 def allocate(M_des, T_des, params: VehicleParams):
     """Desired body moment (3,) and total thrust -> Allocation.
 

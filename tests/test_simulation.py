@@ -219,7 +219,8 @@ def historical_nominal_flight(cfg):
     Enable exact controller CG compensation and its level-thrust lean explicitly.
     This is not a readiness test of the rebuilt vehicle or unknown-CG rejection.
     Its production settings keep both unverified corrections disabled, checked
-    separately below; emergency-stop tests also retain the production defaults.
+    separately below. This historical fixture explicitly omits the new ten-second
+    preflight reference; HeightPreflightRehearsal covers the production gate.
     """
     cg = (-0.0037, 0.0003, 0.097)
     inertia = dict(Ix=0.0336, Iy=0.0350, Iz=0.00609, Ixy=0.0, Ixz=0.0, Iyz=0.0)
@@ -238,13 +239,18 @@ def historical_nominal_flight(cfg):
     known = replace(params, m=vehicle.mass, L=vehicle.L,
                     dx=-cg[0], dy=-cg[1], cg_trim_x=cg[0], cg_trim_y=cg[1],
                     lateral_moment_response=((1.0, 0.0), (0.0, 1.0)), **inertia)
-    cfg = replace(cfg, control={**(cfg.control or {}), "level_thrust": True})
+    cfg = replace(cfg, ground_reference_s=0.0,
+                  control={**(cfg.control or {}), "level_thrust": True})
     with patch("tvc_control.flight_sim.load", return_value=vehicle):
         return simulate_flight(cfg, vparams=known)
 
 
 class Rehearsal(unittest.TestCase):
-    """Historical nominal performance benchmark; stops use production defaults."""
+    """Historical performance/stop timing with explicit legacy height preparation.
+
+    Stop thresholds remain production defaults; absolute 8 s fault schedules
+    intentionally omit the new calibration wait so they still occur in flight.
+    """
 
     SHORT = dict(hold_s=4.0, t_final=20.0, pilot_holds_position=True)
 
@@ -298,7 +304,8 @@ class Rehearsal(unittest.TestCase):
         self.assertLess(r["metrics"]["max_tilt_deg"], 12.0)
 
     def test_1_someone_stops_it(self):
-        r = simulate_flight(FlightConfig(stop_at_s=8.0, hold_s=10.0, t_final=10.0))
+        r = simulate_flight(FlightConfig(stop_at_s=8.0, hold_s=10.0, t_final=10.0,
+                                        ground_reference_s=0.0))
         m = r["metrics"]
         self.assertEqual(m["end"], "operator stop")
         after = r["t_s"] > 8.4
@@ -306,27 +313,49 @@ class Rehearsal(unittest.TestCase):
         self.assertEqual(r["armed"][after].max(), 0.0)
 
     def test_2_it_tips_over(self):
-        r = simulate_flight(FlightConfig(pushes=(push(8.0, 0.6, 8.0, 0.0),), hold_s=10.0, t_final=11.0))
+        r = simulate_flight(FlightConfig(pushes=(push(8.0, 0.6, 8.0, 0.0),), hold_s=10.0, t_final=11.0,
+                                        ground_reference_s=0.0))
         self.assertIn("tipped over", r["metrics"]["end"])
         self.assertEqual(r["armed"][-1], 0.0)
 
     def test_3_a_link_is_lost(self):
         limit = load_flight()["stops"]["link_timeout_s"]
         for cause in ("controller_dies_at_s", "freeze_state_at_s"):
-            r = simulate_flight(FlightConfig(hold_s=10.0, t_final=10.0, **{cause: 8.0}))
+            r = simulate_flight(FlightConfig(hold_s=10.0, t_final=10.0, ground_reference_s=0.0,
+                                            **{cause: 8.0}))
             self.assertIn("link lost", r["metrics"]["end"], cause)
             self.assertAlmostEqual(r["metrics"]["end_s"], 8.0 + limit, delta=0.05)
         # A pause shorter than the limit is ridden through: the flight goes on and lands.
-        r = simulate_flight(FlightConfig(hold_s=6.0, controller_pause=(8.0, 0.6)))
+        r = simulate_flight(FlightConfig(hold_s=6.0, controller_pause=(8.0, 0.6),
+                                        ground_reference_s=0.0))
         self.assertEqual(r["metrics"]["end"], "landed")
         # The whole computer gone: nothing on it can act, PX4 disarms by itself.
-        r = simulate_flight(FlightConfig(hold_s=10.0, t_final=10.0, pi_dies_at_s=8.0))
+        r = simulate_flight(FlightConfig(hold_s=10.0, t_final=10.0, pi_dies_at_s=8.0,
+                                        ground_reference_s=0.0))
         self.assertTrue(any("disarmed by PX4" in text for _, text in r["events"]))
         self.assertEqual(r["armed"][-1], 0.0)
 
     def test_same_seed_gives_the_same_run(self):
         again = historical_nominal_flight(FlightConfig(**self.SHORT))
         np.testing.assert_array_equal(self.flight["feet_m"], again["feet_m"])
+
+
+class HeightPreflightRehearsal(unittest.TestCase):
+    def test_real_default_reference_precedes_simulated_arming(self):
+        r = simulate_flight(FlightConfig(t_final=11.0, ideal_sensors=True))
+        required = load_flight()["flight"]["ground_reference_s"]
+        self.assertEqual(r["profile"].ground_reference_s, required)
+        self.assertGreaterEqual(r["metrics"]["armed_s"], required)
+        self.assertLess(r["metrics"]["armed_s"], required + .2)
+        before = r["t_s"] < required
+        self.assertEqual(r["armed"][before].max(), 0.0)
+        self.assertEqual(r["thrust_N"][before].max(), 0.0)
+
+    def test_missing_preflight_states_cannot_satisfy_reference(self):
+        r = simulate_flight(FlightConfig(t_final=11.0, ideal_sensors=True, freeze_state_at_s=5.0))
+        self.assertIsNone(r["metrics"]["armed_s"])
+        self.assertEqual(r["armed"].max(), 0.0)
+        self.assertEqual(r["thrust_N"].max(), 0.0)
 
 
 if __name__ == "__main__":

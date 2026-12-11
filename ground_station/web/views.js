@@ -339,7 +339,7 @@ export class GimbalView {
     // Bars: motor A, motor B (0 to 1), thrust as a fraction of the weight (0 to the cap).
     const x0 = w - barsW, top = 26, bottom = h - 24, bw = (barsW - 26) / 3;
     const bars = [['A', cmd ? cmd.motor_a : null, 1, colors.s1], ['B', cmd ? cmd.motor_b : null, 1, colors.s3],
-                  ['T/W', thrustFraction, cap || 1.25, colors.accent]];
+                  ['T/W', thrustFraction, cap || Math.max(1, thrustFraction || 0), colors.accent]];
     bars.forEach(([name, value, full, color], i) => {
       const x = x0 + i * (bw + 8);
       g.fillStyle = colors['border-soft'];

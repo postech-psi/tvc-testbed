@@ -1,0 +1,1137 @@
+{
+  "session_date_kst": "2026-11-03/04",
+  "verified_at_kst": "2026-11-06T22:09:44.627562+09:00",
+  "policy": "Preserve every received recent original regardless of length, outcome, hand/tether contact or presentation selection. Hiding a video never authorizes deleting its source.",
+  "immutable_originals": true,
+  "all_present_and_hash_verified": true,
+  "files": [
+    {
+      "path": "logs/analysis/20261104_full_retrieval/card_after.json",
+      "bytes": 8031,
+      "sha256": "0fe0ac2e4c1103a517140805addc60b853d31959af1b2f05cf561a2aa3469a25",
+      "kind": "retrieval_receipt"
+    },
+    {
+      "path": "logs/analysis/20261104_full_retrieval/card_before.json",
+      "bytes": 8029,
+      "sha256": "c184e24415c4c659363e5bd8c33366d4ee13845cb8a9d95aa45c9c97300738b4",
+      "kind": "retrieval_receipt"
+    },
+    {
+      "path": "logs/analysis/20261104_full_retrieval/card_paths.txt",
+      "bytes": 7059,
+      "sha256": "f1780192d298b11747f74a3ee68b6a41ce57200c66156620dadc87fcb6029d07",
+      "kind": "retrieval_receipt"
+    },
+    {
+      "path": "logs/analysis/20261104_full_retrieval/download.progress.log",
+      "bytes": 17183,
+      "sha256": "cd707b19d831f8d22b7449194009884f25c7aa3ff7b00b391cf627f7520fbdd7",
+      "kind": "retrieval_receipt"
+    },
+    {
+      "path": "logs/analysis/20261104_full_retrieval/download.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "retrieval_receipt"
+    },
+    {
+      "path": "logs/analysis/20261104_full_retrieval/download.stdout.txt",
+      "bytes": 5138,
+      "sha256": "59ee6020a995f99e5f957ff603f93f706aa0a4fbb9f0b7713e8511ae81f20491",
+      "kind": "retrieval_receipt"
+    },
+    {
+      "path": "logs/analysis/20261104_full_retrieval/download_today.py",
+      "bytes": 2523,
+      "sha256": "94317fc9f549b50e2df35aa5336aa786bfff99eadc64e8d15a60b07f7452a41b",
+      "kind": "retrieval_receipt"
+    },
+    {
+      "path": "logs/analysis/20261104_full_retrieval/downloads.json",
+      "bytes": 2493,
+      "sha256": "caf80bda3326435bd73bb073a21ec9fd4272e69774db91b531bd5d0b954c9a72",
+      "kind": "retrieval_receipt"
+    },
+    {
+      "path": "logs/analysis/20261104_full_retrieval/ftp_reader_source.py",
+      "bytes": 4312,
+      "sha256": "52633fd042f5beff6c5c5ba0c770a35db73222f9323dd8b5695f49e42c08afc4",
+      "kind": "retrieval_receipt"
+    },
+    {
+      "path": "logs/analysis/20261104_full_retrieval/ftp_validation.json",
+      "bytes": 142,
+      "sha256": "ecdc905aec658d5289d191eb3f301cf4dde1bcf7a1cf0d3319d394ef8c51ae3e",
+      "kind": "retrieval_receipt"
+    },
+    {
+      "path": "logs/analysis/20261104_full_retrieval/scope.json",
+      "bytes": 349,
+      "sha256": "d82d7856c10baf07c6cd1747439539bd3fc395dfe9b2ffb7f7d24c9f5c807cee",
+      "kind": "retrieval_receipt"
+    },
+    {
+      "path": "logs/bench/20261106_full_acquisition/previous_pi_versions/20261103_143503_flight_session_fast/controller.csv",
+      "bytes": 14749930,
+      "sha256": "3ba3e165df5579d421f0ea2e364c17ac6ea2495527f87ddd2ab14cc47adab088",
+      "kind": "pi_original_snapshot",
+      "superseded_source_path": "logs/pi/20261103_143503_flight_session_fast/controller.csv",
+      "note": "Earlier partial local copy retained unchanged; full source recovered 2026-11-06."
+    },
+    {
+      "path": "logs/ground/20261103_231007_flight/events.txt",
+      "bytes": 181,
+      "sha256": "4d9cb39dfebc4556fda6147a08bc9d7ffe9ddd09d8a97dc52ee075d62d3c53fa",
+      "kind": "ground_original"
+    },
+    {
+      "path": "logs/ground/20261103_231007_flight/metadata.json",
+      "bytes": 1313,
+      "sha256": "ac58bc58da466d676ad11578bec483057e1266fa2d08e7e8ea8ab34536b83163",
+      "kind": "ground_original"
+    },
+    {
+      "path": "logs/ground/20261103_231007_flight/telemetry.jsonl",
+      "bytes": 724616,
+      "sha256": "4776a427cd362f9cf8a8f72235a16b532edada3cbd392b78cf7cff933ac2069a",
+      "kind": "ground_original"
+    },
+    {
+      "path": "logs/ground/20261103_231301_flight/events.txt",
+      "bytes": 181,
+      "sha256": "48cbd106b6d439fdf5ed31671326a1ae910d533eb840098532cd4383783db83a",
+      "kind": "ground_original"
+    },
+    {
+      "path": "logs/ground/20261103_231301_flight/metadata.json",
+      "bytes": 1313,
+      "sha256": "ac58bc58da466d676ad11578bec483057e1266fa2d08e7e8ea8ab34536b83163",
+      "kind": "ground_original"
+    },
+    {
+      "path": "logs/ground/20261103_231301_flight/telemetry.jsonl",
+      "bytes": 540233,
+      "sha256": "a80230d6ea3ce986b1101a5a07f29b6aa6c97fd69b9894333088852e3be55edf",
+      "kind": "ground_original"
+    },
+    {
+      "path": "logs/ground/20261103_231610_flight/events.txt",
+      "bytes": 181,
+      "sha256": "e6d303b828710ea96cf1b63b6c0294abbfd73e190109243f03d63c5f0b26a206",
+      "kind": "ground_original"
+    },
+    {
+      "path": "logs/ground/20261103_231610_flight/metadata.json",
+      "bytes": 1313,
+      "sha256": "ac58bc58da466d676ad11578bec483057e1266fa2d08e7e8ea8ab34536b83163",
+      "kind": "ground_original"
+    },
+    {
+      "path": "logs/ground/20261103_231610_flight/telemetry.jsonl",
+      "bytes": 686896,
+      "sha256": "01c1a31beb2dd4adc8d98a42580cf68a23e115146680715852b70cd2581220ad",
+      "kind": "ground_original"
+    },
+    {
+      "path": "logs/ground/20261103_232602_flight/events.txt",
+      "bytes": 317,
+      "sha256": "37ad4b9bfaf81bfd1fe7fd401b8ac47d1d2614adaab2a609d2a55b5b41582650",
+      "kind": "ground_original"
+    },
+    {
+      "path": "logs/ground/20261103_232602_flight/metadata.json",
+      "bytes": 1313,
+      "sha256": "ac58bc58da466d676ad11578bec483057e1266fa2d08e7e8ea8ab34536b83163",
+      "kind": "ground_original"
+    },
+    {
+      "path": "logs/ground/20261103_232602_flight/telemetry.jsonl",
+      "bytes": 277417,
+      "sha256": "15b5e1e353ebc5d2e7ff6b215f1c694996d65add5d409a2ddd00111a89c5d827",
+      "kind": "ground_original"
+    },
+    {
+      "path": "logs/ground/20261103_233713_flight/events.txt",
+      "bytes": 317,
+      "sha256": "71e021ede23c109cdc828bdf95b094e9a5e1079a97f3ede49e813b8841487416",
+      "kind": "ground_original"
+    },
+    {
+      "path": "logs/ground/20261103_233713_flight/metadata.json",
+      "bytes": 1313,
+      "sha256": "ac58bc58da466d676ad11578bec483057e1266fa2d08e7e8ea8ab34536b83163",
+      "kind": "ground_original"
+    },
+    {
+      "path": "logs/ground/20261103_233713_flight/telemetry.jsonl",
+      "bytes": 1314806,
+      "sha256": "8b8bed104e26a11d656132a6f4a909ee4d76ed49dd39185a8cbbe63b87e75a25",
+      "kind": "ground_original"
+    },
+    {
+      "path": "logs/ground/20261104_002721_flight/events.txt",
+      "bytes": 317,
+      "sha256": "95885c1b6465f483d0c938e84e366f7eab65cf5122915288afa248982d675b15",
+      "kind": "ground_original"
+    },
+    {
+      "path": "logs/ground/20261104_002721_flight/metadata.json",
+      "bytes": 1313,
+      "sha256": "ac58bc58da466d676ad11578bec483057e1266fa2d08e7e8ea8ab34536b83163",
+      "kind": "ground_original"
+    },
+    {
+      "path": "logs/ground/20261104_002721_flight/telemetry.jsonl",
+      "bytes": 1864754,
+      "sha256": "d5c09499255ddd407cbe345a9d3f8f5f0cf872425f6d443dbd986da15536d4d0",
+      "kind": "ground_original"
+    },
+    {
+      "path": "logs/ground/20261104_003618_flight/events.txt",
+      "bytes": 677,
+      "sha256": "405708ca5fbccfa444363a7eb4628e0ec2d1b2b6ccfab32c2d12c5374c3ac9fb",
+      "kind": "ground_original"
+    },
+    {
+      "path": "logs/ground/20261104_003618_flight/metadata.json",
+      "bytes": 1313,
+      "sha256": "ac58bc58da466d676ad11578bec483057e1266fa2d08e7e8ea8ab34536b83163",
+      "kind": "ground_original"
+    },
+    {
+      "path": "logs/ground/20261104_003618_flight/telemetry.jsonl",
+      "bytes": 716730,
+      "sha256": "2933942ff2527d11ae0f4e677c1df4fcc807eb41475d0c255c82fefb936311c3",
+      "kind": "ground_original"
+    },
+    {
+      "path": "logs/ground/20261104_004432_flight/events.txt",
+      "bytes": 317,
+      "sha256": "0945035582d8a5553af271feb9afc1ca5a14cd46bbd447be1258edd4aa90617e",
+      "kind": "ground_original"
+    },
+    {
+      "path": "logs/ground/20261104_004432_flight/metadata.json",
+      "bytes": 1313,
+      "sha256": "ac58bc58da466d676ad11578bec483057e1266fa2d08e7e8ea8ab34536b83163",
+      "kind": "ground_original"
+    },
+    {
+      "path": "logs/ground/20261104_004432_flight/telemetry.jsonl",
+      "bytes": 809939,
+      "sha256": "bb0a67cf593a702a327f32ad22fcefc239dc2b6aa44c469fa20b7de867937bb3",
+      "kind": "ground_original"
+    },
+    {
+      "path": "logs/ground/20261104_004711_flight/events.txt",
+      "bytes": 317,
+      "sha256": "366ea66d33db41be8861de18a6f84532b77a6b12ba3c63d6e9d36c9a78e1aafd",
+      "kind": "ground_original"
+    },
+    {
+      "path": "logs/ground/20261104_004711_flight/metadata.json",
+      "bytes": 1313,
+      "sha256": "ac58bc58da466d676ad11578bec483057e1266fa2d08e7e8ea8ab34536b83163",
+      "kind": "ground_original"
+    },
+    {
+      "path": "logs/ground/20261104_004711_flight/telemetry.jsonl",
+      "bytes": 1820638,
+      "sha256": "2440ec7c7927ddb2a90a1cecaf3e03fed256bb40fabfa0cc31a7728123c90f28",
+      "kind": "ground_original"
+    },
+    {
+      "path": "logs/ground/20261104_004905_flight/events.txt",
+      "bytes": 317,
+      "sha256": "ed779e11950a712fc05110a86da5a9a7f702ca38252e8ce5ba04b354d8f4b303",
+      "kind": "ground_original"
+    },
+    {
+      "path": "logs/ground/20261104_004905_flight/metadata.json",
+      "bytes": 1313,
+      "sha256": "ac58bc58da466d676ad11578bec483057e1266fa2d08e7e8ea8ab34536b83163",
+      "kind": "ground_original"
+    },
+    {
+      "path": "logs/ground/20261104_004905_flight/telemetry.jsonl",
+      "bytes": 2114824,
+      "sha256": "e3d99ef986571332cdb44dc547bb732e8b95672b140823c0c4b302184b67c16c",
+      "kind": "ground_original"
+    },
+    {
+      "path": "logs/ground/20261104_005813_flight/events.txt",
+      "bytes": 317,
+      "sha256": "f970c6d517cbdd804616a47be11693839c2ce8e5f7185ba577ac170d99cb4ace",
+      "kind": "ground_original"
+    },
+    {
+      "path": "logs/ground/20261104_005813_flight/metadata.json",
+      "bytes": 1313,
+      "sha256": "ac58bc58da466d676ad11578bec483057e1266fa2d08e7e8ea8ab34536b83163",
+      "kind": "ground_original"
+    },
+    {
+      "path": "logs/ground/20261104_005813_flight/telemetry.jsonl",
+      "bytes": 2471665,
+      "sha256": "d35251b3894165ec72eba06cd0bbff59745914ca4404d78d680df80fc339b193",
+      "kind": "ground_original"
+    },
+    {
+      "path": "logs/pi/20261103_140903_hover1_candidate/bag/bag_0.mcap",
+      "bytes": 28921856,
+      "sha256": "f60aa4982ad8679facbf46cbe2b682e1e2e0b54ef7bc72b8525f7dd94ef3feef",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_140903_hover1_candidate/controller.csv",
+      "bytes": 7220774,
+      "sha256": "45c17bc62b040934edeea17b71bd6a205e9342d04994989749843cf2b4f2b01e",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_140903_hover1_candidate/run.txt",
+      "bytes": 376,
+      "sha256": "0448b63e4bdaf2b9ad1e89ce5fe15ffa2bb965febcb10918785ce5c5317dfa43",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_140903_hover1_candidate/settings/flight.yaml",
+      "bytes": 5311,
+      "sha256": "c62fbcc924904d34684550e1278f34af6e1d6cf8fb3eec01c521cabcbc914463",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_140903_hover1_candidate/settings/gains.yaml",
+      "bytes": 4965,
+      "sha256": "b0a9e511812dc8dc9a661e7b1836e06a0f5863bc96a6678c94e9d74b3e2cc1d9",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_140903_hover1_candidate/settings/px4.yaml",
+      "bytes": 2198,
+      "sha256": "6a3648564dae8b2f3db7e59ea5df00f4372aae17dabf72517cc0666ed53f14c0",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_140903_hover1_candidate/settings/vehicle.yaml",
+      "bytes": 12140,
+      "sha256": "8a54c6523273bd8b33ee2edb2f1bd8dbffbb5a31ad48ca5387f7616e8b4a29a6",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_141233_hover1b_candidate/bag/bag_0.mcap",
+      "bytes": 17653745,
+      "sha256": "7781b86f6c34216d6f1e8829ed52ced26c9351ee32b7b7ec198fd605830c7f4f",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_141233_hover1b_candidate/bag/metadata.yaml",
+      "bytes": 15591,
+      "sha256": "1e2534487c5c65eb35c19b3ae7b0976a8bdabe2c375572d775927290de88f533",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_141233_hover1b_candidate/controller.csv",
+      "bytes": 4237938,
+      "sha256": "265b27e4434e593aaa6e58bdcc77360ac3afae13ca18a355087f060986349a6c",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_141233_hover1b_candidate/run.txt",
+      "bytes": 377,
+      "sha256": "0c94245350119d761b72bbd2329f0cc9557cff54015b437f438c30f4ae916845",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_141233_hover1b_candidate/settings/flight.yaml",
+      "bytes": 5311,
+      "sha256": "c62fbcc924904d34684550e1278f34af6e1d6cf8fb3eec01c521cabcbc914463",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_141233_hover1b_candidate/settings/gains.yaml",
+      "bytes": 4965,
+      "sha256": "b0a9e511812dc8dc9a661e7b1836e06a0f5863bc96a6678c94e9d74b3e2cc1d9",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_141233_hover1b_candidate/settings/px4.yaml",
+      "bytes": 2198,
+      "sha256": "6a3648564dae8b2f3db7e59ea5df00f4372aae17dabf72517cc0666ed53f14c0",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_141233_hover1b_candidate/settings/vehicle.yaml",
+      "bytes": 12140,
+      "sha256": "8a54c6523273bd8b33ee2edb2f1bd8dbffbb5a31ad48ca5387f7616e8b4a29a6",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_141531_hover1c_candidate/bag/bag_0.mcap",
+      "bytes": 65411682,
+      "sha256": "62472650bab8395fde01c4cec0bcf2db653366c7dcbe5d3d0a3a4179e8417b63",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_141531_hover1c_candidate/bag/metadata.yaml",
+      "bytes": 15151,
+      "sha256": "d38583eb8018281a74471b705d98eb20cce96fdfbb04aec78953cb912b35f5a5",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_141531_hover1c_candidate/controller.csv",
+      "bytes": 15580141,
+      "sha256": "de944271581c3adc255f57de536e61b53969599d351a5fe426de5464c5fa9005",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_141531_hover1c_candidate/run.txt",
+      "bytes": 377,
+      "sha256": "2833649b3c21d2381e29b47090d598e5a5e58a2f325c0978b4299588f65cc4a8",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_141531_hover1c_candidate/settings/flight.yaml",
+      "bytes": 5311,
+      "sha256": "c62fbcc924904d34684550e1278f34af6e1d6cf8fb3eec01c521cabcbc914463",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_141531_hover1c_candidate/settings/gains.yaml",
+      "bytes": 4965,
+      "sha256": "b0a9e511812dc8dc9a661e7b1836e06a0f5863bc96a6678c94e9d74b3e2cc1d9",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_141531_hover1c_candidate/settings/px4.yaml",
+      "bytes": 2198,
+      "sha256": "6a3648564dae8b2f3db7e59ea5df00f4372aae17dabf72517cc0666ed53f14c0",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_141531_hover1c_candidate/settings/vehicle.yaml",
+      "bytes": 12140,
+      "sha256": "8a54c6523273bd8b33ee2edb2f1bd8dbffbb5a31ad48ca5387f7616e8b4a29a6",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_142335_flight_session_candidate/bag/bag_0.mcap",
+      "bytes": 126903259,
+      "sha256": "be19c885f238a7b43a7c765975babc756286d7f824591c917ccb022a57353f92",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_142335_flight_session_candidate/bag/metadata.yaml",
+      "bytes": 15154,
+      "sha256": "4a8991a247d517ba355e13205aa88427534c40ec0cb047bd3727be1b06dec5ee",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_142335_flight_session_candidate/controller.csv",
+      "bytes": 29653795,
+      "sha256": "f0e0fa9c7a920b8ec3363017ea6ec21d05f2b73e7fba81e9e89e595e9d07382f",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_142335_flight_session_candidate/run.txt",
+      "bytes": 384,
+      "sha256": "f2105f9596d03f968b28edc88f58b0f257f762996bc86616a40f4be8df89ed0c",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_142335_flight_session_candidate/settings/flight.yaml",
+      "bytes": 5311,
+      "sha256": "c62fbcc924904d34684550e1278f34af6e1d6cf8fb3eec01c521cabcbc914463",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_142335_flight_session_candidate/settings/gains.yaml",
+      "bytes": 4965,
+      "sha256": "b0a9e511812dc8dc9a661e7b1836e06a0f5863bc96a6678c94e9d74b3e2cc1d9",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_142335_flight_session_candidate/settings/px4.yaml",
+      "bytes": 2334,
+      "sha256": "7d9512fb50c2c031205c26f18f2145ebafc159129542c775f19ec24d9e297961",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_142335_flight_session_candidate/settings/vehicle.yaml",
+      "bytes": 12140,
+      "sha256": "8a54c6523273bd8b33ee2edb2f1bd8dbffbb5a31ad48ca5387f7616e8b4a29a6",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_143503_flight_session_fast/bag/bag_0.mcap",
+      "bytes": 135394859,
+      "sha256": "01acb41cc5fb49cfa53bce2a6bc487614b1c55a9298bbde6edb6cfd1b2d4638f",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_143503_flight_session_fast/bag/metadata.yaml",
+      "bytes": 15155,
+      "sha256": "94622b1fa1675f434197c173bbaf95c1bd8fbe6250c46907909a2c557fe210a6",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_143503_flight_session_fast/controller.csv",
+      "bytes": 32624882,
+      "sha256": "c3c6c82f2277429c78612ec75e5c149803ae72b930d788df147dde700ddd6e4b",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_143503_flight_session_fast/run.txt",
+      "bytes": 374,
+      "sha256": "f02addd2e489c817e63302598f214b1ae43d51e8062f6ba11f9ae7612a2e1cf0",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_143503_flight_session_fast/settings/flight.yaml",
+      "bytes": 5311,
+      "sha256": "c62fbcc924904d34684550e1278f34af6e1d6cf8fb3eec01c521cabcbc914463",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_143503_flight_session_fast/settings/gains.yaml",
+      "bytes": 4965,
+      "sha256": "b0a9e511812dc8dc9a661e7b1836e06a0f5863bc96a6678c94e9d74b3e2cc1d9",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_143503_flight_session_fast/settings/px4.yaml",
+      "bytes": 2334,
+      "sha256": "7d9512fb50c2c031205c26f18f2145ebafc159129542c775f19ec24d9e297961",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_143503_flight_session_fast/settings/vehicle.yaml",
+      "bytes": 12140,
+      "sha256": "8a54c6523273bd8b33ee2edb2f1bd8dbffbb5a31ad48ca5387f7616e8b4a29a6",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_143503_flight_session_fast/snapshot.json",
+      "bytes": 351,
+      "sha256": "c0b4542a2b6d7d4a0073f07cfa25d600e580697d6015b59b611c5cf0aa7ef04a",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_152253_station_fast_20261104_002248/bag/bag_0.mcap",
+      "bytes": 2090913,
+      "sha256": "67a0dca14c048892edcaf342e6adcdb7d37ebf64e47fea7daa180b3583986dd6",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_152253_station_fast_20261104_002248/bag/metadata.yaml",
+      "bytes": 16517,
+      "sha256": "39c1eb952e871245e4a8ed99e134daa99708ec7b093fce9002be4de61ec29aca",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_152253_station_fast_20261104_002248/controller.csv",
+      "bytes": 419786,
+      "sha256": "17a340d49ccbbff72bf6d8028ce5c107762b095442b97036a3e47db9c0fbab66",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_152253_station_fast_20261104_002248/run.txt",
+      "bytes": 385,
+      "sha256": "b1a88e4563b731e039df0cf3576ab4a9e93ed8212a78d6bccb6cf677c808e083",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_152253_station_fast_20261104_002248/settings/flight.yaml",
+      "bytes": 5311,
+      "sha256": "c62fbcc924904d34684550e1278f34af6e1d6cf8fb3eec01c521cabcbc914463",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_152253_station_fast_20261104_002248/settings/gains.yaml",
+      "bytes": 4965,
+      "sha256": "b0a9e511812dc8dc9a661e7b1836e06a0f5863bc96a6678c94e9d74b3e2cc1d9",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_152253_station_fast_20261104_002248/settings/px4.yaml",
+      "bytes": 2334,
+      "sha256": "7d9512fb50c2c031205c26f18f2145ebafc159129542c775f19ec24d9e297961",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_152253_station_fast_20261104_002248/settings/vehicle.yaml",
+      "bytes": 12140,
+      "sha256": "8a54c6523273bd8b33ee2edb2f1bd8dbffbb5a31ad48ca5387f7616e8b4a29a6",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_152646_station_fast_20261104_002641/bag/bag_0.mcap",
+      "bytes": 28934144,
+      "sha256": "a2fa6f95a1a69a0aeae352598c9e5d8c9ee5f6d9f3c7e45cd12bca7595a260bf",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_152646_station_fast_20261104_002641/controller.csv",
+      "bytes": 8338894,
+      "sha256": "833fb10936eaf95b9ff0104e915f025c05be09bd819f898122973b43cdc98895",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_152646_station_fast_20261104_002641/run.txt",
+      "bytes": 383,
+      "sha256": "0d3a749f8b4e50eedf327820a71324ce581d2b2928df7d8276bde7e079c424e6",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_152646_station_fast_20261104_002641/settings/flight.yaml",
+      "bytes": 5311,
+      "sha256": "c62fbcc924904d34684550e1278f34af6e1d6cf8fb3eec01c521cabcbc914463",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_152646_station_fast_20261104_002641/settings/gains.yaml",
+      "bytes": 4965,
+      "sha256": "b0a9e511812dc8dc9a661e7b1836e06a0f5863bc96a6678c94e9d74b3e2cc1d9",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_152646_station_fast_20261104_002641/settings/px4.yaml",
+      "bytes": 2334,
+      "sha256": "7d9512fb50c2c031205c26f18f2145ebafc159129542c775f19ec24d9e297961",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_152646_station_fast_20261104_002641/settings/vehicle.yaml",
+      "bytes": 12140,
+      "sha256": "8a54c6523273bd8b33ee2edb2f1bd8dbffbb5a31ad48ca5387f7616e8b4a29a6",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_153543_station_fast_20261104_003536/bag/bag_0.mcap",
+      "bytes": 6803456,
+      "sha256": "335706513ea2c829d60c89d2c4658beb03fd55e039f3b5e708ed745d28ee5e77",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_153543_station_fast_20261104_003536/controller.csv",
+      "bytes": 1426770,
+      "sha256": "c43c8b2df5955577fee5041da168dd65cb916589a47665ab29e47593cc5c0193",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_153543_station_fast_20261104_003536/run.txt",
+      "bytes": 383,
+      "sha256": "5e3e15328b2b02cb4b1b32f3c492b3b0c177d79ae06df355ae0b1edb14419df2",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_153543_station_fast_20261104_003536/settings/flight.yaml",
+      "bytes": 5311,
+      "sha256": "c62fbcc924904d34684550e1278f34af6e1d6cf8fb3eec01c521cabcbc914463",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_153543_station_fast_20261104_003536/settings/gains.yaml",
+      "bytes": 4965,
+      "sha256": "b0a9e511812dc8dc9a661e7b1836e06a0f5863bc96a6678c94e9d74b3e2cc1d9",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_153543_station_fast_20261104_003536/settings/px4.yaml",
+      "bytes": 2334,
+      "sha256": "7d9512fb50c2c031205c26f18f2145ebafc159129542c775f19ec24d9e297961",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_153543_station_fast_20261104_003536/settings/vehicle.yaml",
+      "bytes": 12140,
+      "sha256": "8a54c6523273bd8b33ee2edb2f1bd8dbffbb5a31ad48ca5387f7616e8b4a29a6",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_154402_station_fast_20261104_004351/bag/bag_0.mcap",
+      "bytes": 117170246,
+      "sha256": "6c38b9bdc2b8fba608bc1c853a1b453688e4fe8acff8c32a810c95838d08ff48",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_154402_station_fast_20261104_004351/bag/metadata.yaml",
+      "bytes": 15153,
+      "sha256": "4eafda05b09eaa2df7db6716de6d6f1fb0b15ef6ae779eb516dc16cbd25743cf",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_154402_station_fast_20261104_004351/controller.csv",
+      "bytes": 31006548,
+      "sha256": "a1eb2584a41177ae858b5ce427eab6c24312e71c4458eacacd371106e13504f0",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_154402_station_fast_20261104_004351/run.txt",
+      "bytes": 383,
+      "sha256": "c4f0304a1d8194811e111b6c6459e80b65665cb5615e294f44f5b6f5d650ac60",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_154402_station_fast_20261104_004351/settings/flight.yaml",
+      "bytes": 5311,
+      "sha256": "c62fbcc924904d34684550e1278f34af6e1d6cf8fb3eec01c521cabcbc914463",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_154402_station_fast_20261104_004351/settings/gains.yaml",
+      "bytes": 4965,
+      "sha256": "b0a9e511812dc8dc9a661e7b1836e06a0f5863bc96a6678c94e9d74b3e2cc1d9",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_154402_station_fast_20261104_004351/settings/px4.yaml",
+      "bytes": 2334,
+      "sha256": "7d9512fb50c2c031205c26f18f2145ebafc159129542c775f19ec24d9e297961",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_154402_station_fast_20261104_004351/settings/vehicle.yaml",
+      "bytes": 12140,
+      "sha256": "8a54c6523273bd8b33ee2edb2f1bd8dbffbb5a31ad48ca5387f7616e8b4a29a6",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_155744_station_fast_plus_20261104_005741/bag/bag_0.mcap",
+      "bytes": 30229000,
+      "sha256": "3914f152b15db519173ce247144da86977ff49ecf9b1b0f3f1a4c39e3f47be25",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_155744_station_fast_plus_20261104_005741/bag/metadata.yaml",
+      "bytes": 15148,
+      "sha256": "2a84a7a730dd7f53b672eb58bae499000379bc280e46522f3969e9174810e94e",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_155744_station_fast_plus_20261104_005741/controller.csv",
+      "bytes": 9012424,
+      "sha256": "057524457053515b6cc44fe81b34ba34354e72f9fb021184d006869d72c7a4c3",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_155744_station_fast_plus_20261104_005741/run.txt",
+      "bytes": 393,
+      "sha256": "e7527e9e11604807fa2637826a49741cb9fa41405205f91936f95be4499c4a51",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_155744_station_fast_plus_20261104_005741/settings/flight.yaml",
+      "bytes": 5311,
+      "sha256": "c62fbcc924904d34684550e1278f34af6e1d6cf8fb3eec01c521cabcbc914463",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_155744_station_fast_plus_20261104_005741/settings/gains.yaml",
+      "bytes": 5552,
+      "sha256": "504d2b8747790db52211cebdd54d730eef28fd8f04b10fafd3024ae461d326ea",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_155744_station_fast_plus_20261104_005741/settings/px4.yaml",
+      "bytes": 2334,
+      "sha256": "7d9512fb50c2c031205c26f18f2145ebafc159129542c775f19ec24d9e297961",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/pi/20261103_155744_station_fast_plus_20261104_005741/settings/vehicle.yaml",
+      "bytes": 12140,
+      "sha256": "8a54c6523273bd8b33ee2edb2f1bd8dbffbb5a31ad48ca5387f7616e8b4a29a6",
+      "kind": "pi_original"
+    },
+    {
+      "path": "logs/px4/px4_109_20261103_141042.ulg",
+      "bytes": 96036698,
+      "sha256": "944e8302123ca8a623a0b34e1ddba26a9113af31feecd8078525e9bcd7249852",
+      "kind": "pixhawk_original"
+    },
+    {
+      "path": "logs/px4/px4_110_20261103_141324.ulg",
+      "bytes": 1672724,
+      "sha256": "e585775abb611bd65378761715c18e939544d32afb2bb67b84afd52b672676b0",
+      "kind": "pixhawk_original"
+    },
+    {
+      "path": "logs/px4/px4_111_20261103_141642.ulg",
+      "bytes": 2249181,
+      "sha256": "f201f41e00a0e6696d06b7bd5281bfa1a18ce85afac4f662251764a2f958138d",
+      "kind": "pixhawk_original"
+    },
+    {
+      "path": "logs/px4/px4_112_20261103_142608.ulg",
+      "bytes": 564217,
+      "sha256": "5b39034949b7860b1d1053b4d9ff0b88143683dc526337cecf2dc94858e2e405",
+      "kind": "pixhawk_original"
+    },
+    {
+      "path": "logs/px4/px4_113_20261103_143816.ulg",
+      "bytes": 4244609,
+      "sha256": "7a6e1daf4c4925e758f4e0fea7ae8674313eee56f53a3335809ad1241662172e",
+      "kind": "pixhawk_original"
+    },
+    {
+      "path": "logs/px4/px4_114_20261103_152854.ulg",
+      "bytes": 169106500,
+      "sha256": "4236e9c329ccbad016fbe8ae4e71cbb0fed2d318731b54b41f52c76d8571d7ed",
+      "kind": "pixhawk_original"
+    },
+    {
+      "path": "logs/px4/px4_115_20261103_153646.ulg",
+      "bytes": 26760185,
+      "sha256": "6789b77d31954e16fe6ffb3127ae6928608cd4e3aba94b0727267864938d1feb",
+      "kind": "pixhawk_original"
+    },
+    {
+      "path": "logs/px4/px4_116_20261103_154508.ulg",
+      "bytes": 11334619,
+      "sha256": "a48fcaa2a4becb07531634b37aa10f708f32f4611b46764f42d9d4a879e80c94",
+      "kind": "pixhawk_original"
+    },
+    {
+      "path": "logs/px4/px4_117_20261103_154842.ulg",
+      "bytes": 5975539,
+      "sha256": "3091ae1bbdd1c2829cea8262e250921b00559f8ce38fc2ee59f6efb211acaf69",
+      "kind": "pixhawk_original"
+    },
+    {
+      "path": "logs/px4/px4_118_20261103_155052.ulg",
+      "bytes": 7043875,
+      "sha256": "5a2eef0aaef82d2f1846adb4f4ce4660c0a1b05f30844548f25e1d38a9ed0720",
+      "kind": "pixhawk_original"
+    },
+    {
+      "path": "logs/px4/px4_119_20261103_160020.ulg",
+      "bytes": 8279242,
+      "sha256": "a21640ead3f43adb38e60cc524175cf5f051e5b701c0a175dd2200140050102c",
+      "kind": "pixhawk_original"
+    },
+    {
+      "path": "logs/video/20261103_04/IMG_3855.MP4",
+      "bytes": 16795250,
+      "sha256": "99b0ab56168a9fa2d3c14f6aab12b860a9fe2ef6313eaf40b2e48c6a6e9be996",
+      "kind": "video_original"
+    },
+    {
+      "path": "logs/video/20261103_04/IMG_3856.MP4",
+      "bytes": 13233245,
+      "sha256": "0c4924c1df7f1a8137b5d2cc111ef25ac37e978e6627b26540986ff3dd795f44",
+      "kind": "video_original"
+    },
+    {
+      "path": "logs/video/20261103_04/IMG_3857.MP4",
+      "bytes": 122995,
+      "sha256": "1ea0776a68489398e36648d08f2d17e64edbc1612d97ec764e847710e6094186",
+      "kind": "video_original"
+    },
+    {
+      "path": "logs/video/20261103_04/IMG_3858.MP4",
+      "bytes": 9746660,
+      "sha256": "ae182b49784e9ff61f76f04da2c9271e49d54fdd8f0e428ae4ff5b83970ac12a",
+      "kind": "video_original"
+    },
+    {
+      "path": "logs/video/20261103_04/IMG_3859.MP4",
+      "bytes": 27688892,
+      "sha256": "df706715bf0710e5cbb06063f620d65647f5bb873916fb3907332742ea55e8ea",
+      "kind": "video_original"
+    },
+    {
+      "path": "logs/video/20261103_04/IMG_3860.MP4",
+      "bytes": 40459587,
+      "sha256": "55a41d88f27f8914f5e3a59f29ef72b173d4435504345675b6523027c8b1906b",
+      "kind": "video_original"
+    },
+    {
+      "path": "logs/video/20261103_04/IMG_3861.MP4",
+      "bytes": 14495022,
+      "sha256": "85a88bc253a914c3154bec27e3b97f4763365887818c0b4d03050b1348f98bb1",
+      "kind": "video_original"
+    },
+    {
+      "path": "logs/video/20261103_04/IMG_3862.MP4",
+      "bytes": 13159525,
+      "sha256": "4d7a22bd8d260ea0291f204e9b530de1b6b4f8eca1826b6bb17bdb2554890f4b",
+      "kind": "video_original"
+    },
+    {
+      "path": "logs/video/20261103_04/IMG_3863.MP4",
+      "bytes": 40028813,
+      "sha256": "fa8d64e8821e9725cefe08bbb6e296efd5abf570827236fb4c9239710f562e97",
+      "kind": "video_original"
+    },
+    {
+      "path": "logs/video/20261103_04/IMG_3864.MP4",
+      "bytes": 45383220,
+      "sha256": "df3f6e9db578ae9d6c45d0a919892243b79683f0a8afd5b9baec255521a1f2b8",
+      "kind": "video_original"
+    },
+    {
+      "path": "logs/video/20261103_04/IMG_3865.MP4",
+      "bytes": 65242945,
+      "sha256": "4c918d017596dd1093faccf3906439d22530f2d16db386009c977e6f3f15355f",
+      "kind": "video_original"
+    }
+  ],
+  "counts": {
+    "ground_original": 33,
+    "pi_original": 78,
+    "pi_original_snapshot": 1,
+    "pixhawk_original": 11,
+    "retrieval_receipt": 11,
+    "video_original": 11
+  },
+  "total_bytes": 1347183958,
+  "folders": {
+    "pi": [
+      "logs/pi/20261103_140903_hover1_candidate",
+      "logs/pi/20261103_141233_hover1b_candidate",
+      "logs/pi/20261103_141531_hover1c_candidate",
+      "logs/pi/20261103_142335_flight_session_candidate",
+      "logs/pi/20261103_143503_flight_session_fast",
+      "logs/pi/20261103_152253_station_fast_20261104_002248",
+      "logs/pi/20261103_152646_station_fast_20261104_002641",
+      "logs/pi/20261103_153543_station_fast_20261104_003536",
+      "logs/pi/20261103_154402_station_fast_20261104_004351",
+      "logs/pi/20261103_155744_station_fast_plus_20261104_005741"
+    ],
+    "ground": [
+      "logs/ground/20261103_231007_flight",
+      "logs/ground/20261103_231301_flight",
+      "logs/ground/20261103_231610_flight",
+      "logs/ground/20261103_232602_flight",
+      "logs/ground/20261103_233713_flight",
+      "logs/ground/20261104_002721_flight",
+      "logs/ground/20261104_003618_flight",
+      "logs/ground/20261104_004432_flight",
+      "logs/ground/20261104_004711_flight",
+      "logs/ground/20261104_004905_flight",
+      "logs/ground/20261104_005813_flight"
+    ]
+  },
+  "runs": [
+    {
+      "id": 109,
+      "run": "U109",
+      "ulog": {
+        "path": "logs/px4/px4_109_20261103_141042.ulg",
+        "bytes": 96036698,
+        "sha256": "944e8302123ca8a623a0b34e1ddba26a9113af31feecd8078525e9bcd7249852",
+        "kind": "pixhawk_original"
+      },
+      "kind": "시험 원본",
+      "video": {
+        "path": "logs/video/20261103_04/IMG_3855.MP4",
+        "bytes": 16795250,
+        "sha256": "99b0ab56168a9fa2d3c14f6aab12b860a9fe2ef6313eaf40b2e48c6a6e9be996",
+        "kind": "video_original",
+        "name": "IMG_3855.MP4",
+        "duration_s": 36.496667
+      }
+    },
+    {
+      "id": 110,
+      "run": "U110",
+      "ulog": {
+        "path": "logs/px4/px4_110_20261103_141324.ulg",
+        "bytes": 1672724,
+        "sha256": "e585775abb611bd65378761715c18e939544d32afb2bb67b84afd52b672676b0",
+        "kind": "pixhawk_original"
+      },
+      "kind": "시험 원본",
+      "video": {
+        "path": "logs/video/20261103_04/IMG_3856.MP4",
+        "bytes": 13233245,
+        "sha256": "0c4924c1df7f1a8137b5d2cc111ef25ac37e978e6627b26540986ff3dd795f44",
+        "kind": "video_original",
+        "name": "IMG_3856.MP4",
+        "duration_s": 29.486667
+      }
+    },
+    {
+      "id": 111,
+      "run": "U111",
+      "ulog": {
+        "path": "logs/px4/px4_111_20261103_141642.ulg",
+        "bytes": 2249181,
+        "sha256": "f201f41e00a0e6696d06b7bd5281bfa1a18ce85afac4f662251764a2f958138d",
+        "kind": "pixhawk_original"
+      },
+      "kind": "시험 원본",
+      "video": {
+        "path": "logs/video/20261103_04/IMG_3858.MP4",
+        "bytes": 9746660,
+        "sha256": "ae182b49784e9ff61f76f04da2c9271e49d54fdd8f0e428ae4ff5b83970ac12a",
+        "kind": "video_original",
+        "name": "IMG_3858.MP4",
+        "duration_s": 21.418333
+      }
+    },
+    {
+      "id": 112,
+      "run": "U112",
+      "ulog": {
+        "path": "logs/px4/px4_112_20261103_142608.ulg",
+        "bytes": 564217,
+        "sha256": "5b39034949b7860b1d1053b4d9ff0b88143683dc526337cecf2dc94858e2e405",
+        "kind": "pixhawk_original"
+      },
+      "kind": "idle ARM 확인",
+      "video": null
+    },
+    {
+      "id": 113,
+      "run": "U113",
+      "ulog": {
+        "path": "logs/px4/px4_113_20261103_143816.ulg",
+        "bytes": 4244609,
+        "sha256": "7a6e1daf4c4925e758f4e0fea7ae8674313eee56f53a3335809ad1241662172e",
+        "kind": "pixhawk_original"
+      },
+      "kind": "시험 원본",
+      "video": {
+        "path": "logs/video/20261103_04/IMG_3859.MP4",
+        "bytes": 27688892,
+        "sha256": "df706715bf0710e5cbb06063f620d65647f5bb873916fb3907332742ea55e8ea",
+        "kind": "video_original",
+        "name": "IMG_3859.MP4",
+        "duration_s": 62.083333
+      }
+    },
+    {
+      "id": 114,
+      "run": "U114",
+      "ulog": {
+        "path": "logs/px4/px4_114_20261103_152854.ulg",
+        "bytes": 169106500,
+        "sha256": "4236e9c329ccbad016fbe8ae4e71cbb0fed2d318731b54b41f52c76d8571d7ed",
+        "kind": "pixhawk_original"
+      },
+      "kind": "시험 원본",
+      "video": {
+        "path": "logs/video/20261103_04/IMG_3860.MP4",
+        "bytes": 40459587,
+        "sha256": "55a41d88f27f8914f5e3a59f29ef72b173d4435504345675b6523027c8b1906b",
+        "kind": "video_original",
+        "name": "IMG_3860.MP4",
+        "duration_s": 89.305
+      }
+    },
+    {
+      "id": 115,
+      "run": "U115",
+      "ulog": {
+        "path": "logs/px4/px4_115_20261103_153646.ulg",
+        "bytes": 26760185,
+        "sha256": "6789b77d31954e16fe6ffb3127ae6928608cd4e3aba94b0727267864938d1feb",
+        "kind": "pixhawk_original"
+      },
+      "kind": "시험 원본",
+      "video": {
+        "path": "logs/video/20261103_04/IMG_3861.MP4",
+        "bytes": 14495022,
+        "sha256": "85a88bc253a914c3154bec27e3b97f4763365887818c0b4d03050b1348f98bb1",
+        "kind": "video_original",
+        "name": "IMG_3861.MP4",
+        "duration_s": 32.093333
+      }
+    },
+    {
+      "id": 116,
+      "run": "U116",
+      "ulog": {
+        "path": "logs/px4/px4_116_20261103_154508.ulg",
+        "bytes": 11334619,
+        "sha256": "a48fcaa2a4becb07531634b37aa10f708f32f4611b46764f42d9d4a879e80c94",
+        "kind": "pixhawk_original"
+      },
+      "kind": "시험 원본",
+      "video": {
+        "path": "logs/video/20261103_04/IMG_3862.MP4",
+        "bytes": 13159525,
+        "sha256": "4d7a22bd8d260ea0291f204e9b530de1b6b4f8eca1826b6bb17bdb2554890f4b",
+        "kind": "video_original",
+        "name": "IMG_3862.MP4",
+        "duration_s": 29.203333
+      }
+    },
+    {
+      "id": 117,
+      "run": "U117",
+      "ulog": {
+        "path": "logs/px4/px4_117_20261103_154842.ulg",
+        "bytes": 5975539,
+        "sha256": "3091ae1bbdd1c2829cea8262e250921b00559f8ce38fc2ee59f6efb211acaf69",
+        "kind": "pixhawk_original"
+      },
+      "kind": "시험 원본",
+      "video": {
+        "path": "logs/video/20261103_04/IMG_3863.MP4",
+        "bytes": 40028813,
+        "sha256": "fa8d64e8821e9725cefe08bbb6e296efd5abf570827236fb4c9239710f562e97",
+        "kind": "video_original",
+        "name": "IMG_3863.MP4",
+        "duration_s": 88.94
+      }
+    },
+    {
+      "id": 118,
+      "run": "U118",
+      "ulog": {
+        "path": "logs/px4/px4_118_20261103_155052.ulg",
+        "bytes": 7043875,
+        "sha256": "5a2eef0aaef82d2f1846adb4f4ce4660c0a1b05f30844548f25e1d38a9ed0720",
+        "kind": "pixhawk_original"
+      },
+      "kind": "시험 원본",
+      "video": {
+        "path": "logs/video/20261103_04/IMG_3864.MP4",
+        "bytes": 45383220,
+        "sha256": "df3f6e9db578ae9d6c45d0a919892243b79683f0a8afd5b9baec255521a1f2b8",
+        "kind": "video_original",
+        "name": "IMG_3864.MP4",
+        "duration_s": 100.515
+      }
+    },
+    {
+      "id": 119,
+      "run": "U119",
+      "ulog": {
+        "path": "logs/px4/px4_119_20261103_160020.ulg",
+        "bytes": 8279242,
+        "sha256": "a21640ead3f43adb38e60cc524175cf5f051e5b701c0a175dd2200140050102c",
+        "kind": "pixhawk_original"
+      },
+      "kind": "시험 원본",
+      "video": {
+        "path": "logs/video/20261103_04/IMG_3865.MP4",
+        "bytes": 65242945,
+        "sha256": "4c918d017596dd1093faccf3906439d22530f2d16db386009c977e6f3f15355f",
+        "kind": "video_original",
+        "name": "IMG_3865.MP4",
+        "duration_s": 144.3517
+      }
+    }
+  ],
+  "unassigned_videos": [
+    {
+      "path": "logs/video/20261103_04/IMG_3857.MP4",
+      "bytes": 122995,
+      "sha256": "1ea0776a68489398e36648d08f2d17e64edbc1612d97ec764e847710e6094186",
+      "kind": "video_original",
+      "name": "IMG_3857.MP4",
+      "duration_s": 0.233333
+    }
+  ],
+  "accepted_missing": "Previously missing final fast_plus and partial fast Pi originals recovered and hash-verified on 2026-11-06.",
+  "source_catalogues": [
+    "docs/vehicle/data_catalog/flight_session_20261104.json",
+    "docs/vehicle/data_catalog/video_session_20261104.json"
+  ],
+  "note": "Local preservation verification, not a claim of an independent/off-device backup. No original was modified or deleted."
+}

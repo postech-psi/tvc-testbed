@@ -23,3 +23,44 @@ bool hold_integrators
 float64 dt_s                # time step this control step used
 float64 state_age_s         # age of the state estimate when the step started
 float64 compute_s           # time the step took
+
+# Vehicle-confirmed horizontal hold state; never inferred from a laptop button.
+string position_hold_state
+string position_hold_reason
+bool position_hold_enabled
+bool position_hold_ready    # current navigation usable; ON captures the current local XY
+float32 position_error_x_m
+float32 position_error_y_m
+float32 position_reference_x_m
+float32 position_reference_y_m
+
+# Vehicle-confirmed runtime altitude hold, independent of horizontal hold.
+string altitude_hold_state
+string altitude_hold_reason
+bool altitude_hold_enabled
+bool altitude_hold_active
+float32 altitude_hold_target_m
+bool altitude_reference_ready
+
+# Finite horizontal test status; its targets share the GPS hold's local frame.
+string position_test_state
+string position_test_reason
+string position_test_pattern
+bool position_test_active
+bool position_test_ready
+int32 position_test_leg
+int32 position_test_legs
+float32 position_target_x_m
+float32 position_target_y_m
+# XZ paths (2026-12-11): height added to the ALT HOLD target, path origin, start gate.
+float32 xz_offset_m
+float32 position_test_origin_x_m
+float32 position_test_origin_y_m
+string xz_start_reason      # empty when an XZ path may start
+
+# Operator-requested velocity descent; operator confirms contact and disarms.
+string landing_state
+string landing_reason
+bool landing_enabled
+bool landing_active
+float32 landing_descend_mps

@@ -1,0 +1,710 @@
+{
+  "date_kst": "2026-10-15",
+  "ledger_actions": [
+    {
+      "path": "logs/pi/20261010_153438_reframe_hang_control_baseline/bag/bag_0.mcap",
+      "action": "replace_incomplete_prefix",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_153438_reframe_hang_control_baseline/bag/bag_0.mcap",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_153438_reframe_hang_control_baseline/bag/metadata.yaml",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261010_153438_reframe_hang_control_baseline/controller.csv",
+      "action": "replace_incomplete_prefix",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_153438_reframe_hang_control_baseline/controller.csv",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_153438_reframe_hang_control_baseline/run.txt",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_153438_reframe_hang_control_baseline/settings/flight.yaml",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_153438_reframe_hang_control_baseline/settings/gains.yaml",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_153438_reframe_hang_control_baseline/settings/px4.yaml",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_153438_reframe_hang_control_baseline/settings/vehicle.yaml",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_154027_reframe_hang_control_repeat1/bag/bag_0.mcap",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_154027_reframe_hang_control_repeat1/bag/metadata.yaml",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_154027_reframe_hang_control_repeat1/controller.csv",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_154027_reframe_hang_control_repeat1/run.txt",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_154027_reframe_hang_control_repeat1/settings/flight.yaml",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_154027_reframe_hang_control_repeat1/settings/gains.yaml",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_154027_reframe_hang_control_repeat1/settings/px4.yaml",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_154027_reframe_hang_control_repeat1/settings/vehicle.yaml",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_154327_reframe_hang_control_direction_kill/bag/bag_0.mcap",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_154327_reframe_hang_control_direction_kill/bag/metadata.yaml",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_154327_reframe_hang_control_direction_kill/controller.csv",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_154327_reframe_hang_control_direction_kill/run.txt",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_154327_reframe_hang_control_direction_kill/settings/flight.yaml",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_154327_reframe_hang_control_direction_kill/settings/gains.yaml",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_154327_reframe_hang_control_direction_kill/settings/px4.yaml",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_154327_reframe_hang_control_direction_kill/settings/vehicle.yaml",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_155539_reframe_direction_repeat_bounded/bag/bag_0.mcap",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_155539_reframe_direction_repeat_bounded/bag/metadata.yaml",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_155539_reframe_direction_repeat_bounded/controller.csv",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_155539_reframe_direction_repeat_bounded/run.txt",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_155539_reframe_direction_repeat_bounded/settings/flight.yaml",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_155539_reframe_direction_repeat_bounded/settings/gains.yaml",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_155539_reframe_direction_repeat_bounded/settings/px4.yaml",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_155539_reframe_direction_repeat_bounded/settings/vehicle.yaml",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_160549_reframe_kill_gate/bag/bag_0.mcap",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_160549_reframe_kill_gate/bag/metadata.yaml",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_160549_reframe_kill_gate/controller.csv",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_160549_reframe_kill_gate/run.txt",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_160549_reframe_kill_gate/settings/flight.yaml",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_160549_reframe_kill_gate/settings/gains.yaml",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_160549_reframe_kill_gate/settings/px4.yaml",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_160549_reframe_kill_gate/settings/vehicle.yaml",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_160940_neutral_thrust1200/commands.json",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_160940_neutral_thrust1200/sensor.csv",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_161446_reframe_hanging_thrust50_baseline/bag/bag_0.mcap",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_161446_reframe_hanging_thrust50_baseline/bag/metadata.yaml",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_161446_reframe_hanging_thrust50_baseline/controller.csv",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_161446_reframe_hanging_thrust50_baseline/run.txt",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_161446_reframe_hanging_thrust50_baseline/settings/flight.yaml",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_161446_reframe_hanging_thrust50_baseline/settings/gains.yaml",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_161446_reframe_hanging_thrust50_baseline/settings/px4.yaml",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_161446_reframe_hanging_thrust50_baseline/settings/vehicle.yaml",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_161640_reframe_hanging_thrust50_fullrange/bag/bag_0.mcap",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_161640_reframe_hanging_thrust50_fullrange/bag/metadata.yaml",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_161640_reframe_hanging_thrust50_fullrange/controller.csv",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_161640_reframe_hanging_thrust50_fullrange/run.txt",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_161640_reframe_hanging_thrust50_fullrange/settings/flight.yaml",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_161640_reframe_hanging_thrust50_fullrange/settings/gains.yaml",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_161640_reframe_hanging_thrust50_fullrange/settings/px4.yaml",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261010_161640_reframe_hanging_thrust50_fullrange/settings/vehicle.yaml",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261011_direction_repeat_bounded_console.txt",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261011_direction_repeat_settings/change.json",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261011_direction_repeat_settings/vehicle_before.yaml",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261011_hanging_thrust50_baseline_console.txt",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261011_hanging_thrust50_fullrange_console.txt",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261011_hanging_thrust50_settings/change.json",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_session_archive/20261011_hanging_thrust50_settings/vehicle_before.yaml",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/pi/20261011_handoff_records.tar.gz",
+      "action": "remove_exact_duplicate",
+      "passed": true
+    },
+    {
+      "path": "logs/bench/20261010_reframe/ground_station.stderr.txt",
+      "action": "remove_empty_file",
+      "passed": true
+    },
+    {
+      "path": "logs/bench/20261010_reframe/gui_pi_only.stderr.txt",
+      "action": "remove_empty_file",
+      "passed": true
+    }
+  ],
+  "retained_archive_members": [
+    {
+      "member": "20261010_153438_reframe_hang_control_baseline/bag/bag_0.mcap",
+      "bytes": 64542396,
+      "passed": true
+    },
+    {
+      "member": "20261010_153438_reframe_hang_control_baseline/bag/metadata.yaml",
+      "bytes": 15151,
+      "passed": true
+    },
+    {
+      "member": "20261010_153438_reframe_hang_control_baseline/controller.csv",
+      "bytes": 15189102,
+      "passed": true
+    },
+    {
+      "member": "20261010_153438_reframe_hang_control_baseline/run.txt",
+      "bytes": 352,
+      "passed": true
+    },
+    {
+      "member": "20261010_153438_reframe_hang_control_baseline/settings/flight.yaml",
+      "bytes": 4541,
+      "passed": true
+    },
+    {
+      "member": "20261010_153438_reframe_hang_control_baseline/settings/gains.yaml",
+      "bytes": 2252,
+      "passed": true
+    },
+    {
+      "member": "20261010_153438_reframe_hang_control_baseline/settings/px4.yaml",
+      "bytes": 2082,
+      "passed": true
+    },
+    {
+      "member": "20261010_153438_reframe_hang_control_baseline/settings/vehicle.yaml",
+      "bytes": 11601,
+      "passed": true
+    },
+    {
+      "member": "20261010_154027_reframe_hang_control_repeat1/bag/bag_0.mcap",
+      "bytes": 32956639,
+      "passed": true
+    },
+    {
+      "member": "20261010_154027_reframe_hang_control_repeat1/bag/metadata.yaml",
+      "bytes": 15148,
+      "passed": true
+    },
+    {
+      "member": "20261010_154027_reframe_hang_control_repeat1/controller.csv",
+      "bytes": 7779949,
+      "passed": true
+    },
+    {
+      "member": "20261010_154027_reframe_hang_control_repeat1/run.txt",
+      "bytes": 351,
+      "passed": true
+    },
+    {
+      "member": "20261010_154027_reframe_hang_control_repeat1/settings/flight.yaml",
+      "bytes": 4541,
+      "passed": true
+    },
+    {
+      "member": "20261010_154027_reframe_hang_control_repeat1/settings/gains.yaml",
+      "bytes": 2252,
+      "passed": true
+    },
+    {
+      "member": "20261010_154027_reframe_hang_control_repeat1/settings/px4.yaml",
+      "bytes": 2082,
+      "passed": true
+    },
+    {
+      "member": "20261010_154027_reframe_hang_control_repeat1/settings/vehicle.yaml",
+      "bytes": 11601,
+      "passed": true
+    },
+    {
+      "member": "20261010_154327_reframe_hang_control_direction_kill/bag/bag_0.mcap",
+      "bytes": 74644336,
+      "passed": true
+    },
+    {
+      "member": "20261010_154327_reframe_hang_control_direction_kill/bag/metadata.yaml",
+      "bytes": 15151,
+      "passed": true
+    },
+    {
+      "member": "20261010_154327_reframe_hang_control_direction_kill/controller.csv",
+      "bytes": 17921223,
+      "passed": true
+    },
+    {
+      "member": "20261010_154327_reframe_hang_control_direction_kill/run.txt",
+      "bytes": 358,
+      "passed": true
+    },
+    {
+      "member": "20261010_154327_reframe_hang_control_direction_kill/settings/flight.yaml",
+      "bytes": 4541,
+      "passed": true
+    },
+    {
+      "member": "20261010_154327_reframe_hang_control_direction_kill/settings/gains.yaml",
+      "bytes": 2252,
+      "passed": true
+    },
+    {
+      "member": "20261010_154327_reframe_hang_control_direction_kill/settings/px4.yaml",
+      "bytes": 2082,
+      "passed": true
+    },
+    {
+      "member": "20261010_154327_reframe_hang_control_direction_kill/settings/vehicle.yaml",
+      "bytes": 11601,
+      "passed": true
+    },
+    {
+      "member": "20261010_155539_reframe_direction_repeat_bounded/bag/bag_0.mcap",
+      "bytes": 40203183,
+      "passed": true
+    },
+    {
+      "member": "20261010_155539_reframe_direction_repeat_bounded/bag/metadata.yaml",
+      "bytes": 15152,
+      "passed": true
+    },
+    {
+      "member": "20261010_155539_reframe_direction_repeat_bounded/controller.csv",
+      "bytes": 11277273,
+      "passed": true
+    },
+    {
+      "member": "20261010_155539_reframe_direction_repeat_bounded/run.txt",
+      "bytes": 356,
+      "passed": true
+    },
+    {
+      "member": "20261010_155539_reframe_direction_repeat_bounded/settings/flight.yaml",
+      "bytes": 4541,
+      "passed": true
+    },
+    {
+      "member": "20261010_155539_reframe_direction_repeat_bounded/settings/gains.yaml",
+      "bytes": 2252,
+      "passed": true
+    },
+    {
+      "member": "20261010_155539_reframe_direction_repeat_bounded/settings/px4.yaml",
+      "bytes": 2082,
+      "passed": true
+    },
+    {
+      "member": "20261010_155539_reframe_direction_repeat_bounded/settings/vehicle.yaml",
+      "bytes": 3500,
+      "passed": true
+    },
+    {
+      "member": "20261010_160549_reframe_kill_gate/bag/bag_0.mcap",
+      "bytes": 6094649,
+      "passed": true
+    },
+    {
+      "member": "20261010_160549_reframe_kill_gate/bag/metadata.yaml",
+      "bytes": 15131,
+      "passed": true
+    },
+    {
+      "member": "20261010_160549_reframe_kill_gate/controller.csv",
+      "bytes": 1360384,
+      "passed": true
+    },
+    {
+      "member": "20261010_160549_reframe_kill_gate/run.txt",
+      "bytes": 340,
+      "passed": true
+    },
+    {
+      "member": "20261010_160549_reframe_kill_gate/settings/flight.yaml",
+      "bytes": 4541,
+      "passed": true
+    },
+    {
+      "member": "20261010_160549_reframe_kill_gate/settings/gains.yaml",
+      "bytes": 2252,
+      "passed": true
+    },
+    {
+      "member": "20261010_160549_reframe_kill_gate/settings/px4.yaml",
+      "bytes": 2082,
+      "passed": true
+    },
+    {
+      "member": "20261010_160549_reframe_kill_gate/settings/vehicle.yaml",
+      "bytes": 11601,
+      "passed": true
+    },
+    {
+      "member": "20261010_160940_neutral_thrust1200/commands.json",
+      "bytes": 367,
+      "passed": true
+    },
+    {
+      "member": "20261010_160940_neutral_thrust1200/sensor.csv",
+      "bytes": 437105,
+      "passed": true
+    },
+    {
+      "member": "20261010_161446_reframe_hanging_thrust50_baseline/bag/bag_0.mcap",
+      "bytes": 12238252,
+      "passed": true
+    },
+    {
+      "member": "20261010_161446_reframe_hanging_thrust50_baseline/bag/metadata.yaml",
+      "bytes": 15135,
+      "passed": true
+    },
+    {
+      "member": "20261010_161446_reframe_hanging_thrust50_baseline/controller.csv",
+      "bytes": 3031188,
+      "passed": true
+    },
+    {
+      "member": "20261010_161446_reframe_hanging_thrust50_baseline/run.txt",
+      "bytes": 355,
+      "passed": true
+    },
+    {
+      "member": "20261010_161446_reframe_hanging_thrust50_baseline/settings/flight.yaml",
+      "bytes": 4541,
+      "passed": true
+    },
+    {
+      "member": "20261010_161446_reframe_hanging_thrust50_baseline/settings/gains.yaml",
+      "bytes": 2252,
+      "passed": true
+    },
+    {
+      "member": "20261010_161446_reframe_hanging_thrust50_baseline/settings/px4.yaml",
+      "bytes": 2082,
+      "passed": true
+    },
+    {
+      "member": "20261010_161446_reframe_hanging_thrust50_baseline/settings/vehicle.yaml",
+      "bytes": 3500,
+      "passed": true
+    },
+    {
+      "member": "20261010_161640_reframe_hanging_thrust50_fullrange/bag/bag_0.mcap",
+      "bytes": 49033592,
+      "passed": true
+    },
+    {
+      "member": "20261010_161640_reframe_hanging_thrust50_fullrange/bag/metadata.yaml",
+      "bytes": 15151,
+      "passed": true
+    },
+    {
+      "member": "20261010_161640_reframe_hanging_thrust50_fullrange/controller.csv",
+      "bytes": 11362719,
+      "passed": true
+    },
+    {
+      "member": "20261010_161640_reframe_hanging_thrust50_fullrange/run.txt",
+      "bytes": 356,
+      "passed": true
+    },
+    {
+      "member": "20261010_161640_reframe_hanging_thrust50_fullrange/settings/flight.yaml",
+      "bytes": 4541,
+      "passed": true
+    },
+    {
+      "member": "20261010_161640_reframe_hanging_thrust50_fullrange/settings/gains.yaml",
+      "bytes": 2252,
+      "passed": true
+    },
+    {
+      "member": "20261010_161640_reframe_hanging_thrust50_fullrange/settings/px4.yaml",
+      "bytes": 2082,
+      "passed": true
+    },
+    {
+      "member": "20261010_161640_reframe_hanging_thrust50_fullrange/settings/vehicle.yaml",
+      "bytes": 11601,
+      "passed": true
+    },
+    {
+      "member": "20261011_hanging_thrust50_settings/change.json",
+      "bytes": 715,
+      "passed": true
+    },
+    {
+      "member": "20261011_hanging_thrust50_settings/vehicle_before.yaml",
+      "bytes": 11601,
+      "passed": true
+    },
+    {
+      "member": "20261011_direction_repeat_settings/change.json",
+      "bytes": 371,
+      "passed": true
+    },
+    {
+      "member": "20261011_direction_repeat_settings/vehicle_before.yaml",
+      "bytes": 11601,
+      "passed": true
+    },
+    {
+      "member": "20261011_hanging_thrust50_baseline_console.txt",
+      "bytes": 6022,
+      "passed": true
+    },
+    {
+      "member": "20261011_hanging_thrust50_fullrange_console.txt",
+      "bytes": 9775,
+      "passed": true
+    },
+    {
+      "member": "20261011_direction_repeat_bounded_console.txt",
+      "bytes": 8988,
+      "passed": true
+    }
+  ],
+  "byte_breakdown": {
+    "completed_partial_files": {
+      "files": 2,
+      "bytes": -11613036
+    },
+    "duplicate_mcap": {
+      "files": 7,
+      "bytes": 279713047
+    },
+    "duplicate_metadata_console_settings": {
+      "files": 50,
+      "bytes": 285057
+    },
+    "duplicate_csv": {
+      "files": 8,
+      "bytes": 68358943
+    },
+    "duplicate_compressed_bundle": {
+      "files": 1,
+      "bytes": 105829683
+    },
+    "empty_files": {
+      "files": 2,
+      "bytes": 0
+    }
+  },
+  "net_bytes_saved": 442573694,
+  "all_passed": true
+}

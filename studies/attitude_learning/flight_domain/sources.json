@@ -1,0 +1,303 @@
+{
+  "schema": "tvc_flight_domain_literature_sources_v1",
+  "review_date": "2026-11-07",
+  "scope": "Offline research, no production or hardware changes",
+  "code_policy": "Read-only public-source cache. No third-party code executed or vendored into flight software. File hashes are raw downloaded bytes; notebook lines field counts extracted code-cell lines.",
+  "sources": [
+    {
+      "id": "smeur2016",
+      "title": "Adaptive Incremental Nonlinear Dynamic Inversion for Attitude Control of Micro Air Vehicles",
+      "venue": "JGCD39(3),2016",
+      "url": "https://doi.org/10.2514/1.G001490",
+      "read_scope": "Author repository abstract; PDF403. Detailed equations cross-checked using Cyclone and Paparazzi, not falsely attributed to unread2016fulltext.",
+      "code_files": [
+        {
+          "repo": "paparazzi/paparazzi",
+          "commit": "95be6651dfbbf067004cdb13c1804188979529cb",
+          "path": "sw/airborne/firmwares/rotorcraft/stabilization/stabilization_indi.c",
+          "url": "https://github.com/paparazzi/paparazzi/blob/95be6651dfbbf067004cdb13c1804188979529cb/sw/airborne/firmwares/rotorcraft/stabilization/stabilization_indi.c",
+          "raw_url": "https://raw.githubusercontent.com/paparazzi/paparazzi/95be6651dfbbf067004cdb13c1804188979529cb/sw/airborne/firmwares/rotorcraft/stabilization/stabilization_indi.c",
+          "local_cache": "out/attitude_learning/flight_domain/literature_sources/paparazzi__paparazzi__stabilization_indi.c",
+          "sha256": "57d45f3cd69638c464e8b0bac3aed380f8836ed4d131b8ce66de4cb09eb7c0aa",
+          "lines": 1211
+        }
+      ],
+      "code_relation": "Official maintained Paparazzi implementation reference, not exact historical paper code.",
+      "primary_access_url": "https://research.tudelft.nl/en/publications/adaptive-incremental-nonlinear-dynamic-inversion-for-attitude-con-2/"
+    },
+    {
+      "id": "cyclone2019",
+      "title": "Incremental Control and Guidance of Hybrid Aircraft Applied to a Tailsitter UAV",
+      "venue": "JGCD2019",
+      "url": "https://arxiv.org/html/1802.00714v2",
+      "read_scope": "Fulltext sections2.2 and7; model actuator state, filters, incremental inversion and allocation.",
+      "code_files": [
+        {
+          "repo": "paparazzi/paparazzi",
+          "commit": "95be6651dfbbf067004cdb13c1804188979529cb",
+          "path": "sw/airborne/firmwares/rotorcraft/stabilization/stabilization_indi.c",
+          "url": "https://github.com/paparazzi/paparazzi/blob/95be6651dfbbf067004cdb13c1804188979529cb/sw/airborne/firmwares/rotorcraft/stabilization/stabilization_indi.c",
+          "raw_url": "https://raw.githubusercontent.com/paparazzi/paparazzi/95be6651dfbbf067004cdb13c1804188979529cb/sw/airborne/firmwares/rotorcraft/stabilization/stabilization_indi.c",
+          "local_cache": "out/attitude_learning/flight_domain/literature_sources/paparazzi__paparazzi__stabilization_indi.c",
+          "sha256": "57d45f3cd69638c464e8b0bac3aed380f8836ed4d131b8ce66de4cb09eb7c0aa",
+          "lines": 1211
+        }
+      ],
+      "code_relation": "Official maintained Paparazzi implementation reference, not exact historical paper code."
+    },
+    {
+      "id": "neuralfly2022",
+      "title": "Neural-Fly enables rapid learning for agile flight in strong winds",
+      "venue": "Science Robotics2022",
+      "url": "https://arxiv.org/html/2205.06908v2",
+      "read_scope": "Fulltext equations7–9 and DAIML; official architecture and training notebook read. Original flight runtime not verified.",
+      "code_files": [
+        {
+          "repo": "aerorobotics/neural-fly",
+          "commit": "0ed50246b1f1db194e8f0726749351636d3501bf",
+          "path": "mlmodel.py",
+          "url": "https://github.com/aerorobotics/neural-fly/blob/0ed50246b1f1db194e8f0726749351636d3501bf/mlmodel.py",
+          "raw_url": "https://raw.githubusercontent.com/aerorobotics/neural-fly/0ed50246b1f1db194e8f0726749351636d3501bf/mlmodel.py",
+          "local_cache": "out/attitude_learning/flight_domain/literature_sources/aerorobotics__neural-fly__mlmodel.py",
+          "sha256": "cc927bfcb2568b441e1d64860b6b20591e5854788e8126d42f512eb58931146a",
+          "lines": 200
+        },
+        {
+          "repo": "aerorobotics/neural-fly",
+          "commit": "0ed50246b1f1db194e8f0726749351636d3501bf",
+          "path": "training-and-validation.ipynb",
+          "url": "https://github.com/aerorobotics/neural-fly/blob/0ed50246b1f1db194e8f0726749351636d3501bf/training-and-validation.ipynb",
+          "raw_url": "https://raw.githubusercontent.com/aerorobotics/neural-fly/0ed50246b1f1db194e8f0726749351636d3501bf/training-and-validation.ipynb",
+          "local_cache": "out/attitude_learning/flight_domain/literature_sources/aerorobotics__neural-fly__training-and-validation.ipynb",
+          "sha256": "4d1d46ab3c7bd89c3b567df18858b5c9da0d009cff46acdc7a216ab20df2521a",
+          "lines": 252
+        }
+      ],
+      "code_relation": "Official author/project code reference; currentpin not asserted exactpaperexperimentcommit.",
+      "license_review": "No LICENSE or COPYING-named file in complete recursive tree at inspectedcommit. No permissive license asserted. Study uses independentlywritten equations, not copied source."
+    },
+    {
+      "id": "lindi2026",
+      "title": "Learned Incremental Nonlinear Dynamic Inversion for Quadrotors with and without Slung Payloads",
+      "venue": "arXiv2503.09441v2,2026-04-14; author lab also lists acceptedL4DC2026 NA-INDI",
+      "url": "https://arxiv.org/html/2503.09441v2",
+      "read_scope": "Fulltext teacher labels,RPMtrain/inference distinction,equations8–10. No officialpublicimplementation located frompaper+authorlab; not proofnoneexists.",
+      "code_files": [],
+      "code_relation": "No accompanying implementation used."
+    },
+    {
+      "id": "l1quad2025",
+      "title": "L1Quad: L1 Adaptive Augmentation of Geometric Control for Agile Quadrotors with Performance Guarantees",
+      "venue": "TCST33(2),2025",
+      "url": "https://arxiv.org/html/2302.07208",
+      "read_scope": "Fulltext Algorithm1,equations19–25,state-measurement assumptions. OfficialArduPilotcustomization+author lightweightC read; latter LPFdt=.0025 cannotcopyto100Hz.",
+      "code_files": [
+        {
+          "repo": "sigma-pi/mini-quadlib",
+          "commit": "1a553e758159e14115f04136e260bc2b71830c64",
+          "path": "src/l1_adaptive_control.c",
+          "url": "https://github.com/sigma-pi/mini-quadlib/blob/1a553e758159e14115f04136e260bc2b71830c64/src/l1_adaptive_control.c",
+          "raw_url": "https://raw.githubusercontent.com/sigma-pi/mini-quadlib/1a553e758159e14115f04136e260bc2b71830c64/src/l1_adaptive_control.c",
+          "local_cache": "out/attitude_learning/flight_domain/literature_sources/sigma-pi__mini-quadlib__l1_adaptive_control.c",
+          "sha256": "e1ef0467db1aea7b6117a3af034b147c0d8f293c752416efd77b5d627e8592cd",
+          "lines": 165
+        },
+        {
+          "repo": "sigma-pi/L1Quad",
+          "commit": "18664bffabf95a770a40c13833228d66c1ada00d",
+          "path": "L1AC_customization/ArduCopter/mode_adaptive.cpp",
+          "url": "https://github.com/sigma-pi/L1Quad/blob/18664bffabf95a770a40c13833228d66c1ada00d/L1AC_customization/ArduCopter/mode_adaptive.cpp",
+          "raw_url": "https://raw.githubusercontent.com/sigma-pi/L1Quad/18664bffabf95a770a40c13833228d66c1ada00d/L1AC_customization/ArduCopter/mode_adaptive.cpp",
+          "local_cache": "out/attitude_learning/flight_domain/literature_sources/sigma-pi__L1Quad__mode_adaptive.cpp",
+          "sha256": "1d41dc9e0f26688af26c527355299dc1acd4929e83fca15566e2d3c1f09bc997",
+          "lines": 999
+        }
+      ],
+      "code_relation": "Official author/project code reference; currentpin not asserted exactpaperexperimentcommit."
+    },
+    {
+      "id": "gpmpc2021",
+      "title": "Data-Driven MPC for Quadrotors",
+      "venue": "RA-L2021",
+      "url": "https://arxiv.org/abs/2102.05773",
+      "read_scope": "Author paper/abstract and official GPfitting/OCPsource; residual model insidefinitehorizonoptimizer.",
+      "code_files": [
+        {
+          "repo": "uzh-rpg/data_driven_mpc",
+          "commit": "a6be5d301e66d91a823ef68a29c79ccc5829f1b9",
+          "path": "ros_gp_mpc/src/quad_mpc/quad_3d_optimizer.py",
+          "url": "https://github.com/uzh-rpg/data_driven_mpc/blob/a6be5d301e66d91a823ef68a29c79ccc5829f1b9/ros_gp_mpc/src/quad_mpc/quad_3d_optimizer.py",
+          "raw_url": "https://raw.githubusercontent.com/uzh-rpg/data_driven_mpc/a6be5d301e66d91a823ef68a29c79ccc5829f1b9/ros_gp_mpc/src/quad_mpc/quad_3d_optimizer.py",
+          "local_cache": "out/attitude_learning/flight_domain/literature_sources/uzh-rpg__data_driven_mpc__quad_3d_optimizer.py",
+          "sha256": "00c8bba84040d9660856e20185564247a7205cad24ea924a74849d35e98d51a8",
+          "lines": 566
+        },
+        {
+          "repo": "uzh-rpg/data_driven_mpc",
+          "commit": "a6be5d301e66d91a823ef68a29c79ccc5829f1b9",
+          "path": "ros_gp_mpc/src/model_fitting/gp_fitting.py",
+          "url": "https://github.com/uzh-rpg/data_driven_mpc/blob/a6be5d301e66d91a823ef68a29c79ccc5829f1b9/ros_gp_mpc/src/model_fitting/gp_fitting.py",
+          "raw_url": "https://raw.githubusercontent.com/uzh-rpg/data_driven_mpc/a6be5d301e66d91a823ef68a29c79ccc5829f1b9/ros_gp_mpc/src/model_fitting/gp_fitting.py",
+          "local_cache": "out/attitude_learning/flight_domain/literature_sources/uzh-rpg__data_driven_mpc__gp_fitting.py",
+          "sha256": "fc204e3fc83698c34c03efeff5b66711d4557fc4c663c0133fa3b37b4d74b1ca",
+          "lines": 398
+        }
+      ],
+      "code_relation": "Official author/project code reference; currentpin not asserted exactpaperexperimentcommit.",
+      "primary_access_url": "https://rpg.ifi.uzh.ch/docs/RAL21_Torrente.pdf"
+    },
+    {
+      "id": "neuralmpc2023",
+      "title": "Real-time Neural MPC: Deep Learning Model Predictive Control for Quadrotors and Agile Robotic Platforms",
+      "venue": "arXiv2203.07747v2; RA-Lpublication",
+      "url": "https://arxiv.org/html/2203.07747v2",
+      "read_scope": "Fulltext learned dynamics/solverinterface; official residual fitting and optimizer files inspected.",
+      "code_files": [
+        {
+          "repo": "TUM-AAS/neural-mpc",
+          "commit": "5f15661c2d1a3b6072911d8993214c50a68e11eb",
+          "path": "ros_dd_mpc/src/model_fitting/mlp_common.py",
+          "url": "https://github.com/TUM-AAS/neural-mpc/blob/5f15661c2d1a3b6072911d8993214c50a68e11eb/ros_dd_mpc/src/model_fitting/mlp_common.py",
+          "raw_url": "https://raw.githubusercontent.com/TUM-AAS/neural-mpc/5f15661c2d1a3b6072911d8993214c50a68e11eb/ros_dd_mpc/src/model_fitting/mlp_common.py",
+          "local_cache": "out/attitude_learning/flight_domain/literature_sources/TUM-AAS__neural-mpc__mlp_common.py",
+          "sha256": "f9098c007934e285c54b6566071d99f8bba90e8266affdad1772532269b5e8b8",
+          "lines": 104
+        },
+        {
+          "repo": "TUM-AAS/neural-mpc",
+          "commit": "5f15661c2d1a3b6072911d8993214c50a68e11eb",
+          "path": "ros_dd_mpc/src/model_fitting/mlp_quad_res_fitting.py",
+          "url": "https://github.com/TUM-AAS/neural-mpc/blob/5f15661c2d1a3b6072911d8993214c50a68e11eb/ros_dd_mpc/src/model_fitting/mlp_quad_res_fitting.py",
+          "raw_url": "https://raw.githubusercontent.com/TUM-AAS/neural-mpc/5f15661c2d1a3b6072911d8993214c50a68e11eb/ros_dd_mpc/src/model_fitting/mlp_quad_res_fitting.py",
+          "local_cache": "out/attitude_learning/flight_domain/literature_sources/TUM-AAS__neural-mpc__mlp_quad_res_fitting.py",
+          "sha256": "6161158d57866b2635315f3da23e9a521b90168638a0133fe334aa3c1f765563",
+          "lines": 215
+        },
+        {
+          "repo": "TUM-AAS/neural-mpc",
+          "commit": "5f15661c2d1a3b6072911d8993214c50a68e11eb",
+          "path": "ros_dd_mpc/src/quad_mpc/quad_3d_optimizer.py",
+          "url": "https://github.com/TUM-AAS/neural-mpc/blob/5f15661c2d1a3b6072911d8993214c50a68e11eb/ros_dd_mpc/src/quad_mpc/quad_3d_optimizer.py",
+          "raw_url": "https://raw.githubusercontent.com/TUM-AAS/neural-mpc/5f15661c2d1a3b6072911d8993214c50a68e11eb/ros_dd_mpc/src/quad_mpc/quad_3d_optimizer.py",
+          "local_cache": "out/attitude_learning/flight_domain/literature_sources/TUM-AAS__neural-mpc__quad_3d_optimizer.py",
+          "sha256": "f8f0da3c442ce1baeba16a4c8b1876e7126d9792b447041a1386334a3c8b47ac",
+          "lines": 725
+        }
+      ],
+      "code_relation": "Official author/project code reference; currentpin not asserted exactpaperexperimentcommit."
+    },
+    {
+      "id": "herbst2021",
+      "title": "Transfer Function Analysis and Implementation of Active Disturbance Rejection Control",
+      "venue": "Control Theory and Technology19,19–34,2021; arXivv3revision2024",
+      "url": "https://arxiv.org/html/2011.01044v3",
+      "read_scope": "Fulltext sectionsII,V,currentobserver equations31–32,TableVI; independentlyimplementedpyadrc cross-check.",
+      "code_files": [
+        {
+          "repo": "onguntoglu/pyadrc",
+          "commit": "f870b43315e22bc0a7a6581cbb75ba67040a412a",
+          "path": "pyadrc/pyadrc.py",
+          "url": "https://github.com/onguntoglu/pyadrc/blob/f870b43315e22bc0a7a6581cbb75ba67040a412a/pyadrc/pyadrc.py",
+          "raw_url": "https://raw.githubusercontent.com/onguntoglu/pyadrc/f870b43315e22bc0a7a6581cbb75ba67040a412a/pyadrc/pyadrc.py",
+          "local_cache": "out/attitude_learning/flight_domain/literature_sources/onguntoglu__pyadrc__pyadrc.py",
+          "sha256": "906117afc18e502fdf9cb6c7d4c77c7025e0e7cd70b6074aef1dc23d6bf8c274",
+          "lines": 1071
+        }
+      ],
+      "code_relation": "pyadrc is independent community implementation, NOT official paper-author code."
+    },
+    {
+      "id": "shim2016",
+      "title": "Yet Another Tutorial of Disturbance Observer: Robust Stabilization and Recovery of Nominal Performance",
+      "venue": "Control Theory and Technology2016",
+      "url": "https://arxiv.org/html/1601.02075v2",
+      "read_scope": "Fulltext nominalinverse/Q-filter andsection8 restrictions: unmodelled dynamics,nonminimumphase,noise.",
+      "code_files": [],
+      "code_relation": "No accompanying implementation used."
+    },
+    {
+      "id": "alpaca2018",
+      "title": "Meta-Learning Priors for Efficient Online Bayesian Regression",
+      "venue": "WAFR2018",
+      "url": "https://arxiv.org/html/1807.08912",
+      "read_scope": "Fulltext Bayesian model,learnedprior,predictive density; authorcode prior,BLR,covariance,NLL inspected.",
+      "code_files": [
+        {
+          "repo": "StanfordASL/ALPaCA",
+          "commit": "d06391a1bf11beda573078a6a1d62418aac367c4",
+          "path": "main/alpaca.py",
+          "url": "https://github.com/StanfordASL/ALPaCA/blob/d06391a1bf11beda573078a6a1d62418aac367c4/main/alpaca.py",
+          "raw_url": "https://raw.githubusercontent.com/StanfordASL/ALPaCA/d06391a1bf11beda573078a6a1d62418aac367c4/main/alpaca.py",
+          "local_cache": "out/attitude_learning/flight_domain/literature_sources/StanfordASL__ALPaCA__alpaca.py",
+          "sha256": "ed9706d84e88a4c117e7300af3063f72f305aafc651444ed7dd797561cf2c3bb",
+          "lines": 584
+        }
+      ],
+      "code_relation": "Official author/project code reference; currentpin not asserted exactpaperexperimentcommit."
+    },
+    {
+      "id": "linsen2022",
+      "title": "Optimal Thrust Vector Control of an Electric Small-Scale Rocket Prototype",
+      "venue": "ICRA2022,1996–2002",
+      "url": "https://doi.org/10.1109/ICRA46639.2022.9811938",
+      "read_scope": "Author indexedpaper text/abstract + official PolyMPC rocket model,OCP,servo angle/rate constraints. PDFredirect inaccessible. Linked EPFLRocketTeam/tvc_drone repo404; no completeflightsoftwareverification.",
+      "code_files": [
+        {
+          "repo": "PREDICT-EPFL/polympc",
+          "commit": "1f712f12a96b98e45f2807d79b21683712f811e4",
+          "path": "docs/source/applications.rst",
+          "url": "https://github.com/PREDICT-EPFL/polympc/blob/1f712f12a96b98e45f2807d79b21683712f811e4/docs/source/applications.rst",
+          "raw_url": "https://raw.githubusercontent.com/PREDICT-EPFL/polympc/1f712f12a96b98e45f2807d79b21683712f811e4/docs/source/applications.rst",
+          "local_cache": "out/attitude_learning/flight_domain/literature_sources/PREDICT-EPFL__polympc__applications.rst",
+          "sha256": "a4b684d1999a90fdbe78f6ec8b62ff705eb8cbe1a9e57a5970cddf735e6be99d",
+          "lines": 636
+        }
+      ],
+      "code_relation": "Official author/project code reference; currentpin not asserted exactpaperexperimentcommit.",
+      "primary_access_url": "https://infoscience.epfl.ch/bitstreams/ad287a78-7931-46c9-8028-1e541a1e3a40/download"
+    },
+    {
+      "id": "erocket2025",
+      "title": "The E-Rocket: Low-cost Testbed for TVC Rocket GNC Validation",
+      "venue": "arXiv2512.06535v1,2025-12-06",
+      "url": "https://arxiv.org/html/2512.06535v1",
+      "read_scope": "Fulltext platform,model,PIDflightvalidation; official attitudePID,allocator,baselineROSnode read.",
+      "code_files": [
+        {
+          "repo": "The-E-Rocket-Project/E-Rocket-flight-software",
+          "commit": "1cdc5a884dd38b536ab3b4d55e0e5f2f79077325",
+          "path": "workspace_erocket/src/erocket/include/erocket/controller/impls/attitude_pid.hpp",
+          "url": "https://github.com/The-E-Rocket-Project/E-Rocket-flight-software/blob/1cdc5a884dd38b536ab3b4d55e0e5f2f79077325/workspace_erocket/src/erocket/include/erocket/controller/impls/attitude_pid.hpp",
+          "raw_url": "https://raw.githubusercontent.com/The-E-Rocket-Project/E-Rocket-flight-software/1cdc5a884dd38b536ab3b4d55e0e5f2f79077325/workspace_erocket/src/erocket/include/erocket/controller/impls/attitude_pid.hpp",
+          "local_cache": "out/attitude_learning/flight_domain/literature_sources/The-E-Rocket-Project__E-Rocket-flight-software__attitude_pid.hpp",
+          "sha256": "220c3b680afb5bae92e339b34d783b39f2416f21ff26c1876cf7c33696b0923c",
+          "lines": 154
+        },
+        {
+          "repo": "The-E-Rocket-Project/E-Rocket-flight-software",
+          "commit": "1cdc5a884dd38b536ab3b4d55e0e5f2f79077325",
+          "path": "workspace_erocket/src/erocket/include/erocket/controller/allocator.hpp",
+          "url": "https://github.com/The-E-Rocket-Project/E-Rocket-flight-software/blob/1cdc5a884dd38b536ab3b4d55e0e5f2f79077325/workspace_erocket/src/erocket/include/erocket/controller/allocator.hpp",
+          "raw_url": "https://raw.githubusercontent.com/The-E-Rocket-Project/E-Rocket-flight-software/1cdc5a884dd38b536ab3b4d55e0e5f2f79077325/workspace_erocket/src/erocket/include/erocket/controller/allocator.hpp",
+          "local_cache": "out/attitude_learning/flight_domain/literature_sources/The-E-Rocket-Project__E-Rocket-flight-software__allocator.hpp",
+          "sha256": "150b43f9f761253a71c6efe548171ed2fc2e1b11307912d9734437b0d600166b",
+          "lines": 226
+        },
+        {
+          "repo": "The-E-Rocket-Project/E-Rocket-flight-software",
+          "commit": "1cdc5a884dd38b536ab3b4d55e0e5f2f79077325",
+          "path": "workspace_erocket/src/erocket/src/baseline_pid_controller.cpp",
+          "url": "https://github.com/The-E-Rocket-Project/E-Rocket-flight-software/blob/1cdc5a884dd38b536ab3b4d55e0e5f2f79077325/workspace_erocket/src/erocket/src/baseline_pid_controller.cpp",
+          "raw_url": "https://raw.githubusercontent.com/The-E-Rocket-Project/E-Rocket-flight-software/1cdc5a884dd38b536ab3b4d55e0e5f2f79077325/workspace_erocket/src/erocket/src/baseline_pid_controller.cpp",
+          "local_cache": "out/attitude_learning/flight_domain/literature_sources/The-E-Rocket-Project__E-Rocket-flight-software__baseline_pid_controller.cpp",
+          "sha256": "4649a1d8c6564c3d87c54b52cad47eb90dee97800d0eafa768e757f7fb5e4ced",
+          "lines": 159
+        }
+      ],
+      "code_relation": "Official author/project code reference; currentpin not asserted exactpaperexperimentcommit."
+    }
+  ],
+  "code_cache_manifest": "out/attitude_learning/flight_domain/literature_sources/code_manifest.json",
+  "primary_source_count": 12,
+  "unique_code_file_count": 16
+}

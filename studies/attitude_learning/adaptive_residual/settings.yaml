@@ -1,0 +1,61 @@
+# Retrospective split by complete recording. The two November 15 recordings
+# are never used for fitting or model selection.
+train:
+  - 20261106_044218_station_fast_plus_20261106_134207
+  - 20261106_094247_station_fast_plus_20261106_184938
+  - 20261106_102406_station_fast_plus_20261106_192630
+  - 20261106_102424_station_fast_plus_20261106_193252
+validation:
+  - 20261106_113825_station_fast_plus_20261106_204601
+test:
+  - 20261115_071318_station_pi_fast_plus_20261115_163652
+  - 20261115_075712_station_pi_fast_plus_20261115_171223
+gains: fast_plus
+motor_limit: 0.90
+replay:
+  min_height_m: 0.25
+  max_tilt_deg: 20.0
+  min_motor: 0.10
+  min_voltage_v: 8.0
+  max_gap_s: 0.035
+  warmup_s: 0.5
+  block_s: 0.10
+  min_segment_s: 1.0
+learner:
+  # Select using the validation recording. Ridge is divided by the number
+  # of training blocks when comparing its loss with mean squared error.
+  ridge: [0.3, 3.0, 30.0]
+  kernel_centres: 20
+  feature_clip: 4.0
+  update_window_s: 0.10
+  memory_s: [1.0, 3.0, 8.0]
+  online_prior_strength: [1.0, 6.0, 25.0]
+  # Preserve the production ESO output limit. A tighter training-label bound
+  # here would remove actual gust transients from the comparison.
+  innovation_clip_rad_s2: 8.0
+simulation:
+  physics_step_s: 0.001
+  hover_height_m: 0.70
+  # Time for the existing GPS hold's slow velocity integral to learn hover trim.
+  onset_s: 24.00
+  pulse_duration_s: 0.40
+  recovery_s: 6.00
+  force_height_above_cg_m: 0.15
+  # Four different directions for every family. Voltage is a measured-style
+  # input to the learner. Thrust and servo changes below are model assumptions.
+  directions_deg: [0, 90, 180, 270]
+  families:
+    - {name: light_pulse, force_n: 0.45, voltage_v: 11.30}
+    - {name: stronger_pulse, force_n: 0.85, voltage_v: 11.30}
+    - {name: slower_ring, force_n: 0.45, voltage_v: 10.70, extra_delay_s: 0.020, lever_scale: 0.88, thrust_scale: 0.94}
+    - {name: cg_offset, force_n: 0.45, voltage_v: 11.10, cg_offset_m: 0.003}
+  # D trial comparison bands from docs/CONTROLLER_EXPERIMENT.md.
+  recovery_band:
+    xy_m: 0.25
+    height_m: 0.10
+    xy_speed_mps: 0.15
+    vertical_speed_mps: 0.10
+    tilt_deg: 5.0
+    dwell_s: 0.50
+  containment_xy_m: 1.0
+  max_height_loss_m: 0.20

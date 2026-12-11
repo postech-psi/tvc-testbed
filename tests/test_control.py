@@ -155,7 +155,7 @@ class Sequence(unittest.TestCase):
         ceilings = [s.thrust_n for _, s in steps if s.mode == HEIGHT]
         self.assertAlmostEqual(ceilings[0], self.FLOOR + 0.1, places=6)
         self.assertLessEqual(max(b - a for a, b in zip(ceilings, ceilings[1:])), 0.1 + 1e-9)
-        self.assertLessEqual(max(ceilings), profile.cap_fraction * self.WEIGHT + 1e-9)
+        self.assertLessEqual(max(ceilings), self.MAX + 1e-9)
 
     def test_touchdown_centres_the_gimbal_and_runs_the_motors_down(self):
         profile = FlightProfile(vertical="height", height_m=0.3, hold_s=0.5, spool_s=0.0, settle_s=0.5)
@@ -214,24 +214,45 @@ class Sequence(unittest.TestCase):
         self.assertTrue(all(s.phase == IDLE for _, s in steps))
         self.assertIn("stick", steps[-1][1].note)
 
-    def test_stick_flies_and_ends_when_held_at_the_bottom(self):
-        profile = FlightProfile(vertical="stick", spool_s=0.5, stick_stop_s=1.0, thrust_slew_n_per_s=50.0)
+    def test_low_stick_stays_armed_and_can_resume_without_a_reset(self):
+        profile = FlightProfile(vertical="stick", spool_s=0.5, thrust_slew_n_per_s=50.0)
         steps, _ = self.fly(profile, 8.0, throttle=lambda t: 0.0 if t < 1.0 or t > 4.0 else 0.5)
         flying = [s.thrust_n for t, s in steps if 2.0 < t < 4.0]
-        cap = min(profile.cap_fraction * self.WEIGHT, self.MAX)
+        cap = self.MAX
         self.assertAlmostEqual(max(flying), stick_thrust(0.5, self.WEIGHT, cap), places=6)
-        self.assertLess(max(flying), self.WEIGHT)                       # mid-stick is just under the weight
-        self.assertTrue(steps[-1][1].finished)
+        self.assertLess(max(flying), self.MAX)
+        self.assertFalse(any(s.finished for _, s in steps))
+        self.assertEqual(steps[-1][1].phase, FLY)
+        self.assertEqual(steps[-1][1].mode, OFF)
+        self.assertEqual(steps[-1][1].motor, profile.idle_motor)
+        self.assertIn("low thrust", steps[-1][1].note)
 
-    def test_losing_rc_in_stick_flight_lets_the_vehicle_down(self):
+    def test_rc_gap_outputs_zero_without_a_second_landing_sequence(self):
         profile = FlightProfile(vertical="stick", spool_s=0.5, thrust_slew_n_per_s=50.0)
         seq = FlightSequence(profile, self.WEIGHT, self.FLOOR, self.MAX)
         for k in range(300):
             step = seq.update(0.01, True, 0.0 if k < 60 else 0.5, commanded_motor=0.6)
         self.assertEqual(step.phase, FLY)
-        phases = [seq.update(0.01, True, None, commanded_motor=0.6).phase for _ in range(200)]
-        self.assertEqual(phases[0], LAND)
-        self.assertEqual(phases[-1], DONE)
+        gap = [seq.update(0.01, True, None, commanded_motor=0.6) for _ in range(200)]
+        self.assertTrue(all(s.phase == FLY and s.mode == OFF and s.motor == 0.0
+                            and not s.finished for s in gap))
+        self.assertIn("PX4 handles RC loss", gap[-1].note)
+        for _ in range(100):
+            recovered = seq.update(0.01, True, 0.5)
+        self.assertEqual(recovered.mode, THRUST)
+        self.assertFalse(recovered.finished)
+
+    def test_rc_gap_during_spool_also_outputs_zero_and_pauses_spool_time(self):
+        profile = FlightProfile(vertical="stick", spool_s=2.0)
+        seq = FlightSequence(profile, self.WEIGHT, self.FLOOR, self.MAX)
+        self.assertEqual(seq.update(.01, True, 0.0).phase, SPOOL)
+        for _ in range(300):
+            step = seq.update(.01, True, None)
+            self.assertEqual(step.motor, 0.0)
+            self.assertFalse(step.finished)
+        resumed = seq.update(.01, True, 0.0)
+        self.assertEqual(resumed.phase, SPOOL)
+        self.assertEqual(resumed.motor, profile.idle_motor)
 
     def test_stick_map(self):
         self.assertEqual(stick_thrust(0.0, 10.0, 12.0), 0.0)
@@ -246,6 +267,28 @@ class Sequence(unittest.TestCase):
         self.assertAlmostEqual(up, down)
         self.assertAlmostEqual(up, 0.1 * (12.0 - 8.5) / 0.75)
 
+    def test_default_modes_reach_vehicle_max_and_integrate_below_the_old_weight_gate(self):
+        for vertical in ("stick", "height", "fraction"):
+            with self.subTest(vertical=vertical):
+                profile = FlightProfile(vertical=vertical, spool_s=0.0, ramp_s=0.0,
+                                        height_m=10.0, thrust_fraction=3.0, hold_s=60.0)
+                sequence = FlightSequence(profile, self.WEIGHT, self.FLOOR, self.MAX)
+                sequence.update(.01, True, throttle=0.0, z=0.0)
+                for _ in range(300):
+                    step = sequence.update(.01, True, throttle=1.0, z=0.0,
+                                           commanded_n=.5 * self.WEIGHT)
+                self.assertEqual(sequence.cap_n, self.MAX)
+                self.assertAlmostEqual(step.thrust_n, self.MAX)
+                self.assertFalse(step.hold_integrators)
+
+    def test_explicit_archived_weight_limits_still_replay(self):
+        profile = FlightProfile(vertical="fraction", cap_fraction=1.25,
+                                integrate_fraction=.9, spool_s=0.0, ramp_s=0.0)
+        sequence = FlightSequence(profile, self.WEIGHT, self.FLOOR, self.MAX)
+        step = sequence.update(.01, True)
+        self.assertEqual(sequence.cap_n, 1.25 * self.WEIGHT)
+        self.assertTrue(step.hold_integrators)
+
     def test_stick_knee_must_leave_room(self):
         with self.assertRaises(ValueError):
             FlightProfile(vertical="stick", stick_knee=0.0)
@@ -255,7 +298,10 @@ class Sequence(unittest.TestCase):
     def test_settings_file_loads(self):
         profile = load_flight_profile()
         self.assertEqual(profile.vertical, "height")
-        self.assertEqual(sorted(load_flight()), ["control", "flight", "setup", "stops"])
+        self.assertIsNone(profile.cap_fraction)
+        self.assertEqual(profile.integrate_fraction, 0.0)
+        self.assertEqual(sorted(load_flight()),
+                         ["altitude_hold", "attitude_candidates", "control", "flight", "landing", "navigation", "residual_model_file", "setup", "stops"])
 
 
 class FlightControl(unittest.TestCase):
@@ -352,8 +398,17 @@ class FlightControl(unittest.TestCase):
     def supported(self, **kw):
         """Half the weight, as on a line: under integrate_fraction for the whole run."""
         profile = FlightProfile(vertical="fraction", thrust_fraction=0.5, spool_s=0.0, ramp_s=0.1,
-                                hold_s=30.0)
+                                hold_s=30.0, integrate_fraction=.9)
         return FlightController(self.params, self.gains, profile, level_thrust=False, **kw)
+
+    def test_default_low_thrust_control_accepts_pilot_lean(self):
+        profile = FlightProfile(vertical="fraction", thrust_fraction=.5, spool_s=0.0,
+                                ramp_s=.1, hold_s=30.0)
+        flight = FlightController(self.params, self.gains, profile, level_thrust=False)
+        for _ in range(300):
+            _, step = flight.step(EstimatedState(), .01, engaged=True, pilot=Pilot(forward=1.0))
+        self.assertFalse(step.hold_integrators)
+        self.assertGreater(flight.setpoint.yaw_des, 0.0)
 
     def test_a_supported_vehicle_keeps_a_level_target_whatever_the_stick_does(self):
         flight = self.supported(pilot_lean_deg=5.0)

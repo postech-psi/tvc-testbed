@@ -1,0 +1,470 @@
+{
+  "checked_on": "2026-11-10",
+  "scope": "Onboard convex optimization and recent trajectory guidance; research only",
+  "evidence_policy": [
+    "Reported flight, processor HIL, desktop numerical work, and code inspection are separate",
+    "No universal first-in-literature claim",
+    "No new implementation or timing benchmark performed in this addendum"
+  ],
+  "sources": [
+    {
+      "id": "daqp_nano_2026",
+      "title": "On Real-Time Feasibility of High-Rate MPC using an Active-Set Method on Nano-Quadcopters",
+      "url": "https://arxiv.org/html/2603.09342v1",
+      "year": 2026,
+      "problem_class": "QP",
+      "evidence": "Onboard Crazyflie experiment",
+      "read_scope": "Model, solver, certification qualifications, hardware experiments",
+      "key_boundary": "500 Hz N15; aggressive input weighting can miss deadline"
+    },
+    {
+      "id": "conic_tinympc_2026",
+      "title": "Code Generation and Conic Constraints for Model-Predictive Control on Microcontrollers with Conic-TinyMPC",
+      "url": "https://arxiv.org/html/2403.18149v2",
+      "doi": "10.1109/ICRA57385.2026.11697399",
+      "year": 2026,
+      "problem_class": "QP/SOCP",
+      "evidence": "Onboard Crazyflie; separate rocket processor benchmark",
+      "read_scope": "Projection/code generation, processor benchmarks, three hardware tasks",
+      "key_boundary": "50 Hz planner plus 1 kHz tracking layer"
+    },
+    {
+      "id": "tinysdp_2026",
+      "title": "TinySDP: Real Time Semidefinite Optimization for Certifiable and Agile Edge Robotics",
+      "url": "https://arxiv.org/html/2605.13748v1",
+      "year": 2026,
+      "problem_class": "Structured small SDP",
+      "evidence": "Onboard Crazyflie 25 Hz",
+      "read_scope": "Lift, trace-gap certificate, hardware limits, public PSD code",
+      "key_boundary": "3x3 planar lift; no recursive feasibility theorem; public generic implementation differs from stated static firmware"
+    },
+    {
+      "id": "gfold_flight",
+      "title": "Flight Testing of Terrain-Relative Navigation and Large-Divert Guidance on a VTVL Rocket",
+      "url": "https://ntrs.nasa.gov/citations/20170008233",
+      "year": 2015,
+      "problem_class": "Convex powered-descent guidance",
+      "evidence": "Two December 2014 Xombie free flights",
+      "read_scope": "NASA primary record abstract",
+      "key_boundary": "Existing flight precedent; not this small electric TVC model"
+    },
+    {
+      "id": "dqg_seco_2025",
+      "title": "Onboard Dual Quaternion Guidance for Rocket Landing",
+      "url": "https://arxiv.org/html/2508.10439v1",
+      "year": 2025,
+      "problem_class": "Nonconvex SCP outer loop; conic subproblems/PIPG",
+      "evidence": "SPLICE computer HIL",
+      "read_scope": "Formulation, implementation, Section 7 HIL/timing qualifications",
+      "key_boundary": "0.5887 s mean; terrestrial model decouples thrust/torque; forthcoming closed-loop flight not demonstrated here"
+    },
+    {
+      "id": "bodson_lp_2002",
+      "title": "Evaluation of Optimization Methods for Control Allocation",
+      "url": "https://my.eng.utah.edu/~bodson/code/Evaluation%20of%20optimization%20methods.pdf",
+      "year": 2002,
+      "problem_class": "LP allocation",
+      "evidence": "Aircraft-model computational benchmark",
+      "read_scope": "Abstract, LP formulation, conclusions",
+      "key_boundary": "Not an onboard flight experiment"
+    },
+    {
+      "id": "polytopal_lp_2023",
+      "title": "Polytopal approximation for thrust magnitude constraints in rocket trajectory optimization",
+      "url": "https://doi.org/10.1177/09544100231189994",
+      "year": 2023,
+      "problem_class": "LP subproblems",
+      "evidence": "Illustrative ascent example",
+      "read_scope": "Publisher abstract only",
+      "key_boundary": "Potential onboard use, no deployment established"
+    },
+    {
+      "id": "ct_scvx_2025",
+      "title": "Continuous-time successive convexification for constrained trajectory optimization",
+      "url": "https://doi.org/10.1016/j.automatica.2025.112464",
+      "open_preprint": "https://arxiv.org/html/2404.16826v1",
+      "year": 2025,
+      "problem_class": "Nonconvex prox-linear outer method; QP/conic subproblems",
+      "evidence": "Numerical rocket examples and C timing",
+      "read_scope": "Constraint reformulation, convergence scope, runtime section, author rocket setup",
+      "key_boundary": "C benchmark is not a Pi/flight result; tolerances and model error remain"
+    },
+    {
+      "id": "ctcs_nmpc_2024",
+      "title": "Successive Convexification for Nonlinear Model Predictive Control with Continuous-Time Constraint Satisfaction",
+      "url": "https://arxiv.org/html/2405.00061v1",
+      "doi": "10.1016/j.ifacol.2024.09.062",
+      "year": 2024,
+      "problem_class": "Receding-horizon SCP",
+      "evidence": "Numerical planar vehicle",
+      "read_scope": "Method and author notebook dynamics/integration/subproblem",
+      "key_boundary": "Acceleration-input drag model, no servo dynamics"
+    },
+    {
+      "id": "ct_autoscvx_2026",
+      "title": "Auto-Tuned Successive Convexification for Entry Guidance With Continuous-Time Constraint Satisfaction",
+      "url": "https://doi.org/10.2514/6.2026-0971",
+      "year": 2026,
+      "problem_class": "SCP with adaptive penalties",
+      "evidence": "Numerical Mars entry",
+      "read_scope": "Publisher abstract only",
+      "key_boundary": "No hardware evidence established"
+    },
+    {
+      "id": "openscvx_2026",
+      "title": "OpenSCvx: An Open-Source Modular and Extensible Nonlinear Trajectory Planning Package",
+      "url": "https://arxiv.org/html/2608.21631",
+      "year": 2026,
+      "problem_class": "CT-SCvx package",
+      "evidence": "Public framework and benchmarks",
+      "read_scope": "Architecture, assumptions, codegen and example catalog",
+      "key_boundary": "Subproblem codegen does not remove nonlinear rollout/derivative cost"
+    },
+    {
+      "id": "online_lunar_scp_2026",
+      "title": "Online Modeling and Sequential Convex Programming for Lunar Landing Trajectory Optimization",
+      "url": "https://arxiv.org/html/2607.02750",
+      "year": 2026,
+      "problem_class": "Online identification plus SCP/SOCP",
+      "evidence": "Numerical lunar landing",
+      "read_scope": "Formulation outline and explicit lossless-relaxation assumptions",
+      "key_boundary": "Zero minimum thrust and directional-affinity assumptions not inherited by TVC"
+    },
+    {
+      "id": "gusto_2019",
+      "title": "GuSTO: Guaranteed Sequential Trajectory Optimization via Sequential Convex Programming",
+      "url": "https://arxiv.org/abs/1903.00155",
+      "year": 2019,
+      "problem_class": "SCP for control-affine dynamics",
+      "evidence": "Numerical study",
+      "read_scope": "Primary abstract and SCPToolbox README/tree",
+      "key_boundary": "Stationary-point guarantee under assumptions; no global/nonlinear flight guarantee"
+    },
+    {
+      "id": "fastrack_2021",
+      "title": "FaSTrack: a Modular Framework for Real-Time Motion Planning and Guaranteed Safe Tracking",
+      "url": "https://arxiv.org/html/2102.07039v2",
+      "year": 2021,
+      "problem_class": "Offline HJ reachability; online table feedback and planner",
+      "evidence": "Numerical examples; cites separate earlier hardware",
+      "read_scope": "Formulation, hybrid feedback, examples, conclusion",
+      "key_boundary": "Boundary feedback required; sensing/model uncertainty and dimension limits remain"
+    },
+    {
+      "id": "sos_tracking_2019",
+      "title": "Robust Tracking with Model Mismatch for Fast and Safe Planning: an SOS Optimization Approach",
+      "url": "https://arxiv.org/html/1808.00649",
+      "year": 2019,
+      "problem_class": "Bilinear synthesis with alternating convex SOS/SDP subproblems",
+      "evidence": "Numerical examples and public MATLAB code",
+      "read_scope": "Sections3-5 and author README",
+      "key_boundary": "Polynomial domain/remainder required; joint synthesis not convex"
+    },
+    {
+      "id": "iqc_reachability_2020",
+      "title": "Backward Reachability using Integral Quadratic Constraints for Uncertain Nonlinear Systems",
+      "url": "https://arxiv.org/html/2003.05617",
+      "year": 2020,
+      "problem_class": "Offline alternating SOS/SDP with IQCs",
+      "evidence": "Numerical six-state planar quadrotor",
+      "read_scope": "SectionsII-V; actuator extension and dynamic command state",
+      "key_boundary": "Associated controller and valid uncertainty bounds required; not onboard flight"
+    },
+    {
+      "id": "erg_onboard_2021",
+      "title": "Invariant Set Distributed Explicit Reference Governors for Provably Safe On-Board Control of Nano-Quadrotor Swarms",
+      "url": "https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2021.663809/full",
+      "year": 2021,
+      "problem_class": "Offline LMI/invariant sets; explicit online reference governor",
+      "evidence": "Onboard Crazyflie500Hz",
+      "read_scope": "Sections5-8 architecture, assumptions, margin, tuning, experiments",
+      "key_boundary": "Quadrotor input model/time-scale separation not presumed valid for slow TVC"
+    },
+    {
+      "id": "tube_rti_2018",
+      "title": "Real-Time Tube MPC Applied to a 10-State Quadrotor Model",
+      "url": "https://haiminhu.org/wp-content/uploads/2018/11/2018acc_1123_fi.pdf",
+      "year": 2018,
+      "problem_class": "Nonlinear ellipsoidal tube MPC with RTI QP subproblem",
+      "evidence": "Numerical computational experiment",
+      "read_scope": "Tube formulation and TableII timing",
+      "key_boundary": "Complete RTI81.6ms vs QP0.6ms; no flight demonstration"
+    },
+    {
+      "id": "robust_epc_2018",
+      "title": "Leveraging experience for robust, adaptive nonlinear MPC on computationally constrained systems with time-varying state uncertainty",
+      "url": "https://publications.ri.cmu.edu/leveraging-experience-for-robust-adaptive-nonlinear-mpc-on-computationally-constrained-systems-with-time-varying-state-uncertainty",
+      "year": 2018,
+      "problem_class": "Belief propagation/chance tightening and reused controllers",
+      "evidence": "Aerial and ground robot experiments reported",
+      "read_scope": "Institutional primary abstract only",
+      "key_boundary": "No derivation/code audit; stochastic guarantee conditional on calibrated uncertainty"
+    },
+    {
+      "id": "upset_qp_2020",
+      "title": "Upset Recovery Control for Quadrotors Subjected to a Complete Rotor Failure from Large Initial Disturbances",
+      "url": "https://arxiv.org/html/2002.09425",
+      "year": 2020,
+      "problem_class": "QP allocation with attainable-moment angular-rate constraint",
+      "evidence": "Onboard500Hz toss-recovery flight",
+      "read_scope": "Allocation and experimental sections",
+      "key_boundary": "Recovery altitude and rotor allocation differ from low-height servo TVC"
+    },
+    {
+      "id": "rocket_cs_2025",
+      "title": "Mission Re-Planning of Reusable Launch Vehicles Under Throttling Fault in the Recovery Flight Based on Controllable Set Analysis and a Deep Neural Network",
+      "url": "https://doi.org/10.3390/aerospace12030166",
+      "year": 2025,
+      "problem_class": "Polyhedral controllable set; SCP; DNN re-planning",
+      "evidence": "Numerical rocket recovery",
+      "read_scope": "Model, controllable-set definition and numerical-study sections",
+      "key_boundary": "Known post-fault thrust range; six-dimensional translation set omits our angular/servo states"
+    },
+    {
+      "id": "linsen_tvc_2022",
+      "title": "Optimal Thrust Vector Control of an Electric Small-Scale Rocket Prototype",
+      "url": "https://doi.org/10.1109/ICRA46639.2022.9811938",
+      "year": 2022,
+      "problem_class": "Nonlinear guidance and full-state NMPC; SQP/QP in inspected code copy",
+      "evidence": "Indoor tracking/wind and outdoor apogee/descent flight; Pi 4",
+      "read_scope": "Full institutional PDF; rendered pages 3 and 5; public copy model and solver files",
+      "key_boundary": "Original code URL 404; copy not proven identical to flown revision. No explicit physical servo states in nominal formulation."
+    },
+    {
+      "id": "spannagl_emborocketh_2021",
+      "title": "Design, Optimal Guidance and Control of a Low-cost Re-usable Electric Model Rocket",
+      "url": "https://arxiv.org/abs/2103.04709",
+      "year": 2021,
+      "problem_class": "Nonlinear optimal guidance and offset-free MPC with attitude PID",
+      "evidence": "Indoor and outdoor Pi 4/Pixhawk flights",
+      "read_scope": "Architecture, equations, actuator response, solver and experiments",
+      "key_boundary": "FORCESPRO NLP; existing motor lag and offset compensation. Reported 120/30 ms guidance/MPC averages are not our timings."
+    },
+    {
+      "id": "erocket_2026",
+      "title": "The E-Rocket: Low-cost Testbed for TVC Rocket GNC Validation",
+      "url": "https://arxiv.org/html/2512.06535v2",
+      "year": 2026,
+      "problem_class": "PID trajectory tracking; PX4/ROS 2 platform",
+      "evidence": "Indoor motion-capture flight",
+      "read_scope": "Architecture, modeling, control and flight sections; v2 May 2026",
+      "key_boundary": "First preprint 2025; actual experiment uses PID, not onboard convex powered descent."
+    },
+    {
+      "id": "filter_sltmpc_2025",
+      "title": "Computationally efficient system level tube-MPC for uncertain systems",
+      "url": "https://arxiv.org/html/2406.12573v2",
+      "doi": "10.1016/j.automatica.2025.112466",
+      "year": 2025,
+      "problem_class": "Convex robust system-level tube MPC; asynchronous optimization",
+      "evidence": "Numerical linear six-state planar VTOL inspired by RockETH",
+      "read_scope": "Problem assumptions, asynchronous architecture, Section 6.2, Table 3; author README",
+      "key_boundary": "Not nonlinear six-DoF flight. Assumes bounded model/additive uncertainty; sample VTOL has no uncertain B matrix. 16.59 ms primary median is desktop."
+    },
+    {
+      "id": "quadrocket_2026",
+      "title": "QuadRocket: An Aerial Robotic Testbed for Adaptive Thrust-Vector Control of Rocket-Like Vehicles",
+      "url": "https://arxiv.org/html/2607.02474v1",
+      "doi": "10.1109/TAES.2026.3706328",
+      "year": 2026,
+      "problem_class": "Adaptive backstepping and reduced-attitude/dynamic-surface control",
+      "evidence": "Indoor flight with external Simulink 100 Hz tracker and VICON",
+      "read_scope": "Related work, control-point formulation and Section VI experimental setup",
+      "key_boundary": "Quadrotor actuator, not servo gimbal; controller location and mocap-derived state are not onboard-only evidence."
+    },
+    {
+      "id": "chih_coaxial_lmi_2024",
+      "title": "Dynamics modeling and nonlinear attitude controller design for a rocket-type unmanned aerial vehicle",
+      "url": "https://doi.org/10.1016/j.isatra.2024.06.029",
+      "year": 2024,
+      "problem_class": "LMI-designed robust PID and nonlinear LM allocation",
+      "evidence": "Numerical simulations according to publisher abstract",
+      "read_scope": "Publisher abstract and highlights; full text not available",
+      "key_boundary": "No verified onboard SDP solve or free-flight landing claim."
+    },
+    {
+      "id": "elke_testbed_2021",
+      "title": "A Low-Cost and Low-Risk Testbed for Control Design of Launch Vehicles and Landing Systems",
+      "url": "https://ntrs.nasa.gov/citations/20210000084",
+      "doi": "10.1109/AERO50100.2021.9438532",
+      "year": 2021,
+      "problem_class": "Testbed dynamic similarity/modeling",
+      "evidence": "Proposed quadcopter/flexible and hanging pendulum testbed",
+      "read_scope": "NASA-hosted abstract and University of Minnesota publication record",
+      "key_boundary": "Not used as evidence of onboard convex landing or completed flight in this paper."
+    },
+    {
+      "id": "fonte_erocket_thesis_2025",
+      "title": "Integrated Non-linear Control and Guidance System for an E-Rocket",
+      "url": "https://scholar.tecnico.ulisboa.pt/records/wbYujRwnOzeMXi5Ps_ehyQkCYrdjMkwJ1J4Q",
+      "year": 2025,
+      "problem_class": "Backstepping with offline smooth guidance",
+      "evidence": "Simulation and early-stage experiments per institutional abstract",
+      "read_scope": "Institutional abstract only",
+      "key_boundary": "Actuator dynamics and aerodynamics omitted; do not relabel as fully flight-validated onboard optimal guidance."
+    }
+  ],
+  "code": [
+    {
+      "repository": "TinyMPC/TinyMPC",
+      "commit": "023f36bd5b27267e1a96ed47a774d120b5707f13",
+      "read": [
+        "README.md",
+        "primary code-generation documentation"
+      ],
+      "executed": false
+    },
+    {
+      "repository": "A2R-Lab/TinySDP",
+      "commit": "3acf0f96ddf23f26c51183a64b4ba650a35a4e91",
+      "read": [
+        "README.md",
+        "include/solver/types.hpp",
+        "src/solver/admm.cpp: PSD projection"
+      ],
+      "executed": false
+    },
+    {
+      "repository": "UW-ACL/ct-scvx",
+      "commit": "a5aba47c6d0f5f13af2bfc01fc470857913442ad",
+      "read": [
+        "README.md",
+        "submodule metadata"
+      ],
+      "executed": false
+    },
+    {
+      "repository": "purnanandelango/ct-scvx",
+      "commit": "dbfe7a97ade9277da1416a5a3429736450eb08c5",
+      "read": [
+        "rocket-landing-6DoF/ctcs/problem_data.m",
+        "rocket-landing-6DoF/ctcs/sys_cnstr_cost.m",
+        ".gitmodules"
+      ],
+      "executed": false
+    },
+    {
+      "repository": "purnanandelango/trajopt-util",
+      "commit": "d34b22bf3d6a0fb194054216823bc24a2953310c",
+      "read": [
+        "dependency metadata only"
+      ],
+      "executed": false
+    },
+    {
+      "repository": "UW-ACL/nmpc-ctcs",
+      "commit": "758a03951c27571bf146cd6f7fd8ac4a20ed54b4",
+      "read": [
+        "README.md",
+        "submodule metadata"
+      ],
+      "executed": false
+    },
+    {
+      "repository": "sametuzun781/NMPC-CTCS",
+      "commit": "236ca6e60ac5ab22c7fd0cc4ab92a31ee4371ed0",
+      "read": [
+        "NMPC-CTCS.ipynb: dynamics, FOH/ZOH integration, convex subproblem"
+      ],
+      "executed": false
+    },
+    {
+      "repository": "UW-ACL/SCPToolbox.jl",
+      "commit": "d5b6691bcbb815cadc268e8c074ca2aa74411920",
+      "read": [
+        "README.md",
+        "solver/example tree"
+      ],
+      "executed": false
+    },
+    {
+      "repository": "OpenSCvx/OpenSCvx",
+      "commit": "07e24ce7ef26eac77736f9b99c69497f1766808c",
+      "read": [
+        "repository metadata",
+        "associated paper architecture/example catalog"
+      ],
+      "executed": false
+    },
+    {
+      "repository": "HJReachability/fastrack",
+      "commit": "ba85024372e3f87f63231a9062bf02c90107ec3d",
+      "read": [
+        "README.md",
+        "dependency structure described by author"
+      ],
+      "executed": false
+    },
+    {
+      "repository": "StanfordASL/Model-Mismatch",
+      "commit": "87a8331fd5ea1df58fa805dac3f036065743e81a",
+      "read": [
+        "README.md",
+        "dependency structure described by author"
+      ],
+      "executed": false
+    },
+    {
+      "repository": "PREDICT-EPFL/polympc",
+      "commit": "1f712f12a96b98e45f2807d79b21683712f811e4",
+      "read": [
+        "docs/source/applications.rst",
+        "solver tree"
+      ],
+      "executed": false
+    },
+    {
+      "repository": "junwoo091400/tvc_drone",
+      "commit": "da996af336ad7875bd16970225b32ba2cec84fec",
+      "read": [
+        "README.md",
+        "drone_model.hpp",
+        "control_solver.hpp",
+        "guidance_solver.hpp"
+      ],
+      "executed": false,
+      "provenance": "Accessible non-author copy; retains Linsen notices, fork=false; original author URL 404; equivalence to flown paper revision unverified"
+    },
+    {
+      "repository": "IntelligentControlSystems/filter-sltmpc",
+      "commit": "f688ec4964a5f97391af438a54dbc5c407c23893",
+      "read": [
+        "README.md",
+        "dependency declarations"
+      ],
+      "executed": false
+    }
+  ],
+  "coverage_ledger": {
+    "date": "2026-11-10",
+    "type": "Targeted primary-source review; not systematic or exhaustive",
+    "families": [
+      "Onboard QP/SOCP/SDP/LP",
+      "SCvx/GuSTO/CTCS/OpenSCvx",
+      "Reference governor and invariant sets",
+      "Tube MPC and solver-vs-loop timing",
+      "HJ/SOS planner-tracker bounds",
+      "IQC actuator uncertainty and recoverability",
+      "Chance-constrained adaptive predictive control"
+    ],
+    "queries_recorded": [
+      "Invariant Set Distributed Explicit Reference Governors on-board nano quadrotor",
+      "Real-Time Tube MPC Applied milliseconds",
+      "Design and flight experiments Tube-Based MPC onboard",
+      "Robust tracking with model mismatch SOS optimization approach github",
+      "rocket recovery viability kernel thrust vector control 2025 2026",
+      "recoverability quadrotor reachability actuator dynamics 2024 2025"
+    ],
+    "queries_scope": "Representative recorded queries, not a complete search-engine log",
+    "unresolved": [
+      {
+        "source": "AR.Drone2019 tube-MPC author PDF",
+        "reason": "Fetch timeout; onboard/offboard computation unresolved; excluded from hardware claims"
+      },
+      {
+        "source": "Fault tolerant motion planning for a quadrotor subject to complete rotor failure, AST2024 DOI10.1016/j.ast.2024.109529",
+        "reason": "Publisher403; no detailed algorithm claim"
+      }
+    ]
+  }
+}

@@ -1,0 +1,245 @@
+diff --git a/src/lib/tvc_contact/TvcContact.hpp b/src/lib/tvc_contact/TvcContact.hpp
+new file mode 100644
+index 0000000..67252db
+--- /dev/null
++++ b/src/lib/tvc_contact/TvcContact.hpp
+@@ -0,0 +1,41 @@
++// TVC contact gate for the Pixhawk 6C AUX 1/2 motor mapping.
++#pragma once
++#include <cmath>
++#include <cstdint>
++
++namespace tvc_contact
++{
++constexpr uint64_t MAX_AGE_US = 300000;
++
++inline bool fresh(uint64_t now, uint64_t stamp, uint64_t max_age = MAX_AGE_US)
++{
++    return stamp > 0 && stamp <= now && now - stamp <= max_age;
++}
++
++template<typename Outputs, typename Range>
++bool confirmed(uint64_t now, const Outputs &outputs, const Range &range,
++               float max_pwm, float max_distance)
++{
++    if (!fresh(now, outputs.timestamp) || !fresh(now, range.timestamp)
++        || outputs.noutputs < 2 || range.orientation != 25 || range.mode == 2
++        || range.signal_quality <= 0 || range.signal_quality > 100
++        || !std::isfinite(max_pwm) || max_pwm < 1000.f || max_pwm > 1200.f
++        || !std::isfinite(max_distance) || max_distance <= 0.f || max_distance > 0.5f
++        || !std::isfinite(range.min_distance) || range.min_distance < 0.f
++        || !std::isfinite(range.max_distance) || range.max_distance <= range.min_distance
++        || !std::isfinite(range.current_distance)
++        || range.current_distance < range.min_distance || range.current_distance > range.max_distance
++        || range.current_distance > max_distance) {
++        return false;
++    }
++
++    for (unsigned i = 0; i < 2; ++i) {
++        if (!std::isfinite(outputs.output[i]) || outputs.output[i] < 1000.f
++            || outputs.output[i] > max_pwm) {
++            return false;
++        }
++    }
++
++    return true;
++}
++} // namespace tvc_contact
+diff --git a/src/modules/commander/Commander.cpp b/src/modules/commander/Commander.cpp
+index 663223c..d0e2d2f 100644
+--- a/src/modules/commander/Commander.cpp
++++ b/src/modules/commander/Commander.cpp
+@@ -43,6 +43,7 @@
+ /* commander module headers */
+ #include "Arming/ArmAuthorization/ArmAuthorization.h"
+ #include "commander_helper.h"
++#include <lib/tvc_contact/TvcContact.hpp>
+ #include "esc_calibration.h"
+ #define DEFINE_GET_PX4_CUSTOM_MODE
+ #include "px4_custom_mode.h"
+@@ -641,6 +642,22 @@ transition_result_t Commander::disarm(arm_disarm_reason_t calling_reason, bool f
+ 		return TRANSITION_NOT_CHANGED;
+ 	}
+ 
++	if (!forced && _param_tvc_guard.get()) {
++		actuator_outputs_s outputs{};
++		distance_sensor_s range{};
++		vehicle_land_detected_s land{};
++		const hrt_abstime now = hrt_absolute_time();
++		_tvc_outputs_sub.copy(&outputs);
++		_tvc_range_sub.copy(&range);
++		_tvc_land_sub.copy(&land);
++
++		if (!tvc_contact::confirmed(now, outputs, range, _param_tvc_pwm.get(), _param_tvc_distance.get())
++		    || !tvc_contact::fresh(now, land.timestamp, 1500000) || !land.landed) {
++			mavlink_log_critical(&_mavlink_log_pub, "Disarming denied: TVC contact unconfirmed\t");
++			return TRANSITION_DENIED;
++		}
++	}
++
+ 	if (!forced) {
+ 		const bool landed = (_vehicle_land_detected.landed || _vehicle_land_detected.maybe_landed
+ 				     || is_ground_vehicle(_vehicle_status));
+diff --git a/src/modules/commander/Commander.hpp b/src/modules/commander/Commander.hpp
+index e079d13..a7ee2c9 100644
+--- a/src/modules/commander/Commander.hpp
++++ b/src/modules/commander/Commander.hpp
+@@ -64,6 +64,7 @@
+ #include <uORB/SubscriptionInterval.hpp>
+ #include <uORB/SubscriptionMultiArray.hpp>
+ #include <uORB/topics/action_request.h>
++#include <uORB/topics/actuator_outputs.h>
+ #include <uORB/topics/airspeed.h>
+ #include <uORB/topics/battery_status.h>
+ #include <uORB/topics/cpuload.h>
+@@ -328,7 +329,15 @@ private:
+ 	param_t _param_mav_type{PARAM_INVALID};
+ 	param_t _param_rc_map_fltmode{PARAM_INVALID};
+ 
++	// AUX PWM group, instance 1, as measured on the TVC Pixhawk 6C.
++	uORB::Subscription _tvc_outputs_sub{ORB_ID(actuator_outputs), 1};
++	uORB::Subscription _tvc_range_sub{ORB_ID(distance_sensor)};
++	uORB::Subscription _tvc_land_sub{ORB_ID(vehicle_land_detected)};
++
+ 	DEFINE_PARAMETERS(
++		(ParamBool<px4::params::COM_TVC_GUARD>) _param_tvc_guard,
++		(ParamFloat<px4::params::TVC_LND_PWM>) _param_tvc_pwm,
++		(ParamFloat<px4::params::TVC_LND_DIST>) _param_tvc_distance,
+ 		(ParamFloat<px4::params::COM_DISARM_LAND>)  _param_com_disarm_land,
+ 		(ParamFloat<px4::params::COM_DISARM_PRFLT>) _param_com_disarm_prflt,
+ 		(ParamBool<px4::params::COM_DISARM_MAN>)    _param_com_disarm_man,
+diff --git a/src/modules/commander/commander_params.c b/src/modules/commander/commander_params.c
+index 2c53e36..b3bffe1 100644
+--- a/src/modules/commander/commander_params.c
++++ b/src/modules/commander/commander_params.c
+@@ -1046,3 +1046,39 @@ PARAM_DEFINE_INT32(COM_FLTT_LOW_ACT, 0);
+  *
+  */
+ PARAM_DEFINE_INT32(COM_MODE_ARM_CHK, 0);
++
++/**
++ * TVC physical-contact disarm guard
++ *
++ * Requires fresh AUX 1/2 PWM and downward distance sensor instance 0 evidence
++ * for armed landing detection and ordinary disarm. Forced emergency paths
++ * remain available. Qualified for the TVC Pixhawk 6C output mapping only.
++ *
++ * @boolean
++ * @group Commander
++ */
++PARAM_DEFINE_INT32(COM_TVC_GUARD, 0);
++
++/**
++ * TVC maximum motor PWM for contact confirmation
++ *
++ * Bench candidate. Verify against the installed ESC idle PWM before enabling.
++ *
++ * @min 1000
++ * @max 1200
++ * @unit us
++ * @group Commander
++ */
++PARAM_DEFINE_FLOAT(TVC_LND_PWM, 1100.0f);
++
++/**
++ * TVC maximum downward sensor distance at contact
++ *
++ * Bench candidate. Set from the sensor-to-floor distance with gear on ground.
++ *
++ * @min 0.01
++ * @max 0.5
++ * @unit m
++ * @group Commander
++ */
++PARAM_DEFINE_FLOAT(TVC_LND_DIST, 0.15f);
+diff --git a/src/modules/land_detector/MulticopterLandDetector.cpp b/src/modules/land_detector/MulticopterLandDetector.cpp
+index 78e153e..403eaba 100644
+--- a/src/modules/land_detector/MulticopterLandDetector.cpp
++++ b/src/modules/land_detector/MulticopterLandDetector.cpp
+@@ -66,6 +66,7 @@
+ #include <matrix/math.hpp>
+ 
+ #include "MulticopterLandDetector.h"
++#include <lib/tvc_contact/TvcContact.hpp>
+ 
+ using matrix::Vector2f;
+ using matrix::Vector3f;
+@@ -156,8 +157,24 @@ bool MulticopterLandDetector::_get_freefall_state()
+ 	return _acceleration.norm() < 2.f;
+ }
+ 
++bool MulticopterLandDetector::_tvc_contact_confirmed()
++{
++	actuator_outputs_s outputs{};
++	distance_sensor_s range{};
++	_tvc_outputs_sub.copy(&outputs);
++	_tvc_range_sub.copy(&range);
++	return tvc_contact::confirmed(hrt_absolute_time(), outputs, range,
++				      _param_tvc_pwm.get(), _param_tvc_distance.get());
++}
++
+ bool MulticopterLandDetector::_get_ground_contact_state()
+ {
++	if (_param_tvc_guard.get() && _armed && !_tvc_contact_confirmed()) {
++		_has_low_throttle = false;
++		_close_to_ground_or_skipped_check = false;
++		return false;
++	}
++
+ 	const hrt_abstime time_now_us = hrt_absolute_time();
+ 
+ 	const bool lpos_available = ((time_now_us - _vehicle_local_position.timestamp) < 1_s);
+@@ -253,6 +270,10 @@ bool MulticopterLandDetector::_get_ground_contact_state()
+ 
+ bool MulticopterLandDetector::_get_maybe_landed_state()
+ {
++	if (_param_tvc_guard.get() && _armed && !_tvc_contact_confirmed()) {
++		return false;
++	}
++
+ 	hrt_abstime now = hrt_absolute_time();
+ 
+ 	float minimum_thrust_threshold{0.f};
+@@ -293,7 +314,8 @@ bool MulticopterLandDetector::_get_maybe_landed_state()
+ bool MulticopterLandDetector::_get_landed_state()
+ {
+ 	// all maybe_landed conditions need to hold longer
+-	return !_armed || _maybe_landed_hysteresis.get_state();
++	return !_armed || ((_param_tvc_guard.get() ? _tvc_contact_confirmed() : true)
++			    && _maybe_landed_hysteresis.get_state());
+ }
+ 
+ bool MulticopterLandDetector::_get_ground_effect_state()
+diff --git a/src/modules/land_detector/MulticopterLandDetector.h b/src/modules/land_detector/MulticopterLandDetector.h
+index 01535be..0cd3bab 100644
+--- a/src/modules/land_detector/MulticopterLandDetector.h
++++ b/src/modules/land_detector/MulticopterLandDetector.h
+@@ -43,6 +43,8 @@
+ #pragma once
+ 
+ #include <uORB/topics/hover_thrust_estimate.h>
++#include <uORB/topics/actuator_outputs.h>
++#include <uORB/topics/distance_sensor.h>
+ #include <uORB/topics/trajectory_setpoint.h>
+ #include <uORB/topics/vehicle_control_mode.h>
+ #include <uORB/topics/vehicle_thrust_setpoint.h>
+@@ -80,6 +82,9 @@ protected:
+ 	void _set_hysteresis_factor(const int factor) override;
+ private:
+ 	bool _is_close_to_ground();
++	bool _tvc_contact_confirmed();
++	uORB::Subscription _tvc_outputs_sub{ORB_ID(actuator_outputs), 1};
++	uORB::Subscription _tvc_range_sub{ORB_ID(distance_sensor)};
+ 
+ 	/** Time in us that freefall has to hold before triggering freefall */
+ 	static constexpr hrt_abstime FREEFALL_TRIGGER_TIME_US = 300_ms;
+@@ -134,6 +139,9 @@ private:
+ 
+ 	DEFINE_PARAMETERS_CUSTOM_PARENT(
+ 		LandDetector,
++		(ParamBool<px4::params::COM_TVC_GUARD>) _param_tvc_guard,
++		(ParamFloat<px4::params::TVC_LND_PWM>) _param_tvc_pwm,
++		(ParamFloat<px4::params::TVC_LND_DIST>) _param_tvc_distance,
+ 		(ParamFloat<px4::params::LNDMC_TRIG_TIME>)   _param_lndmc_trig_time,
+ 		(ParamFloat<px4::params::LNDMC_ROT_MAX>)    _param_lndmc_rot_max,
+ 		(ParamFloat<px4::params::LNDMC_XY_VEL_MAX>) _param_lndmc_xy_vel_max,

@@ -25,7 +25,12 @@ def read(path):
     if len(rows) < 3:
         raise SystemExit("%s holds no samples" % path)
     head = rows[0]
-    data = np.array([[float(v) if v not in ("", "nan") else np.nan for v in row] for row in rows[1:]])
+    def number(v):
+        try:
+            return float(v)
+        except ValueError:      # text columns (controller, gains, protect_reason) and empty cells
+            return np.nan
+    data = np.array([[number(v) for v in row] for row in rows[1:]])
     return {name: data[:, i] for i, name in enumerate(head)}
 
 

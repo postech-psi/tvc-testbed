@@ -1,0 +1,210 @@
+{
+  "date_kst": "2026-11-04",
+  "scope": "2026-11-03 night through 2026-11-04; U109–119 only",
+  "sources": [
+    {
+      "id": 119,
+      "size": 8279242,
+      "utc": 1793721620,
+      "path": "logs\\px4\\px4_119_20261103_160020.ulg",
+      "sha256": "a21640ead3f43adb38e60cc524175cf5f051e5b701c0a175dd2200140050102c",
+      "snapshot": false
+    },
+    {
+      "id": 118,
+      "size": 7043875,
+      "utc": 1793721052,
+      "path": "logs\\px4\\px4_118_20261103_155052.ulg",
+      "sha256": "5a2eef0aaef82d2f1846adb4f4ce4660c0a1b05f30844548f25e1d38a9ed0720",
+      "snapshot": false
+    },
+    {
+      "id": 117,
+      "size": 5975539,
+      "utc": 1793720922,
+      "path": "logs\\px4\\px4_117_20261103_154842.ulg",
+      "sha256": "3091ae1bbdd1c2829cea8262e250921b00559f8ce38fc2ee59f6efb211acaf69",
+      "snapshot": false
+    },
+    {
+      "id": 116,
+      "size": 11334619,
+      "utc": 1793720708,
+      "path": "logs\\px4\\px4_116_20261103_154508.ulg",
+      "sha256": "a48fcaa2a4becb07531634b37aa10f708f32f4611b46764f42d9d4a879e80c94",
+      "snapshot": false
+    },
+    {
+      "id": 115,
+      "size": 26760185,
+      "utc": 1793720206,
+      "path": "logs\\px4\\px4_115_20261103_153646.ulg",
+      "sha256": "6789b77d31954e16fe6ffb3127ae6928608cd4e3aba94b0727267864938d1feb",
+      "snapshot": false
+    },
+    {
+      "id": 113,
+      "size": 4244609,
+      "utc": 1793716696,
+      "path": "logs\\px4\\px4_113_20261103_143816.ulg",
+      "sha256": "7a6e1daf4c4925e758f4e0fea7ae8674313eee56f53a3335809ad1241662172e",
+      "snapshot": false
+    },
+    {
+      "id": 112,
+      "size": 564217,
+      "utc": 1793715968,
+      "path": "logs\\px4\\px4_112_20261103_142608.ulg",
+      "sha256": "5b39034949b7860b1d1053b4d9ff0b88143683dc526337cecf2dc94858e2e405",
+      "snapshot": false
+    },
+    {
+      "id": 111,
+      "size": 2249181,
+      "utc": 1793715402,
+      "path": "logs\\px4\\px4_111_20261103_141642.ulg",
+      "sha256": "f201f41e00a0e6696d06b7bd5281bfa1a18ce85afac4f662251764a2f958138d",
+      "snapshot": false
+    },
+    {
+      "id": 110,
+      "size": 1672724,
+      "utc": 1793715204,
+      "path": "logs\\px4\\px4_110_20261103_141324.ulg",
+      "sha256": "e585775abb611bd65378761715c18e939544d32afb2bb67b84afd52b672676b0",
+      "snapshot": false
+    },
+    {
+      "id": 109,
+      "size": 96036698,
+      "utc": 1793715042,
+      "path": "logs\\px4\\px4_109_20261103_141042.ulg",
+      "sha256": "944e8302123ca8a623a0b34e1ddba26a9113af31feecd8078525e9bcd7249852",
+      "snapshot": false
+    },
+    {
+      "id": 114,
+      "size": 169106500,
+      "utc": 1793719734,
+      "path": "logs\\px4\\px4_114_20261103_152854.ulg",
+      "sha256": "4236e9c329ccbad016fbe8ae4e71cbb0fed2d318731b54b41f52c76d8571d7ed",
+      "snapshot": false
+    }
+  ],
+  "source_bytes": 333267389,
+  "accepted_missing": "Previously missing final fast_plus and partial fast Pi originals recovered and hash-verified on 2026-11-06.",
+  "excluded_ids": [
+    106,
+    107,
+    108,
+    120
+  ],
+  "Pi_vehicle_settings_common_sha256": "8a54c6523273bd8b33ee2edb2f1bd8dbffbb5a31ad48ca5387f7616e8b4a29a6",
+  "configuration_and_programs": [
+    {
+      "path": "tools/analysis/session_onboard_20261104.py",
+      "sha256": "b5f181565fa9728d2350715de299c4e9b76f96ca24f74bc4b0e3313c6e0fd7ea"
+    },
+    {
+      "path": "tools/analysis/session_returns_20261104.py",
+      "sha256": "16162932aba3eab4b836996fbd94e631a0e2962c8cfd3f281cab7b322448e58e"
+    },
+    {
+      "path": "tools/analysis/r6b_r9_returns.py",
+      "sha256": "053c6e2b1d0624b3f98ff0d1a74bdfa9629d3482f15361416f9e6c76a94c1568"
+    },
+    {
+      "path": "src/tvc_control/tvc_control/physics/actuators.py",
+      "sha256": "023f4e876720906ecc8e67dd937eb54918865328db8682d1a9d4b1c8ff62667e"
+    },
+    {
+      "path": "src/tvc_control/tvc_control/settings/gains.yaml",
+      "sha256": "504d2b8747790db52211cebdd54d730eef28fd8f04b10fafd3024ae461d326ea"
+    },
+    {
+      "path": "src/tvc_control/tvc_control/settings/station.yaml",
+      "sha256": "a785aa4fadc0ddbe46de91887a655eb81ae597addbd0ae9272aa17a93ed7a85a"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "out/todays_tests_20261104/summary.json",
+      "bytes": 63863,
+      "sha256": "a5af5ec5dde1ed6ba59bbcf9fa1588c5a76a430caa06a0169c387b5fd9db96d4"
+    },
+    {
+      "path": "out/todays_tests_20261104/armed_intervals.csv",
+      "bytes": 4865,
+      "sha256": "2cb161f9285c18fc085fd23f5de7b109ea4dae1ffd6977a14893c8140781d73c"
+    },
+    {
+      "path": "out/todays_tests_20261104/return_summary.json",
+      "bytes": 231640,
+      "sha256": "f1e3f383f7bb4aba91b512ae5a4bde197bc5a3a71da2eda13a445c41bd1b4e36"
+    },
+    {
+      "path": "out/todays_tests_20261104/all_neutral_returns.csv",
+      "bytes": 79950,
+      "sha256": "af07ff6ac453324b44dbba522740bb0de80b4ae7256ad4b9953c3d3a94e2f5ed"
+    },
+    {
+      "path": "out/todays_tests_20261104/return_held_out_predictions.csv",
+      "bytes": 527422,
+      "sha256": "0e05b808aa9510850128ea2eba294274cf2b5dad988459a12dc020c49fd8d116"
+    },
+    {
+      "path": "out/todays_tests_20261104/return_dynamics.png",
+      "bytes": 150940,
+      "sha256": "8683f6fc6132dab94f2ac3151736d1464c196b783f1ce2c27dd52d69120c1ff5"
+    },
+    {
+      "path": "out/todays_tests_20261104/braking_examples.png",
+      "bytes": 358815,
+      "sha256": "64933b0354065ad39423b3231522829e085e7a8549c17348ac9133b1fba95d9a"
+    },
+    {
+      "path": "out/todays_tests_20261104/whole_flight_comparison.png",
+      "bytes": 487370,
+      "sha256": "e57204abefb9715043a4b2ad2ee9b07faac50ced7e7303161342aeebd71547c7"
+    },
+    {
+      "path": "logs/analysis/20261104_full_retrieval/downloads.json",
+      "bytes": 2493,
+      "sha256": "caf80bda3326435bd73bb073a21ec9fd4272e69774db91b531bd5d0b954c9a72"
+    },
+    {
+      "path": "logs/analysis/20261104_full_retrieval/card_after.json",
+      "bytes": 8031,
+      "sha256": "0fe0ac2e4c1103a517140805addc60b853d31959af1b2f05cf561a2aa3469a25"
+    },
+    {
+      "path": "logs/analysis/20261104_update/fetch_manifest.json",
+      "bytes": 6207,
+      "sha256": "d0c3240e9b82465e88f94c3db9756c1fd9d36cedee014111447fa6e1e5af7b0e"
+    }
+  ],
+  "checks": {
+    "all_11_actual_sha256_equal_received_and_parsed": true,
+    "source_program_hashes_equal_outputs": true,
+    "all_Pi_vehicle_settings_identical": true,
+    "main_crossing_prefix_checks": 105,
+    "identical_scored_event_sets_across_all_models": true,
+    "primary_labels": 74,
+    "secondary_labels": 66,
+    "native_log_corruption": false,
+    "native_logger_dropouts": 0,
+    "analysis_utility_tests": "12 passed in 0.72s: test_flight_evidence, test_ulog_coverage, test_archive_audit",
+    "py_compile": true
+  },
+  "note": "No hardware, gain or stick changes in this offline analysis; held-out regressions are not full physical forecasts",
+  "previous_accepted_missing": "Final fast_plus Pi CSV/settings; team chose existing Pi + complete onboard + GS while Pi off",
+  "later_recovery": {
+    "date_kst": "2026-11-06",
+    "receipt": "logs/bench/20261106_full_acquisition/pi_historical_acquisition_verified.json",
+    "native_viewer_sources": [
+      113,
+      119
+    ],
+    "frozen_model_outputs_unchanged": true
+  }
+}

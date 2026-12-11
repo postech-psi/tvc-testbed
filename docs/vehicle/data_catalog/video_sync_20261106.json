@@ -1,0 +1,85 @@
+{
+  "date": "2026-11-06",
+  "definition": "log_t seconds after Pi ARM = original video PTS seconds + offset_s",
+  "method": "All eight flights compete by motor-command/audio structure. Recorded event correspondence and source-frame review determine assignments; forwarded filenames do not establish camera time. Unconfirmed clips remain unassigned.",
+  "records": [
+    {
+      "video_id": "KakaoTalk_20261106_134749195",
+      "run_id": "U125",
+      "offset_s": -0.54,
+      "uncertainty_s": 0.2,
+      "status": "reviewed_multi_event_match",
+      "confidence": "high_identity_approximate_clock",
+      "evidence": "Four motor transitions align: command times 6.40, 8.75, 12.05, 13.75 s correspond to audio transitions 6.88, 9.38, 12.53, 14.33 s; offsets -0.48,-0.63,-0.48,-0.58 s. Audio composite score 0.823 versus next candidate 0.536. Daylight plaza frames show short rises and handling consistent with this interval.",
+      "visual_context": "Daylight plaza. A person approaches and contacts the vehicle; this is not evidence of uninterrupted hands-off hover."
+    },
+    {
+      "video_id": "KakaoTalk_20261106_134756574",
+      "run_id": "U126",
+      "offset_s": 1.15,
+      "uncertainty_s": 0.6,
+      "status": "reviewed_multi_event_match",
+      "confidence": "high_identity_approximate_clock",
+      "evidence": "Two distinct motor rises at log 5.55 and 27.10 s correspond to video audio 4.38 and 25.93 s (both +1.17 s offsets). The drop around log 23.6 s appears later acoustically, so the clock uncertainty is wider than sampling resolution. Audio score 0.789; source frames show a second longer daylight flight and repeated handling.",
+      "visual_context": "Daylight plaza. Vehicle visibly rises and moves while a person repeatedly reaches for or holds it."
+    },
+    {
+      "video_id": "KakaoTalk_20261106_211318846",
+      "run_id": "U139",
+      "offset_s": 5.25,
+      "uncertainty_s": 1.0,
+      "status": "reviewed_multi_event_match",
+      "confidence": "high_identity_approximate_clock",
+      "evidence": "Direct review of all four 2-second contact sheets confirms the unique U139 sequence under +5 s: ground at video 0-6 s (log HEIGHT median -0.014 m), first raised interval at 22-26 s (log 27-31 s, median 1.395 m), return almost to ground at 32-36 s (log 37-41 s, median -0.050 m), second rise at 38-44 s and raised interval 42-48 s (log 47-53 s, median 0.990 m), lower interval 52-58 s (median 0.598 m), later rise near 66-68 s (median 1.097 m), then lower sustained interval 76-88 s (median 0.599 m). These are ordinal visual changes, not calibrated image heights. Earlier audio rise 6.68 s and final drop 93.18 s also correspond within the stated tolerance. U135 cannot align both the initial ground interval and final stop, and lacks the intervening near-ground pause followed by this sequence. Shorter runs cannot account for the complete raised sequence. Identity is resolved from source evidence without a user-supplied flight label; clock remains approximate.",
+      "review_artifacts": [
+        "out/session_video_20261106/frames/KakaoTalk_20261106_211318846/page_01.jpg",
+        "out/session_video_20261106/frames/KakaoTalk_20261106_211318846/page_02.jpg",
+        "out/session_video_20261106/frames/KakaoTalk_20261106_211318846/page_03.jpg",
+        "out/session_video_20261106/frames/KakaoTalk_20261106_211318846/page_04.jpg"
+      ],
+      "visual_context": "Night stadium. Multiple hand interventions are visible, including at approximately 9, 18 and 35 s. Final ground contact/handling is visible near the clip end. No calibrated height or contact-force inference.",
+      "spectral_review": "out/session_video_20261106/review_audio/evidence.json",
+      "spectral_alignment_plot_url": "/out/session_video_20261106/review_audio/confirmed_pitch_alignment.png",
+      "clock_refinement": "Final offset uses harmonic pitch refinement; visual evidence was first checked at rounded +5.0 / +13.33 s, consistent within working tolerance."
+    },
+    {
+      "video_id": "KakaoTalk_20261106_211347234",
+      "run_id": "U135",
+      "offset_s": 37.75,
+      "uncertainty_s": 1.0,
+      "status": "reviewed_multi_event_match",
+      "confidence": "high_identity_approximate_clock",
+      "evidence": "Direct frame review and an independent harmonic-pitch comparison resolve the former amplitude ambiguity as U135 at +37.75 s. The held pause on the track at video 36.0-44.4 s maps to log 73.75-82.15 s, including the low-speed interval around 75-80 s. Departure at video 46-48 s maps to resumed motion at log 83.75-85.75 s. A reach at video 57.09-58.02 and rapid motion past the camera around 60 s correspond to the later tilt/motion transient near log 95-98 s. At video 68.01-69.77 s the person holds the vehicle's top, mapping to log 105.76-107.52 s across motor cutoff near 106.5 s: being raised after cutoff does not imply continued powered flight. Motor harmonic-spacing correlation with voltage-scaled commands is 0.914 for U135, versus 0.586 U139 and 0.465 U134. Earlier amplitude-only offset +46.38 was rejected; the initial visual-only +14-16 hypothesis also fails the final motion/contact sequence. Clock is approximate to +/-1 s, identity supported by multiple independent events.",
+      "review_artifacts": [
+        "out/session_video_20261106/review_audio/refined_pitch_candidates.json",
+        "out/session_video_20261106/review_70/sequence.jpg",
+        "out/session_video_20261106/review_70/end.jpg"
+      ],
+      "visual_context": "Night stadium. Large apparent travel between field and track, camera movement, and visible hand contact. Camera motion is not a calibrated vehicle trajectory.",
+      "spectral_review": "out/session_video_20261106/review_audio/evidence.json",
+      "spectral_alignment_plot_url": "/out/session_video_20261106/review_audio/confirmed_pitch_alignment.png",
+      "clock_refinement": "Final offset +37.75 s replaces rejected amplitude-only +46.38 s and visual-only +14-16 s hypotheses."
+    },
+    {
+      "video_id": "KakaoTalk_20261106_211439575",
+      "run_id": "U134",
+      "offset_s": 13.35,
+      "uncertainty_s": 0.8,
+      "status": "reviewed_multi_event_match",
+      "confidence": "high_identity_approximate_clock",
+      "evidence": "Direct source-frame review resolves U134 using four independent event regions: ground/hand release then rise at video 0-2.03 s maps to log 13.33-15.36 s; track-edge hand arrest/turn at 20-26 s maps to speed minimum 0.026 m/s at log 36.499 s and roughly 157-degree axial heading change; resumed field transit at video 28-44 s maps to 1.64-2.21 m/s travel; upright handled descent at video 59-61.82 s maps to thrust stop 74.0467 s. Audio drop 60.58+13.33=73.91 s is within 0.14 s of stop. U135's former candidate lacks the initial rise and middle pause/turn; U139's former candidate predicts nearly stationary motion while the video crosses the field. Fingers obscure the exact middle spin, so +/-0.8 s remains a working clock uncertainty, not frame-exact calibration.",
+      "review_artifacts": [
+        "out/session_video_20261106/review_62/evidence.json",
+        "out/session_video_20261106/review_62/candidate_visual_events.png",
+        "out/session_video_20261106/review_62/events_0.jpg",
+        "out/session_video_20261106/review_62/events_1.jpg",
+        "out/session_video_20261106/review_62/events_2.jpg"
+      ],
+      "visual_context": "Night stadium. Repeated hand contact and partial occlusion; camera follows the vehicle between field and track.",
+      "spectral_review": "out/session_video_20261106/review_audio/evidence.json",
+      "spectral_alignment_plot_url": "/out/session_video_20261106/review_audio/confirmed_pitch_alignment.png",
+      "clock_refinement": "Final offset uses harmonic pitch refinement; visual evidence was first checked at rounded +5.0 / +13.33 s, consistent within working tolerance."
+    }
+  ],
+  "followup_review": "Direct source frames plus harmonic-pitch/voltage-scaled command agreement resolved all three night identities; no user identity label was supplied. Correlation is not probability; clock tolerances remain approximate."
+}

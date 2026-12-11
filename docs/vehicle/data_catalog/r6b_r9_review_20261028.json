@@ -1,0 +1,211 @@
+{
+  "date_kst": "2026-10-28",
+  "operator_observation": {
+    "run": "R9",
+    "statement": "The overhead safety string was slack",
+    "source": "Direct team clarification in this conversation",
+    "classification": "Reported physical observation; no quantitative tension sensor"
+  },
+  "source_sha256": {
+    "R6b": {
+      "controller.csv": "c43d207e1cb0570022ffc0abddeaf401e78fb1264c63339316207474f7cbdc9c",
+      "run.txt": "0e17ba9662b8067b27f7dda9a05a54f1639ac4c927e3f71c57c18327e8f534ac",
+      "settings/gains.yaml": "e422ed3fc41e1beff3c8e67dfd5584f784850b7bc181fe4b032677fa8294bc98",
+      "settings/flight.yaml": "cf06eae54baa4de4a4242489b54c93819bcbfa590d6a0083f0f5ee98bf916d67",
+      "settings/vehicle.yaml": "7d295b1a2692ca63c526204782eca08e3cda101a9a169adf08f9be23eb99f4f2",
+      "settings/px4.yaml": "528b915b56d6de7b851098304d4c2e546f941dd43a32531576424a954da6f3fb"
+    },
+    "R9": {
+      "controller.csv": "a64995cbf99bbccb5b34d809d5760a3a8304a004c6f59b433f545c8767fad06d",
+      "run.txt": "8afe6ccc4feda00111e8674fb49242c37c7c30b2b6e8111f206e494f60705322",
+      "settings/gains.yaml": "b0a9e511812dc8dc9a661e7b1836e06a0f5863bc96a6678c94e9d74b3e2cc1d9",
+      "settings/flight.yaml": "c62fbcc924904d34684550e1278f34af6e1d6cf8fb3eec01c521cabcbc914463",
+      "settings/vehicle.yaml": "7d295b1a2692ca63c526204782eca08e3cda101a9a169adf08f9be23eb99f4f2",
+      "settings/px4.yaml": "528b915b56d6de7b851098304d4c2e546f941dd43a32531576424a954da6f3fb"
+    }
+  },
+  "unchanged": {
+    "candidate_profile": true,
+    "vehicle_settings": true,
+    "px4_settings": true,
+    "control_settings": true
+  },
+  "active_candidate_gains": {
+    "attitude": {
+      "kp_angle": 3.0,
+      "kp_rate": 6.0,
+      "ki_rate": 4.8,
+      "kd_rate": 0.0,
+      "i_limit": 50.0,
+      "i_accel_limit": 2.0,
+      "command_lowpass_hz": 3.5
+    },
+    "roll": {
+      "kp_angle": 2.0,
+      "kp_rate": 6.0,
+      "ki_rate": 6.0,
+      "kd_rate": 0.0,
+      "i_limit": 200.0,
+      "command_lowpass_hz": 5.0
+    },
+    "altitude": {
+      "kp_alt": 2.7,
+      "kp_vz": 7.4,
+      "ki_vz": 4.0,
+      "kd_vz": 0.0,
+      "i_limit_vz": 4.0,
+      "vz_max": 2.0
+    },
+    "position": {
+      "kp_pos": 0.1,
+      "kd_pos": 0.2,
+      "max_tilt_deg": 8.0
+    }
+  },
+  "throttle_change": {
+    "old_knee": 0.5,
+    "old_fraction": 1.0,
+    "new_knee": 0.25,
+    "new_fraction": 0.85,
+    "old_near_weight_slope_below": 2.0,
+    "new_near_weight_slope": 0.5333333333333333
+  },
+  "runs": {
+    "R6b": {
+      "sampled_span_s": 57.949200000000005,
+      "tilt_max_deg": 37.63503718240188,
+      "tracking_error_rms_deg": 5.554799930003104,
+      "lateral_rate_max_dps": 170.24622494877565,
+      "gimbal_saturated_sample_fraction": 0.0852311939268461,
+      "requested_weight_min": 0.44022984127691794,
+      "requested_weight_max": 0.9882582426071167,
+      "voltage_min": 11.524039268493652,
+      "voltage_median": 11.787639617919922,
+      "controller_dt_median_s": 0.00998,
+      "controller_dt_max_s": 0.01997,
+      "state_age_p99_s": 0.01697,
+      "steady_logged_throttle_fit": {
+        "slope": 1.9999999999999627,
+        "intercept": -1.1075938771945723e-14,
+        "rms_residual": 2.7860544324404473e-14,
+        "samples": 5433
+      }
+    },
+    "R9": {
+      "sampled_span_s": 92.05749999999999,
+      "tilt_max_deg": 20.508560593792144,
+      "tracking_error_rms_deg": 3.7926409164665995,
+      "lateral_rate_max_dps": 78.8704839710969,
+      "gimbal_saturated_sample_fraction": 0.07343037149684987,
+      "requested_weight_min": 0.44095968771191263,
+      "requested_weight_max": 1.0932291666666667,
+      "voltage_min": 10.746417999267578,
+      "voltage_median": 10.965770721435547,
+      "controller_dt_median_s": 0.00998,
+      "controller_dt_max_s": 0.01997,
+      "state_age_p99_s": 0.016739500000000008,
+      "steady_logged_throttle_fit": {
+        "slope": 0.5333333333333569,
+        "intercept": 0.7166666666666407,
+        "rms_residual": 1.0919166373892094e-14,
+        "samples": 7386
+      }
+    }
+  },
+  "excursions": {
+    "R6b": {
+      "window_after_arm_s": [
+        61.2,
+        62.75
+      ],
+      "first_peak_s": 61.5236,
+      "first_peak_tilt_deg": 15.643961815637741,
+      "opposite_peak_s": 62.302400000000006,
+      "opposite_projected_tilt_deg": -36.917606573631055,
+      "opposite_total_tilt_deg": 37.63503718240188,
+      "rebound_ratio": 2.3598629943425293,
+      "first_lobe_lateral_rate_peak_dps": 108.54266828149785,
+      "first_thrust_below_0_9_weight_s": 62.8116,
+      "negative_inner_limit_spans_s": [
+        [
+          61.7034,
+          62.52210000000001
+        ]
+      ],
+      "stats": {
+        "sampled_span_s": 1.5375000000000085,
+        "tilt_max_deg": 37.63503718240188,
+        "tracking_error_rms_deg": 23.03684136987618,
+        "lateral_rate_max_dps": 158.0229247964513,
+        "gimbal_saturated_sample_fraction": 0.8516129032258064,
+        "requested_weight_min": 0.9882582426071167,
+        "requested_weight_max": 0.9882582426071167,
+        "voltage_min": 11.525921821594238,
+        "voltage_median": 11.525921821594238
+      },
+      "first_requested_thrust_drop_over_0_005_weight_s": 62.7916,
+      "first_projection_crossing": {
+        "time_s": 61.7732,
+        "total_tilt_deg": 1.5152395356008406,
+        "lateral_rate_dps": 112.78833374702253,
+        "inner_command_deg": -6.98,
+        "outer_command_deg": 0.08307638425244661
+      }
+    },
+    "R9": {
+      "window_after_arm_s": [
+        93.4,
+        96.65
+      ],
+      "first_peak_s": 93.8648,
+      "first_peak_tilt_deg": 17.4492421508446,
+      "opposite_peak_s": 95.2227,
+      "opposite_projected_tilt_deg": -9.601651425149656,
+      "opposite_total_tilt_deg": 9.628358884621939,
+      "rebound_ratio": 0.5502618017530866,
+      "first_lobe_lateral_rate_peak_dps": 63.22124161457642,
+      "first_thrust_below_0_9_weight_s": 101.09359999999998,
+      "negative_inner_limit_spans_s": [
+        [
+          94.21429999999998,
+          94.3441
+        ],
+        [
+          94.91319999999999,
+          95.24269999999999
+        ]
+      ],
+      "stats": {
+        "sampled_span_s": 3.2349000000000103,
+        "tilt_max_deg": 17.4492421508446,
+        "tracking_error_rms_deg": 6.972548355275222,
+        "lateral_rate_max_dps": 63.22124161457642,
+        "gimbal_saturated_sample_fraction": 0.25308641975308643,
+        "requested_weight_min": 1.0802083333333334,
+        "requested_weight_max": 1.0916666666666668,
+        "voltage_min": 10.762421607971191,
+        "voltage_median": 10.815142631530762
+      },
+      "first_requested_thrust_drop_over_0_005_weight_s": 95.41239999999999,
+      "first_projection_crossing": {
+        "time_s": 94.27419999999998,
+        "total_tilt_deg": 0.9219088626972645,
+        "lateral_rate_dps": 44.12065088598374,
+        "inner_command_deg": -6.98,
+        "outer_command_deg": -3.6609089617946458
+      }
+    }
+  },
+  "quiet_window_definition": "R9 [25,33) s after arm, chosen retrospectively before the first large recorded disturbance; camera approx [15.09,23.09) s +/-0.80 s",
+  "r9_quiet": {
+    "sampled_span_s": 7.997600000000006,
+    "tilt_max_deg": 1.8538682856882556,
+    "tracking_error_rms_deg": 1.0040841603745319,
+    "lateral_rate_max_dps": 10.338459489674838,
+    "gimbal_saturated_sample_fraction": 0.0,
+    "requested_weight_min": 0.9160143216451009,
+    "requested_weight_max": 1.0447916666666668,
+    "voltage_min": 10.990248680114746,
+    "voltage_median": 11.11357593536377
+  }
+}

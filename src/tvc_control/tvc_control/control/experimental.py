@@ -6,7 +6,7 @@ saturation. It optionally adds a notch before the existing command low-pass.
 Neither the bounds nor the optional notch constitute a validated flight setting.
 
 On the vehicle it runs only when the gain profile sets attitude.i_accel_limit
-(settings/gains.yaml, profile `candidate`; control/controller.py). The notch is
+(settings/gains.yaml, e.g. `fast_plus`; control/controller.py). The notch is
 reachable from the offline comparisons alone.
 """
 
@@ -130,7 +130,8 @@ class ExperimentalAttitudeController(AttitudeController):
         self.last_integral_inhibited = (False, False)
 
     def desired_moment(self, q, omega, pitch_des, yaw_des, roll_des, dt,
-                       roll_hold=True, hold_integrators=False, tilt_offset=(0.0, 0.0)):
+                       roll_hold=True, hold_integrators=False, tilt_offset=(0.0, 0.0), *,
+                       lateral_correction=(0.0, 0.0), freeze_lateral=False):
         # Read the prior allocation residual before replacing its matching request.
         residual = self.allocation_residual_rad_s2
         error = attitude_error(q, euler_to_quat(pitch_des, yaw_des, roll_des))
@@ -145,9 +146,16 @@ class ExperimentalAttitudeController(AttitudeController):
             rate_error = rates[axis] - omega[axis]
             # Ignore residual roundoff; compare directions in acceleration units.
             outward = abs(residual[axis]) > 1e-9 and pid.ki * rate_error * residual[axis] > 0.0
-            freeze = hold_integrators or outward
+            freeze = hold_integrators or freeze_lateral or outward
             inhibited.append(freeze)
-            alpha.append(pid.update(rate_error, dt, freeze=freeze))
+            acceleration = pid.update(rate_error, dt, freeze=freeze)
+            # PI and ESO share the existing lateral bias budget.
+            correction = lateral_correction[axis]
+            if correction:
+                bias = pid.ki * pid.integral
+                limit = self.integral_limit_rad_s2[axis]
+                correction = min(limit - bias, max(-limit - bias, correction))
+            alpha.append(acceleration + correction)
         self.last_integral_inhibited = tuple(inhibited)
         alpha_x = self.lowpass_x.update(self.notch_x.update(alpha[0], dt), dt)
         alpha_y = self.lowpass_y.update(self.notch_y.update(alpha[1], dt), dt)

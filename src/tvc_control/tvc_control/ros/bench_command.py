@@ -1,5 +1,6 @@
 """Publish a fixed, sinusoidal or swept ActuatorCommand for bench tests, in place of the controller."""
 import csv
+from contextlib import suppress
 import math
 from pathlib import Path
 
@@ -84,13 +85,19 @@ class BenchCommandNode(Node):
         self._armed = bool(msg.armed)
 
     def on_state(self, msg):
+        if self._log is None:
+            return
         w, q = msg.twist.twist.angular, msg.pose.pose.orientation
         inner, outer, t = self._command
         stamp = msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9
-        self._log.writerow(('%.6f' % stamp, '%.4f' % t, int(self._armed), '%.4f' % inner,
-                            '%.4f' % outer, '%.4f' % math.degrees(w.x), '%.4f' % math.degrees(w.y),
-                            '%.4f' % math.degrees(w.z), '%.6f' % q.w, '%.6f' % q.x, '%.6f' % q.y,
-                            '%.6f' % q.z))
+        try:
+            self._log.writerow(('%.6f' % stamp, '%.4f' % t, int(self._armed), '%.4f' % inner,
+                                '%.4f' % outer, '%.4f' % math.degrees(w.x), '%.4f' % math.degrees(w.y),
+                                '%.4f' % math.degrees(w.z), '%.6f' % q.w, '%.6f' % q.x, '%.6f' % q.y,
+                                '%.6f' % q.z))
+        except (OSError, csv.Error) as error:
+            self.get_logger().error('Bench CSV recording stopped: %s' % error)
+            self.close()
 
     def step(self):
         now = self.get_clock().now().nanoseconds * 1e-9
@@ -119,7 +126,9 @@ class BenchCommandNode(Node):
 
     def close(self):
         if self._log_file is not None:
-            self._log_file.close()
+            with suppress(OSError):
+                self._log_file.close()
+            self._log_file = self._log = None
 
 
 def main(args=None):

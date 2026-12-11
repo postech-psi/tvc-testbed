@@ -1,0 +1,20 @@
+{
+  "review_date_kst": "2026-10-28",
+  "scope": "Local logs/ and out/ under the same exclusions as archive_audit.walk; recorded analysis sources; cleanup-affected contents. Source Pi/SD and external folders were not newly audited.",
+  "catalogue_files_checked": 998,
+  "catalogue_issues": [],
+  "new_uncatalogued_files": [],
+  "analysis_source_hash_issues": [],
+  "cleanup_actions_checked": 70,
+  "cleanup_issues": [],
+  "archive_members_checked": 65,
+  "archive_issues": [],
+  "all_passed": true,
+  "reference_sha256": {
+    "docs/vehicle/data_catalog/files.csv": "77a59b9a044f5492ddc19e7f1a9da431fb0f2972d3fefd86f61fed076ec6f3f6",
+    "docs/vehicle/data_catalog/cleanup_20261015.json": "672ea440df84bf79ee2a8973e8a8c6f6f01783d8dbbacfec467fe379dfe92e9d",
+    "docs/vehicle/data_catalog/environment.json": "0971015ceb554e8f19820e251e4482ff970c6257b06f511a7649812e7964e1db"
+  },
+  "qualification": "Available-data analysis and documentation complete. Missing late ULogs, precise video/log synchronization, deployed-source identity, off-device backup and independent physical validation remain open. No hardware action or raw-data deletion.",
+  "catalogue_snapshot_before_new_derived_visual_outputs": "docs/vehicle/data_catalog/files_pre_visual_20261028.csv"
+}

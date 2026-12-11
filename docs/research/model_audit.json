@@ -1,0 +1,103 @@
+{
+  "evidence": "Configured-model calculations only; not hardware measurements",
+  "base_commit": "ce3d48d4fd19d7680ef4b1d92f2fab7bff186c31",
+  "vehicle_yaml_sha256": "b88415af13c7eb7a5d804facc376e8a17aaa373501b34d02746702b0cf4bd24f",
+  "python_version": "3.12.14",
+  "numpy_version": "2.5.4",
+  "scipy_version": "1.18.1",
+  "mass_kg": 1.328,
+  "weight_N": 13.027680000000002,
+  "configured_T_max_N": 17.79,
+  "nominal_thrust_to_weight": 1.365553958955086,
+  "hover_fraction_of_configured_T_max": 0.7323035413153458,
+  "ideal_vertical_acceleration_headroom_m_s2": 3.586084337349396,
+  "uniform_thrust_effectiveness_floor_for_ideal_hover": 0.7323035413153458,
+  "zero_axial_torque_fit_max_T_N": 17.025141647716996,
+  "zero_axial_torque_fit_max_solver": "16-start local SLSQP; not global proof",
+  "zero_axial_torque_fit_max_normalized_ab": [
+    1.0,
+    0.9026637749278686
+  ],
+  "hover_axial_torque_limits_Nm": [
+    -0.08880789467151111,
+    0.14732951776361508
+  ],
+  "hover_symmetric_axial_torque_Nm": 0.08880789467151111,
+  "nominal_single_axis_gimbal_moments_at_hover_Nm": {
+    "inner_positive": 0.3342053059661095,
+    "outer_positive": 0.32848737924354476
+  },
+  "static_wrench_jacobian_rank": 4,
+  "static_wrench_jacobian_rows_Fxyz_Mxyz_columns_T_Q_dinner_douter": [
+    [
+      0.0,
+      0.0,
+      13.027679999997831,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      -13.027679999997831
+    ],
+    [
+      0.9999999992515995,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      -2.750143247999542
+    ],
+    [
+      0.0,
+      -0.0,
+      -2.750143247999542,
+      -0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "delay_phase_lag_degrees": {
+    "2": 21.599999999999998,
+    "5": 54.0,
+    "10": 108.0
+  },
+  "motor_first_order_cutoff_Hz": 1.5915494309189535,
+  "plus_20pct_mass_ideal_thrust_to_weight": 1.1379616324625719,
+  "plus_20pct_mass_and_10pct_thrust_loss_ideal_ratio": 1.0241654692163147,
+  "command_vs_forward_model_probes": [
+    {
+      "requested_T_N": 13.027680000000002,
+      "requested_Q_Nm": 0.0,
+      "allocation_T_N": 13.027680000000002,
+      "allocation_Q_Nm": 0.0,
+      "motor_command_implied_T_N": 13.027680000000004,
+      "motor_command_implied_Q_Nm": 1.1817803680091998e-17
+    },
+    {
+      "requested_T_N": 17.4,
+      "requested_Q_Nm": 0.0,
+      "allocation_T_N": 17.4,
+      "allocation_Q_Nm": 0.008966385884363196,
+      "motor_command_implied_T_N": 17.400000000000002,
+      "motor_command_implied_Q_Nm": 0.008966385884363246
+    },
+    {
+      "requested_T_N": 17.79,
+      "requested_Q_Nm": 0.0,
+      "allocation_T_N": 17.79,
+      "allocation_Q_Nm": 0.01704896440310512,
+      "motor_command_implied_T_N": 17.789999999999985,
+      "motor_command_implied_Q_Nm": 0.017492409623980215
+    }
+  ]
+}

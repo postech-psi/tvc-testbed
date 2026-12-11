@@ -39,6 +39,7 @@ class SensorSettings:
     height_thrust_error_m: float = 0.0          # barometer error at hover thrust
     height_follow_s: float = 3.0                # how slowly the estimate follows the barometer
     climb_noise_mps: float = 0.0
+    horizontal_velocity_noise_mps: float = 0.0  # white noise on the horizontal velocity estimate
 
     @classmethod
     def from_yaml(cls, block):
@@ -56,6 +57,7 @@ class SensorSettings:
             height_thrust_error_m=float(block["height_thrust_error_m"]),
             height_follow_s=float(block["height_follow_s"]),
             climb_noise_mps=float(block["climb_noise_mps"]),
+            horizontal_velocity_noise_mps=float(block.get("horizontal_velocity_noise_mps", 0.0)),
         )
 
 
@@ -70,7 +72,7 @@ class VehicleEstimator:
     slow wander and by the pressure the propellers' air puts on it, which grows with the
     thrust. The estimate follows the barometer's error with a time constant of a few
     seconds, and its climb rate moves with it. Horizontal position is passed through as the
-    truth, and is of no use on the vehicle: PX4 has nothing to measure it with.
+    truth; horizontal velocity optionally carries white noise (GNSS-aided EKF velocity).
 
     The noise is seeded, so a run repeats exactly.
     """
@@ -78,6 +80,8 @@ class VehicleEstimator:
     def __init__(self, settings: SensorSettings, seed=0):
         self.s = settings
         self._rng = np.random.default_rng(seed)
+        # Separate stream, so adding horizontal noise leaves every other draw unchanged.
+        self._rng_horizontal = np.random.default_rng((seed, 1))
         bx, by = settings.attitude_bias
         self._bias = quat_normalize((1.0, 0.5 * bx, 0.5 * by, 0.0))
         self._wander = settings.height_wander_m * float(self._rng.standard_normal())
@@ -109,6 +113,8 @@ class VehicleEstimator:
         drift = (baro_error - self._baro_at_start - self._height_error) / max(s.height_follow_s, 1e-3)
         self._height_error += drift * dt
         pos = (float(pos_i[0]), float(pos_i[1]), float(pos_i[2]) + self._height_error)
-        vel = (float(vel_i[0]), float(vel_i[1]),
+        h = (s.horizontal_velocity_noise_mps * self._rng_horizontal.standard_normal(2)
+             if s.horizontal_velocity_noise_mps > 0.0 else (0.0, 0.0))
+        vel = (float(vel_i[0]) + float(h[0]), float(vel_i[1]) + float(h[1]),
                float(vel_i[2]) + drift + k * s.climb_noise_mps * float(n[7]))
         return EstimatedState(pos_i=pos, vel_i=vel, quat=q, omega_b=omega, stamp_s=float(t))

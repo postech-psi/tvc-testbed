@@ -1,0 +1,86 @@
+# Offline settings, independent of the flight settings under src.
+control_dt_s: 0.01
+physics_dt_s: 0.002
+transport_delay_s: 0.013
+motor_limit: 1.0
+gains: fast_plus
+terminal:
+  xy_m: 0.25
+  z_m: 0.15
+  speed_mps: 0.25
+missing_tail:
+  xy_m: 3.0
+  z_m: 1.0
+  tilt_deg: 45.0
+controllers:
+  Linsen: {effort_scale: 0.5}
+  Spannagl: {lookahead: 0.5}
+  Denton: {angle_period_s: 0.05, rate_derivative: 0.045}
+  Santos:
+    kp: [0.46, 0.46, 3.3]
+    kd: [1.10, 1.10, 3.8]
+    ki: [0.08, 0.08, 1.7]
+    attitude_p: [20.0, 20.0, 4.0]
+    attitude_d: [8.5, 8.5, 5.0]
+    attitude_i: [3.5, 3.5, 1.0]
+  Chen: {kp: 0.8, kd: 0.23, ring_damping_s: 0.03, yaw_p: 0.8, yaw_d: 0.23}
+  Chen stabilized:
+    kp: 0.55
+    kd: 1.15
+    ring_damping_s: 0.22
+    yaw_p: 4.0
+    yaw_d: 5.0
+    attitude_stiffness: 1.54
+    vertical_gains: [3.3, 3.8, 1.7]
+  QuadRocket:
+    kp: [0.4, 0.4, 0.7]
+    kv: [1.15, 1.15, 2.0]
+    h_r: 60.0
+    k_r_over_h_r: 4.0
+    k_omega_over_h_omega: 9.0
+    h_r_over_h_omega: 7.5
+    adaptation: [0.12, 0.025, 0.02]
+    surface_tau_s: 0.025
+    axial_damping: 5.0
+tasks:
+  hover_push:
+    start: [0.0, 0.0, 0.85]
+    goal: [0.0, 0.0, 0.85]
+    move_s: 5.5
+    lead_s: 1.0
+    settle_s: 1.5
+    push: {start_s: 1.5, duration_s: 0.28, force_i: [1.4, -0.6, 0.0], at_b: [0.0, 0.0, 0.065]}
+  transfer_2m:
+    start: [0.0, 0.0, 0.85]
+    goal: [2.0, 0.0, 0.85]
+    move_s: 12.0
+    lead_s: 0.6
+    settle_s: 2.4
+  approach:
+    start: [0.0, 0.0, 1.15]
+    goal: [0.75, 0.45, 0.40]
+    move_s: 9.5
+    lead_s: 0.6
+    settle_s: 2.4
+conditions:
+  nominal:
+    thrust_scale: 1.0
+    lever_scale: 1.0
+    extra_servo_delay_s: 0.0
+    nav_noise: false
+    seed: 0
+  low_thrust_delay_noise:
+    thrust_scale: 0.94
+    lever_scale: 0.8
+    extra_servo_delay_s: 0.02
+    nav_noise: true
+    seed: 11018
+nav_noise:
+  horizontal_position_m: 0.05
+  horizontal_velocity_mps: 0.04
+  correlation_s: 0.40
+  height_wander_m: 0.05
+  height_thrust_error_m: 0.15
+native_guidance:
+  transfer_2m: {speed_mps: 0.5, max_time_s: 16.0, spannagl_slack_weight: 100.0}
+  approach: {speed_mps: 0.20, max_time_s: 16.0, spannagl_slack_weight: 10000.0}

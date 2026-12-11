@@ -1,0 +1,417 @@
+{
+  "date_kst": "2026-10-28",
+  "equation": "controller_seconds_after_first_armed_sample = video_presentation_seconds + offset_s",
+  "clock_model": "Constant offset, unit time scale. No shared hardware/camera clock or recorded sync pulse exists.",
+  "exact_frame_accuracy_established": false,
+  "tolerance_definition": "Conservative working event-alignment window, not a statistical confidence interval or certified error bound. Includes audio envelope choice, command-to-sound ambiguity and source-topic timing. Constant-offset model can still be wrong outside the anchors.",
+  "audio_method": "AAC presentation timestamps; 50 ms energy bins in 80-450, 450-1500 and 1500-7000 Hz. Candidate search uses level and derivative similarity; final anchors reviewed explicitly. Motor audio is not calibrated RPM or force.",
+  "visual_method": "Decoded frames reviewed; background-affine-compensated image-change energy in central ROI used as corroboration only. Hand/line/camera motion and occlusion prevent calibrated pose or timing claims.",
+  "inputs": "Preserved MP4s in logs/video/20261011 plus run-local controller.csv; filename timestamps are not capture-time anchors.",
+  "videos": [
+    {
+      "code": "023358597",
+      "run": "R2",
+      "offset_s": -2.39,
+      "tolerance_s": 0.75,
+      "status": "Probable association",
+      "source_sha256": "d51cc1ec0b47b71dd767a9200b8f793d78121cb9ad703a5324d12a583f2be864",
+      "anchors": [
+        {
+          "controller_after_arm_s": 2.007,
+          "video_pts_s": 4.175,
+          "event": "Motor ramp becomes audible",
+          "implied_offset_s": -2.168,
+          "residual_s": 0.222
+        },
+        {
+          "controller_after_arm_s": 48.018,
+          "video_pts_s": 50.625,
+          "event": "Motor shutdown",
+          "implied_offset_s": -2.607,
+          "residual_s": -0.217
+        }
+      ],
+      "poster_s": 18.0,
+      "note": "R2/R3 timed thrust profiles are almost identical. R2 is favored by chronology and the camera-motion pattern; identity remains less secure than the later multi-event cases.",
+      "max_anchor_residual_s": 0.222
+    },
+    {
+      "code": "023407004",
+      "run": "R3",
+      "offset_s": -23.91,
+      "tolerance_s": 0.75,
+      "status": "Probable association",
+      "source_sha256": "16b39ca5c409767b7ecd536c61668c3e4ed56c10ed523f1a76993310fc8753cc",
+      "anchors": [
+        {
+          "controller_after_arm_s": 2.007,
+          "video_pts_s": 25.675,
+          "event": "Motor ramp becomes audible",
+          "implied_offset_s": -23.668,
+          "residual_s": 0.242
+        },
+        {
+          "controller_after_arm_s": 48.018,
+          "video_pts_s": 72.175,
+          "event": "Motor shutdown",
+          "implied_offset_s": -24.157,
+          "residual_s": -0.247
+        }
+      ],
+      "poster_s": 39.0,
+      "note": "Repeated visible hand interactions agree with the candidate disturbance context. Audio alone cannot distinguish this from another timed half-thrust trial.",
+      "max_anchor_residual_s": 0.247
+    },
+    {
+      "code": "023408035",
+      "run": "R4",
+      "offset_s": -3.0,
+      "tolerance_s": 0.4,
+      "status": "Event-supported",
+      "source_sha256": "f207ce0e95811eee3fdc0c0b1ec7f0cc3cb55ca689715e02b886b39faeba2a57",
+      "anchors": [
+        {
+          "controller_after_arm_s": 8.367,
+          "video_pts_s": 11.325,
+          "event": "Audible thrust ramp",
+          "implied_offset_s": -2.958,
+          "residual_s": 0.042
+        },
+        {
+          "controller_after_arm_s": 22.287,
+          "video_pts_s": 25.325,
+          "event": "Thrust reduced",
+          "implied_offset_s": -3.038,
+          "residual_s": -0.038
+        }
+      ],
+      "poster_s": 24.0,
+      "note": "The ramp/stop spacing and late large motion identify the pilot-throttle baseline attempt.",
+      "max_anchor_residual_s": 0.042
+    },
+    {
+      "code": "023845855",
+      "run": "R5",
+      "offset_s": -2.43,
+      "tolerance_s": 0.4,
+      "status": "Event-supported",
+      "source_sha256": "b35ace5d43ffe4df5d1dc18e1cb0321fe1c590607187cf79e4af0361e78e1c67",
+      "anchors": [
+        {
+          "controller_after_arm_s": 4.893,
+          "video_pts_s": 7.275,
+          "event": "Audible motor rise",
+          "implied_offset_s": -2.382,
+          "residual_s": 0.048
+        },
+        {
+          "controller_after_arm_s": 30.194,
+          "video_pts_s": 32.675,
+          "event": "Kill / motor stop",
+          "implied_offset_s": -2.481,
+          "residual_s": -0.051
+        }
+      ],
+      "poster_s": 27.0,
+      "note": "Audio shape also resembles R10b; scene, chronology and event spacing favor R5. These non-audio checks are necessary.",
+      "max_anchor_residual_s": 0.051
+    },
+    {
+      "code": "024642658",
+      "run": "R5b",
+      "offset_s": 3.81,
+      "tolerance_s": 0.4,
+      "status": "Event-supported",
+      "source_sha256": "0fb2f4a964a67fcd65a269b007c9db2555393634bbe5ff38c1088d14f40815e9",
+      "anchors": [
+        {
+          "controller_after_arm_s": 6.69,
+          "video_pts_s": 2.825,
+          "event": "Audible motor rise",
+          "implied_offset_s": 3.865,
+          "residual_s": 0.055
+        },
+        {
+          "controller_after_arm_s": 46.63,
+          "video_pts_s": 42.875,
+          "event": "Thrust reduced",
+          "implied_offset_s": 3.755,
+          "residual_s": -0.055
+        }
+      ],
+      "poster_s": 25.0,
+      "note": "Distinct extended powered interval matches R5b, with known floor restraints retained.",
+      "max_anchor_residual_s": 0.055
+    },
+    {
+      "code": "034118235",
+      "run": "R6",
+      "offset_s": 4.26,
+      "tolerance_s": 0.75,
+      "status": "Provisional alignment",
+      "source_sha256": "63dd09ed9dd4350a44d80527367d7cdfa069c3ba469a117bd0d1ad2d282f1c29",
+      "anchors": [
+        {
+          "controller_after_arm_s": 9.884,
+          "video_pts_s": 5.625,
+          "event": "Tilt-stop motor shutdown",
+          "implied_offset_s": 4.259,
+          "residual_s": -0.001
+        }
+      ],
+      "poster_s": 4.0,
+      "note": "Recording begins after the ramp. Only one clear command/audio anchor is in frame; the short rise and large swing support the run identity but do not independently determine clock drift.",
+      "max_anchor_residual_s": 0.001
+    },
+    {
+      "code": "034129245",
+      "run": "R6b",
+      "offset_s": 3.99,
+      "tolerance_s": 0.75,
+      "status": "Event-supported",
+      "source_sha256": "c372c3aac5df31f847772e0972aedf29d9e4d6ea3c6c2b07eb66ed462ebaf090",
+      "anchors": [
+        {
+          "controller_after_arm_s": 5.811,
+          "video_pts_s": 1.575,
+          "event": "Audible motor rise",
+          "implied_offset_s": 4.236,
+          "residual_s": 0.246
+        },
+        {
+          "controller_after_arm_s": 63.77,
+          "video_pts_s": 60.025,
+          "event": "Thrust reduced",
+          "implied_offset_s": 3.745,
+          "residual_s": -0.245
+        }
+      ],
+      "poster_s": 46.0,
+      "note": "Start/end bracket the supported input and hand-disturbance trial. Motor coasting and camera occlusion limit precision.",
+      "max_anchor_residual_s": 0.246
+    },
+    {
+      "code": "040245478",
+      "run": "R7",
+      "offset_s": 7.2,
+      "tolerance_s": 0.4,
+      "status": "Event-supported",
+      "source_sha256": "906ce94ec5591b7c7d9b49789bff2c60795b0ee82d6d74c675f4fa946d796a90",
+      "anchors": [
+        {
+          "controller_after_arm_s": 22.844,
+          "video_pts_s": 15.675,
+          "event": "First throttle reduction",
+          "implied_offset_s": 7.169,
+          "residual_s": -0.031
+        },
+        {
+          "controller_after_arm_s": 26.379,
+          "video_pts_s": 19.175,
+          "event": "Brief restart",
+          "implied_offset_s": 7.204,
+          "residual_s": 0.004
+        },
+        {
+          "controller_after_arm_s": 26.938,
+          "video_pts_s": 19.775,
+          "event": "Brief reduction",
+          "implied_offset_s": 7.163,
+          "residual_s": -0.037
+        },
+        {
+          "controller_after_arm_s": 28.375,
+          "video_pts_s": 21.125,
+          "event": "Second sustained rise",
+          "implied_offset_s": 7.25,
+          "residual_s": 0.05
+        },
+        {
+          "controller_after_arm_s": 43.302,
+          "video_pts_s": 36.075,
+          "event": "Final stop",
+          "implied_offset_s": 7.227,
+          "residual_s": 0.027
+        }
+      ],
+      "poster_s": 14.0,
+      "note": "Five transitions agree. A later louder transient at 37.275 s is rejected as the stop anchor; selecting only the largest audio derivative would misalign this clip by about 1.2 s.",
+      "max_anchor_residual_s": 0.05
+    },
+    {
+      "code": "041231753",
+      "run": "R8b",
+      "offset_s": 1.1,
+      "tolerance_s": 0.8,
+      "status": "Event-supported",
+      "source_sha256": "00e5127c17ed680b80215eef4c0f067a71fd1a3c4cc28e79b79ba6da22cb75af",
+      "anchors": [
+        {
+          "controller_after_arm_s": 6.79,
+          "video_pts_s": 5.525,
+          "event": "Audible ramp",
+          "implied_offset_s": 1.265,
+          "residual_s": 0.165
+        },
+        {
+          "controller_after_arm_s": 55.836,
+          "video_pts_s": 54.925,
+          "event": "Late throttle reduction",
+          "implied_offset_s": 0.911,
+          "residual_s": -0.189
+        }
+      ],
+      "poster_s": 40.0,
+      "note": "Side camera. Repeated late throttle changes and occlusion reduce precision.",
+      "max_anchor_residual_s": 0.189
+    },
+    {
+      "code": "041239057",
+      "run": "R8b",
+      "offset_s": 9.85,
+      "tolerance_s": 0.8,
+      "status": "Event-supported",
+      "source_sha256": "e1f900c459707135724c16c093a34fc36fe831d9203f0df2902cdc20ab756e8d",
+      "anchors": [
+        {
+          "controller_after_arm_s": 55.836,
+          "video_pts_s": 46.175,
+          "event": "Late throttle reduction",
+          "implied_offset_s": 9.661,
+          "residual_s": -0.189
+        },
+        {
+          "controller_after_arm_s": 56.445,
+          "video_pts_s": 46.725,
+          "event": "Brief restart",
+          "implied_offset_s": 9.72,
+          "residual_s": -0.13
+        }
+      ],
+      "poster_s": 35.0,
+      "note": "Alternate camera; a -8.75 s camera-to-camera audio lag agrees with the 8.75 s difference in the published offsets.",
+      "max_anchor_residual_s": 0.189
+    },
+    {
+      "code": "041645072",
+      "run": "R9",
+      "offset_s": 9.91,
+      "tolerance_s": 0.8,
+      "status": "Provisional alignment",
+      "source_sha256": "283d28d42cca887b4228f077001ccb477dc759f434aaf54eeb765dd8f834fd3f",
+      "anchors": [
+        {
+          "controller_after_arm_s": 101.333,
+          "video_pts_s": 91.425,
+          "event": "Final thrust reduction",
+          "implied_offset_s": 9.908,
+          "residual_s": -0.002
+        }
+      ],
+      "poster_s": 40.0,
+      "note": "Clip starts after the ramp. One clear end anchor; broad visual motion correlation peaks near +10.03 s. Repeated hand pushes are not timing beacons with calibrated force.",
+      "max_anchor_residual_s": 0.002
+    },
+    {
+      "code": "042515772",
+      "run": "R10b",
+      "offset_s": -4.81,
+      "tolerance_s": 0.5,
+      "status": "Event-supported",
+      "source_sha256": "78ce94bf7708b37688280a6321d2535c407580d516670ad9e23311e637e183cd",
+      "anchors": [
+        {
+          "controller_after_arm_s": 4.224,
+          "video_pts_s": 8.875,
+          "event": "Audible ramp",
+          "implied_offset_s": -4.651,
+          "residual_s": 0.159
+        },
+        {
+          "controller_after_arm_s": 29.805,
+          "video_pts_s": 34.775,
+          "event": "Final motor stop",
+          "implied_offset_s": -4.97,
+          "residual_s": -0.16
+        }
+      ],
+      "poster_s": 32.0,
+      "note": "Close landscape camera. Start/stop spacing supports the mapping; audio envelope timing is not the instant of physical thrust change.",
+      "max_anchor_residual_s": 0.16
+    },
+    {
+      "code": "042518796",
+      "run": "R10b",
+      "offset_s": 2.59,
+      "tolerance_s": 0.55,
+      "status": "Event-supported",
+      "source_sha256": "fa150c683755c1c326e9efe475fc69b485df05f7abeee4c81a64f420e1f33506",
+      "anchors": [
+        {
+          "controller_after_arm_s": 4.224,
+          "video_pts_s": 1.475,
+          "event": "Audible ramp",
+          "implied_offset_s": 2.749,
+          "residual_s": 0.159
+        },
+        {
+          "controller_after_arm_s": 29.805,
+          "video_pts_s": 27.425,
+          "event": "Final motor stop",
+          "implied_offset_s": 2.38,
+          "residual_s": -0.21
+        }
+      ],
+      "poster_s": 24.0,
+      "note": "Alternate camera; camera-to-camera audio lag is -7.40 s, independently consistent with the offset difference.",
+      "max_anchor_residual_s": 0.21
+    },
+    {
+      "code": "043059880",
+      "run": "R11",
+      "offset_s": 1.76,
+      "tolerance_s": 0.5,
+      "status": "Event-supported",
+      "source_sha256": "4e934a5485188223eedbf367181fcfc4312ddcd0ba8b8a9203ee7e8701452fdd",
+      "anchors": [
+        {
+          "controller_after_arm_s": 3.415,
+          "video_pts_s": 1.625,
+          "event": "Audible ramp",
+          "implied_offset_s": 1.79,
+          "residual_s": 0.03
+        },
+        {
+          "controller_after_arm_s": 100.208,
+          "video_pts_s": 98.475,
+          "event": "Final thrust reduction",
+          "implied_offset_s": 1.733,
+          "residual_s": -0.027
+        }
+      ],
+      "poster_s": 32.0,
+      "note": "Wide landscape view. This is the power-collapse test, not an untouched gain comparison.",
+      "max_anchor_residual_s": 0.03
+    },
+    {
+      "code": "043109806",
+      "run": "R11",
+      "offset_s": 4.27,
+      "tolerance_s": 0.8,
+      "status": "Provisional alignment",
+      "source_sha256": "64d1cf9e36dfc62c21e9435d5f0e309445dcc0b6b80eaa4a3dbd716e4cafce7f",
+      "anchors": [
+        {
+          "controller_after_arm_s": 100.208,
+          "video_pts_s": 95.925,
+          "event": "Final audible shutdown",
+          "implied_offset_s": 4.283,
+          "residual_s": 0.013
+        }
+      ],
+      "poster_s": 35.0,
+      "note": "Far camera begins with motors already audible. End-of-clip shutdown plus broad motion timing favor R11; one clear anchor cannot validate clock drift.",
+      "max_anchor_residual_s": 0.013
+    }
+  ]
+}

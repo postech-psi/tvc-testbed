@@ -36,15 +36,20 @@ class AltitudeController:
         self.thrust_saturated = False
         self.vz_des = 0.0
 
-    def update(self, z, vz, q, delta, z_des, dt, vz_limits=None, thrust_max=None):
+    def update(self, z, vz, q, delta, z_des, dt, vz_limits=None, thrust_max=None, thrust_min=None,
+               vz_target=None, accel_bias=0.0):
         """Altitude state + current gimbal -> total thrust command [N].
 
         vz_limits   (slowest, fastest) climb rate [m/s]; default +-vz_max of the gains. A
                     far-away target then means a steady climb or descent at the limit.
         thrust_max  the most thrust allowed on this step; default the vehicle's maximum.
+        thrust_min  the least thrust allowed on this step, for a smooth mode transfer.
+        vz_target   explicit climb-rate target, bypassing the height-error calculation.
+        accel_bias  estimated vertical disturbance acceleration to cancel [m/s^2].
         """
         lo, hi = vz_limits or (-self.gains.vz_max, self.gains.vz_max)
-        self.vz_des = clamp(self.gains.kp_alt * (z_des - z), lo, hi)
+        target = self.gains.kp_alt * (z_des - z) if vz_target is None else vz_target
+        self.vz_des = clamp(target, lo, hi)
         # Anti-windup: hold the integrator while the previous command was clipped.
         az_des = self.pid_vz.update(self.vz_des - vz, dt, freeze=self.thrust_saturated)
 
@@ -56,8 +61,10 @@ class AltitudeController:
         else:
             proj = 1.0
 
-        T_cmd = self.p.m * (self.p.g + az_des) / proj
+        T_cmd = self.p.m * (self.p.g + az_des - accel_bias) / proj
         T_top = self.p.T_max if thrust_max is None else min(thrust_max, self.p.T_max)
-        T_clipped = clamp(T_cmd, self.p.T_min, max(T_top, self.p.T_min))
+        T_bottom = self.p.T_min if thrust_min is None else max(thrust_min, self.p.T_min)
+        T_top = max(T_top, self.p.T_min)
+        T_clipped = clamp(T_cmd, min(T_bottom, T_top), T_top)
         self.thrust_saturated = not isclose(T_clipped, T_cmd)
         return T_clipped

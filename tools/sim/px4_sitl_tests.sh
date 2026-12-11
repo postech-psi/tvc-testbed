@@ -12,6 +12,7 @@
 #   stop        situation 1, someone stops it: px4_command action:=stop in mid-flight
 #   kill        situation 1, someone stops it: a transmitter is simulated, the thrust follows
 #               its stick, and its kill switch channel ends the flight
+#   rc          low stick does not end manual flight; losing the simulated RC link invokes PX4's failsafe
 #   tip         situation 2, it tips over: the motors are enabled and PX4's simulated quadrotor
 #               falls over
 #   controller  situation 3, a link is lost: the controller is killed in mid-flight
@@ -32,7 +33,7 @@ OUT="$ROOT/out/sitl"
 LOGS=/tmp/tvc-sitl-logs
 PX4_LOG=${TVC_SITL_RUN:-/tmp/tvc-px4-sitl-$TVC_SITL_DOMAIN_ID}/px4.log
 mkdir -p "$OUT" "$LOGS"
-CASES=${@:-flight stop kill controller pi tip}
+CASES=${@:-navigation flight stop kill rc controller pi tip}
 FAILED=0
 
 run() { bash "$T" run "$@"; }
@@ -84,12 +85,14 @@ expect() {              # $1 what, $2 pattern, $3 file
 }
 
 expect_disarmed() {
-    if is_armed; then
-        echo "  FAIL  PX4 is still armed"
+    local status_file="$OUT/$CASE.disarmed.log"
+    run timeout 15 ros2 run tvc_control px4_status > "$status_file" 2>&1 || true
+    if grep -q "^armed: *False" "$status_file"; then
+        echo "  PASS  PX4 is disarmed"
+    else
+        echo "  FAIL  PX4 disarmed state was not confirmed"
         FAILED=$((FAILED + 1))
         command stop > /dev/null
-    else
-        echo "  PASS  PX4 is disarmed"
     fi
 }
 
@@ -105,8 +108,29 @@ for CASE_NAME in $CASES; do
     echo "== $CASE_NAME"
     MARK=$(wc -l < "$PX4_LOG")
     case $CASE_NAME in
+    navigation)
+        start_nodes navigation motors_enabled:=false vertical:=stick
+        if run python3 "$ROOT/tools/sim/sitl_navigation.py" > "$OUT/navigation.check.log" 2>&1; then
+            echo "  PASS  GPS readiness, ON-location capture, quality pause and recovery"
+        else
+            echo "  FAIL  GPS navigation (see navigation.check.log)"
+            FAILED=$((FAILED + 1))
+        fi
+        expect_disarmed
+        stop_nodes
+        ;;
     flight)
         start_nodes flight motors_enabled:=false vertical:=height height_m:=0.3 hold_s:=3
+        # Wait for ten seconds of valid stationary source samples. Ten wall-clock
+        # seconds can expire while the estimator is still starting or recovering.
+        if ! run timeout 45 ros2 topic echo /tvc/debug tvc_msgs/msg/ControlDebug --once \
+                --filter 'm.phase == "idle" and m.note == "waiting for arm in Offboard"' \
+                > "$OUT/flight.reference.log" 2>&1; then
+            echo "  FAIL  automatic-height reference did not become ready"
+            FAILED=$((FAILED + 1))
+            stop_nodes
+            continue
+        fi
         arm -p allow_no_rc:=true
         sleep 22
         expect "controller ran the height flight" "controller_node: flight, holding 0.30 m" "$OUT/flight.log"
@@ -126,7 +150,8 @@ for CASE_NAME in $CASES; do
         sleep 5
         command stop > "$OUT/stop.stop.log"
         sleep 1
-        expect "bridge ended the flight on the stop command" "STOP: operator stop" "$OUT/stop.log"
+        # Direct disarm and the bridge stop request are redundant paths; either may win.
+        expect "stop command sent both disarm paths" "stop: forced disarm sent to PX4; bridge told; now armed=False" "$OUT/stop.stop.log"
         expect_disarmed
         stop_nodes
         ;;
@@ -134,7 +159,7 @@ for CASE_NAME in $CASES; do
         start_nodes kill motors_enabled:=false vertical:=stick
         bash "$T" shell param set COM_RC_IN_MODE 1 > /dev/null
         # Stick at the bottom, then mid-stick (just under the weight), then the kill switch.
-        setsid bash "$T" run python3 "$ROOT/tools/sim/sitl_rc.py" "0:throttle=-1,aux1=-1" "12:throttle=0" "20:aux1=1" \
+        setsid bash "$T" run python3 "$ROOT/tools/sim/sitl_rc.py" --after-arm "0:throttle=-1,aux1=-1" "3:throttle=0" "10:aux1=1" \
             > "$OUT/kill.transmitter.log" 2>&1 &
         RC=$!
         sleep 4
@@ -149,6 +174,31 @@ for CASE_NAME in $CASES; do
         stop_nodes
         run python3 "$ROOT/tools/analysis/flight_report.py" "$OUT/kill.csv" > "$OUT/kill.report.log" 2>&1
         expect "the stick set the thrust" "attitude loop on" "$OUT/kill.report.log"
+        bash "$T" shell param set COM_RC_IN_MODE 4 > /dev/null
+        ;;
+    rc)
+        start_nodes rc motors_enabled:=false vertical:=stick
+        bash "$T" shell param set COM_RC_IN_MODE 1 > /dev/null
+        setsid bash "$T" run python3 "$ROOT/tools/sim/sitl_rc.py" --after-arm \
+            "0:throttle=-1,aux1=-1" "3:throttle=0" "7:throttle=-1" "16:throttle=0" \
+            > "$OUT/rc.transmitter.log" 2>&1 &
+        RC=$!
+        sleep 4
+        arm
+        sleep 18
+        if is_armed; then
+            echo "  PASS  low throttle held longer than three seconds did not disarm"
+        else
+            echo "  FAIL  manual flight disarmed during low-stick interval"
+            FAILED=$((FAILED + 1))
+        fi
+        kill -TERM -- "-$RC" 2>/dev/null || true
+        RC=""
+        sleep 3
+        tail -n +$MARK "$PX4_LOG" > "$OUT/rc.px4.log"
+        expect "PX4 handles the lost RC link" "[Dd]isarmed by failsafe|Failsafe activated" "$OUT/rc.px4.log"
+        expect_disarmed
+        stop_nodes
         bash "$T" shell param set COM_RC_IN_MODE 4 > /dev/null
         ;;
     tip)

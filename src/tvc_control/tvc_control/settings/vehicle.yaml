@@ -2,7 +2,7 @@
 
 # Body +z is thrust/roll; +x is pitch; +y is yaw. All angles below are degrees unless stated.
 axis_convention: rocket_v2
-configuration_id: post_hover_20261010
+configuration_id: replacement_motors_20261103
 
 # EDIT HERE: mass [kg], CG [mm from gimbal pivot], inertia about CG [kg*m^2].
 # Historical vehicle measured 2026-10-04, every component fitted, without the top holder.
@@ -64,8 +64,8 @@ gazebo_model:
     hinge_radius_mm: 92.1                # derived from the stance (docs/vehicle/mass_properties.md 3.3)
     hinge_z_mm: 26.0                     # 297 - 271: hinge pin above the pivot
     tube_radius_mm: 8.0                  # collision radius; placeholder
-  # Motor A (AUX 1) drives the upper propeller and motor B (AUX 2) the lower one (team, actuator
-  # test 2026-10-04, consistent with the thrust-stand data). Tops: 271-136, 271-152.5.
+  # Model A is the upper propeller, B the lower. The bridge maps these to PX4 motor
+  # functions in px4.yaml. Tops: 271-136, 271-152.5.
   rotor_a: {z_mm: -118.5, mass_kg: 0.010}    # upper propeller
   rotor_b: {z_mm: -135.0, mass_kg: 0.010}    # lower propeller
   # Propeller radius for the picture only: the propellers are 9050, 9.0 in (team, confirmed
@@ -80,8 +80,9 @@ gazebo_model:
 # 2026-10-11 props-off observation: increasing PWM moves the lower motor toward
 # legs 2/3 (inner) and leg 2/image-left (outer). Both are NEGATIVE geometric
 # angles in the new body frame. Reverse both calibration slopes and transform
-# the old travel endpoints. Magnitudes, neutral, travel and dynamics remain
-# legacy measurements, not a new angle calibration; only polarity was observed.
+# the old travel endpoints. The inner 2000 µs endpoint uses the mean settled
+# angle from the passing 2026-08-13_042629 fixture sweep, with the current sign.
+# The 2026-11-15 assembled-vehicle sweep checked motion and clearance.
 # natural_hz, damping: each loaded servo answers like a mass on a spring (physics/actuators.py).
 # reaction_inertia_kg_m2: swinging the motor stack turns the body the other way with the torque
 # -J * (ring's angular acceleration) (physics/rigidbody.py). All three are fits to sweeps on the
@@ -91,12 +92,22 @@ gimbal:
   max_deg: 7.0
   rate_max_deg: 235.0
   deadtime_s: 0.030
+  # 2026-11-29 flight calibration: with this extra effective delay the plant reproduces the ratio of
+  # 0.5-3 Hz ring-command activity between PI 3.0/9/7.2 and PI 2.25/9/4.8 seen in free flight
+  # (11.9 / 7.2 deg/s; model 4.42 / 2.69 at +15 ms). Loaded deadtime = deadtime_s + this.
+  # Evidence and limits: out/controller_fixes_20261129/reproduce_peak*.json, bring-up log.
+  flight_extra_deadtime_s: 0.015
   axes:
     inner:
       gain_deg_per_us: -0.037375
       neutral_pwm: 1524.1
-      min_deg: -6.98
+      # Commanded travel. 2026-12-04 (team): negative side limited to -10 deg (about 1818 us)
+      # because the damaged gimbal may not follow beyond it; hover trim is about -5 deg.
+      # PX4 PWM_AUX_MAX5 stays 2000 us; the controller's clamp is the limit.
+      min_deg: -10.0
       max_deg: 6.46
+      # PWM -> angle calibration above 1710 us: a line to the 2000 us fixture angle (Aug 2026).
+      high_pwm_extension: {start_us: 1710, end_us: 2000, end_deg: -15.13}
       rate_max_deg: 403.0
       natural_hz: 12.3
       damping: 0.13
@@ -147,7 +158,8 @@ thrust_torque_surface:
   # the stand's figure (PX4 log px4_064, R2 0.94) and the roll loop spun it up to 680 deg/s.
   # The coefficients below are the stand's, negated; the stand's were
   # [0.0017, -0.0795, 0.0870, -0.0277, 0.0030, 0.0322, -0.0089, -0.0033, 0.0043, 0.0087].
-  # So motor A (upper propeller) faster turns the body positive about +z.
+  # The earlier hardware produced positive body torque about +z when A (upper) ran faster.
+  # The replacement motors' thrust and body-torque response have yet to be measured.
   torque_nm: [-0.0017,  0.0795, -0.0870,  0.0277, -0.0030, -0.0322,
                0.0089,  0.0033, -0.0043, -0.0087]
   fit:
@@ -179,6 +191,11 @@ sensors:
   height_thrust_error_m: 0.30            # barometer error caused by the propellers' air, at hover thrust
   height_follow_s: 3.0                   # time constant with which the estimate follows the barometer
   climb_noise_mps: 0.03                  # noise of the climb-rate estimate
+  # 2026-11-28 outdoor flights (GPS-aided EKF, armed above 8 N): derivative of the 100 Hz local
+  # position above 2 Hz has 0.008-0.010 m/s RMS horizontally (climb_mps 0.005-0.006, so the
+  # 0.03 above is about 5x pessimistic). Upper bound: it includes real motion. GPS-update steps
+  # and slow velocity errors are not modelled.
+  horizontal_velocity_noise_mps: 0.010
 
 # Analytic motor lag/delay. Gazebo uses its separate near-instantaneous speed filter.
 # Battery fit is from an older ~3S, 4200 mAh bench setup. The pack on the vehicle is 3S (team,

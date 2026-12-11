@@ -2,6 +2,7 @@
 numpy
 scipy
 matplotlib
+Pillow          # the local GPS basemap and satellite plots
 PyYAML
 # Only for the hardware side:
 pyserial        # the telemetry radio and the Pixhawk's USB port (ground_station --radio, tools/px4/)

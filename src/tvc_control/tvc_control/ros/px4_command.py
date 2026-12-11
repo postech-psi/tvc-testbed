@@ -43,6 +43,18 @@ def output_function(name):
     raise SystemExit('output must be motorN or servoN, got %r' % name)
 
 
+def vehicle_command(timestamp_us, command, p1=0.0, p2=0.0, p5=0.0):
+    """Build the same ordinary PX4 command for CLI and station callers."""
+    msg = VehicleCommand()
+    msg.timestamp = timestamp_us
+    msg.command = command
+    msg.param1, msg.param2, msg.param5 = float(p1), float(p2), float(p5)
+    msg.target_system = msg.target_component = 1
+    msg.source_system = msg.source_component = 1
+    msg.from_external = True
+    return msg
+
+
 class Px4CommandNode(Node):
     """Publish VehicleCommand messages and collect the acknowledgements."""
 
@@ -90,14 +102,8 @@ class Px4CommandNode(Node):
         raise SystemExit('no link to PX4: is the DDS agent running and the Pixhawk powered?')
 
     def send(self, command, p1=0.0, p2=0.0, p5=0.0):
-        msg = VehicleCommand()
-        msg.timestamp = self.get_clock().now().nanoseconds // 1000
-        msg.command = command
-        msg.param1, msg.param2, msg.param5 = float(p1), float(p2), float(p5)
-        msg.target_system = msg.target_component = 1
-        msg.source_system = msg.source_component = 1
-        msg.from_external = True
-        self.pub.publish(msg)
+        self.pub.publish(vehicle_command(
+            self.get_clock().now().nanoseconds // 1000, command, p1, p2, p5))
 
     def results(self, command):
         """Count the acknowledgements received for a command, by result text."""

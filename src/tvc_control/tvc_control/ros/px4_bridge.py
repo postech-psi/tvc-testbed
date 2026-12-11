@@ -10,12 +10,15 @@ motors to their disarmed pulse, gimbal centred, and a forced disarm sent to PX4 
 reports disarmed. The controller ends a normal flight the same way, with `landed` on /tvc/stop.
 """
 import math
+import time
 
 import rclpy
 from nav_msgs.msg import Odometry
-from px4_msgs.msg import (ActuatorMotors, ActuatorServos, BatteryStatus, ManualControlSetpoint,
+from px4_msgs.msg import (ActuatorMotors, ActuatorServos, BatteryStatus, EstimatorStatusFlags,
+                          FailsafeFlags, ManualControlSetpoint, SensorGps,
                           OffboardControlMode, VehicleCommand, VehicleLocalPosition,
                           VehicleOdometry, VehicleStatus)
+from rclpy.clock import Clock, ClockType
 from rclpy.node import Node
 from rclpy.qos import HistoryPolicy, QoSProfile, ReliabilityPolicy
 from rclpy.time import Time
@@ -23,11 +26,13 @@ from std_msgs.msg import String
 
 from tvc_msgs.msg import ActuatorCommand, AutopilotState
 from tvc_control.ros.lifecycle import refuse_a_second, spin
-from tvc_control.config import load_px4, load_stop_limits, load_vehicle_params
+from tvc_control.config import load_flight, load_px4, load_stop_limits, load_vehicle_params
+from tvc_control.control.position import PositionHoldSettings
 from tvc_control.control.mathx import quat_rotate_inv
 from tvc_control.control.stops import LANDED, Stops
-from tvc_control.ros.px4_convert import (frame_matrix, motor_value, px4_heading, servo_value,
-                                         state_from_px4, stick_to_throttle)
+from tvc_control.ros.px4_convert import (frame_matrix, heading_usable_from_px4,
+                                         motor_value, navigation_from_px4, px4_heading, servo_value,
+                                         state_from_px4, stick_to_throttle, valid_stamp)
 from tvc_control.ros.px4_status import NAV_STATES, TOPICS, px4_qos
 
 NAN = float('nan')
@@ -40,6 +45,8 @@ DISARM_REASONS = {0: 'transition to standby', 1: 'stick gesture', 2: 'RC switch'
                   6: 'safety button', 7: 'auto disarm after landing', 8: 'auto disarm before takeoff',
                   9: 'kill switch', 10: 'lockdown', 11: 'failure detector', 12: 'shutdown'}
 
+
+FLAGS_FRESH_S = 2.0      # PX4 publishes failsafe flags at about 5 Hz
 
 class Average:
     """Mean and largest value of a quantity since the last report."""
@@ -87,6 +94,10 @@ class Px4BridgeNode(Node):
         self.mounting_rad = math.radians(px4['mounting']['forward_to_body_x_deg'])
         self.body_from_px4 = frame_matrix(self.mounting_rad)
         self.world_from_px4 = None if px4['heading_reference'] == 'start' else frame_matrix(0.0)
+        self._start_heading = px4['heading_reference'] == 'start'
+        self._heading_aligned = not self._start_heading
+        self._heading_reset = None
+        self.navigation_settings = PositionHoldSettings(**load_flight().get('navigation', {}))
 
         self.stops = Stops(load_stop_limits())
         self._last_cmd_s = None             # arrival of the controller's newest command
@@ -95,8 +106,12 @@ class Px4BridgeNode(Node):
         self._rc = None
         self._rc_s = None
         self._battery = None
+        self._flags, self._flags_s = None, -math.inf
         self._height = None                 # PX4's own verdict on its height estimate
         self._height_s = None
+        self._local_position = None
+        self._gps = self._estimator = None
+        self._gps_s = self._estimator_s = None
         self._kill_seen = False
         self._warned_clock = False
         self._state_age = Average()
@@ -123,11 +138,17 @@ class Px4BridgeNode(Node):
         self.create_subscription(ManualControlSetpoint, TOPICS['rc'][0], self.on_rc, px4_qos())
         self.create_subscription(BatteryStatus, TOPICS['battery'][0],
                                  lambda m: setattr(self, '_battery', m), px4_qos())
+        self.create_subscription(FailsafeFlags, TOPICS['flags'][0], self.on_flags, px4_qos())
         self.create_subscription(VehicleLocalPosition, TOPICS['height'][0], self.on_height, px4_qos())
+        self.create_subscription(SensorGps, '/fmu/out/vehicle_gps_position', self.on_gps, px4_qos())
+        self.create_subscription(EstimatorStatusFlags, '/fmu/out/estimator_status_flags',
+                                 self.on_estimator, px4_qos())
         self.create_subscription(ActuatorCommand, '/tvc/command', self.on_cmd, qos)
         self.create_subscription(String, '/tvc/stop', self.on_stop_request, events)
-        self.create_timer(1.0 / float(self.get_parameter('heartbeat_hz').value), self.heartbeat)
-        self.create_timer(10.0, self.report)
+        steady_clock = Clock(clock_type=ClockType.STEADY_TIME)
+        self.create_timer(1.0 / float(self.get_parameter('heartbeat_hz').value), self.heartbeat,
+                          clock=steady_clock)
+        self.create_timer(10.0, self.report, clock=steady_clock)
 
         limits = self.stops.limits
         self.get_logger().info(
@@ -166,11 +187,24 @@ class Px4BridgeNode(Node):
     def on_px4_odometry(self, msg: VehicleOdometry):
         """Convert one PX4 odometry sample and publish it for the controller."""
         q = tuple(float(v) for v in msg.q)
-        if not all(math.isfinite(v) for v in q):
+        if not any(q) or not all(map(math.isfinite, q)):
+            self.get_logger().warning('Ignoring invalid PX4 attitude', throttle_duration_sec=1.0)
             return
+        received = time.monotonic()
         now = self.get_clock().now()
         arrived = now.nanoseconds * 1e-9
-        self._odom_count += 1
+        local, estimator = self._local_position, self._estimator
+        # Re-establish the pilot's start frame after compass alignment, only disarmed.
+        # Until this happens, XY calibration is unavailable. A reset in flight is
+        # passed to the controller, which releases HOLD rather than moving its target.
+        aligned = (heading_usable_from_px4(local, estimator, self.navigation_settings)
+                   and arrived - self._height_s < self.navigation_settings.max_sample_age_s
+                   and arrived - self._estimator_s < self.navigation_settings.estimator_flags_max_age_s)
+        if (self._start_heading and not self.armed and aligned
+                and (not self._heading_aligned or self._heading_reset != local.heading_reset_counter)):
+            self.world_from_px4 = frame_matrix(px4_heading(q) + self.mounting_rad)
+            self._heading_aligned = True
+            self._heading_reset = int(local.heading_reset_counter)
         if self.world_from_px4 is None:
             # World x is where BODY x points now, so the roll angle starts at zero: the
             # Pixhawk's heading plus the angle from its arrow to body x.
@@ -179,12 +213,16 @@ class Px4BridgeNode(Node):
             self.get_logger().info(
                 'heading reference set: world x is PX4 heading %.1f deg' % math.degrees(heading))
 
+        body_velocity = msg.velocity_frame == VehicleOdometry.VELOCITY_FRAME_BODY_FRD
         pos_i, vel_i, quat, omega_b, _ = state_from_px4(
-            q, msg.angular_velocity, msg.position, msg.velocity,
-            msg.velocity_frame == VehicleOdometry.VELOCITY_FRAME_BODY_FRD,
+            q, msg.angular_velocity, msg.position, msg.velocity, body_velocity,
             self.body_from_px4, self.world_from_px4)
         if self.stops.check_tilt(quat):             # situation 2: it has tipped over
             self.announce()
+        if not all(map(math.isfinite, omega_b)):
+            self.get_logger().warning('Ignoring invalid PX4 body rates', throttle_duration_sec=1.0)
+            return
+        self._odom_count += 1
 
         # The stamp is the instant PX4 sampled its sensors, which the DDS link has already
         # converted to this computer's clock. Fall back to the arrival time if it is not
@@ -203,7 +241,7 @@ class Px4BridgeNode(Node):
 
         # Remember when this state arrived, to time the command that answers it. The key is
         # the stamp to the nearest microsecond: it comes back through a float of seconds.
-        self._arrivals[round(stamp.nanoseconds / 1000)] = arrived
+        self._arrivals[round(stamp.nanoseconds / 1000)] = received
         if len(self._arrivals) > 64:
             del self._arrivals[min(self._arrivals)]
 
@@ -213,6 +251,11 @@ class Px4BridgeNode(Node):
         out.child_frame_id = 'body'
         p, o = out.pose.pose.position, out.pose.pose.orientation
         p.x, p.y, p.z = pos_i
+        vertical_velocity_valid = (all(map(math.isfinite, msg.velocity)) if body_velocity
+                                   else math.isfinite(msg.velocity[2]))
+        if not (math.isfinite(msg.position[2]) and vertical_velocity_valid):
+            # Keep the attitude sample usable without presenting a missing height as zero.
+            p.z = NAN
         o.w, o.x, o.y, o.z = quat
         # nav_msgs/Odometry carries the twist in the body frame.
         v, w = out.twist.twist.linear, out.twist.twist.angular
@@ -229,9 +272,13 @@ class Px4BridgeNode(Node):
             self.get_logger().warn('PX4 disarmed: %s' % DISARM_REASONS.get(
                 msg.latest_disarming_reason, 'reason %d' % msg.latest_disarming_reason))
 
+    def on_flags(self, msg):
+        """PX4 failsafe flags, for the controller's own battery LAND (PX4 only warns)."""
+        self._flags, self._flags_s = msg, time.monotonic()
+
     def on_rc(self, msg: ManualControlSetpoint):
         """Keep the pilot's sticks, and act on the kill switch if its channel is passed on."""
-        self._rc, self._rc_s = msg, self.now_s()
+        self._rc, self._rc_s = msg, time.monotonic()
         if self.kill_aux:
             value = float(getattr(msg, 'aux%d' % self.kill_aux))
             self._kill_seen = math.isfinite(value)
@@ -239,7 +286,15 @@ class Px4BridgeNode(Node):
                 self.stop('kill switch')            # situation 1: someone stops it
 
     def on_height(self, msg: VehicleLocalPosition):
-        self._height, self._height_s = bool(msg.z_valid and msg.v_z_valid), self.now_s()
+        self._local_position = msg
+        self._height = bool(msg.z_valid and msg.v_z_valid and math.isfinite(msg.z) and math.isfinite(msg.vz))
+        self._height_s = self.now_s()
+
+    def on_gps(self, msg: SensorGps):
+        self._gps, self._gps_s = msg, self.now_s()
+
+    def on_estimator(self, msg: EstimatorStatusFlags):
+        self._estimator, self._estimator_s = msg, self.now_s()
 
     def on_stop_request(self, msg: String):
         """Situation 1: someone stops it. Also how the controller ends a normal flight."""
@@ -254,9 +309,18 @@ class Px4BridgeNode(Node):
         out.armed, out.offboard = self.armed, self.offboard
         out.preflight_ok = bool(status is not None and status.pre_flight_checks_pass)
         out.mode = str(NAV_STATES.get(status.nav_state, status.nav_state)) if status is not None else ''
+        height_stamp = self._local_position.timestamp_sample * 1e-6 if self._local_position else 0.0
         out.height_valid = bool(self._height and now - self._height_s < HEIGHT_FRESH_S)
+        out.height_sample_s = height_stamp
+        out.height_reset_counter = int(self._local_position.z_reset_counter) if self._local_position else 0
+        navigation = navigation_from_px4(
+            self._local_position, self._gps, self._estimator, self.world_from_px4,
+            now, self.navigation_settings, self._height_s, self._gps_s, self._estimator_s,
+            self._heading_aligned)
+        for name, value in navigation.items():
+            setattr(out, name, value)
         rc = self._rc
-        out.rc_valid = bool(rc is not None and rc.valid and now - self._rc_s < RC_FRESH_S)
+        out.rc_valid = bool(rc is not None and rc.valid and time.monotonic() - self._rc_s < RC_FRESH_S)
         out.throttle = stick_to_throttle(rc.throttle) if out.rc_valid else NAN
         out.stick_roll, out.stick_pitch, out.stick_yaw = (
             (float(rc.roll), float(rc.pitch), float(rc.yaw)) if out.rc_valid else (NAN, NAN, NAN))
@@ -266,6 +330,9 @@ class Px4BridgeNode(Node):
         battery = self._battery
         out.battery_v = float(battery.voltage_v) if battery is not None and battery.connected else NAN
         out.battery_a = float(battery.current_a) if battery is not None and battery.connected else NAN
+        out.battery_warning = int(battery.warning) if battery is not None and battery.connected else 0
+        flags_fresh = self._flags is not None and time.monotonic() - self._flags_s < FLAGS_FRESH_S
+        out.flight_time_low = bool(flags_fresh and self._flags.battery_low_remaining_time)
         out.stopping, out.end_reason = self.stops.active, self.stops.reason
         out.state_age_s, out.loop_s = self._state_age.last, self._loop.last
         return out
@@ -274,11 +341,17 @@ class Px4BridgeNode(Node):
     def on_cmd(self, msg: ActuatorCommand):
         """Publish one controller command as PX4 motor and servo setpoints."""
         if msg.axis_convention != ActuatorCommand.AXIS_CONVENTION_ROCKET_V2:
-            raise SystemExit(
-                'axis convention mismatch: controller sent %d, this bridge speaks %d. '
-                'See docs/GUIDE.md.'
-                % (msg.axis_convention, ActuatorCommand.AXIS_CONVENTION_ROCKET_V2))
-        now = self.now_s()
+            self.get_logger().error(
+                'Ignoring axis convention %d; expected %d'
+                % (msg.axis_convention, ActuatorCommand.AXIS_CONVENTION_ROCKET_V2),
+                throttle_duration_sec=1.0)
+            return
+        if (not valid_stamp(msg.state_stamp)
+                or not all(map(math.isfinite, (msg.gimbal_inner_rad, msg.gimbal_outer_rad,
+                                               msg.motor_a, msg.motor_b)))):
+            self.get_logger().warning('Ignoring invalid actuator command', throttle_duration_sec=1.0)
+            return
+        now = time.monotonic()
         self._last_cmd_s = now
         if self.stops.active:
             return
@@ -337,8 +410,7 @@ class Px4BridgeNode(Node):
     def heartbeat(self):
         """Watch the controller's commands, carry out a stop, and tell PX4 that setpoints
         are flowing while they are."""
-        now = self.now_s()
-        silent_s = now - self._last_cmd_s if self._streaming else 0.0
+        silent_s = time.monotonic() - self._last_cmd_s if self._streaming else 0.0
         if self.stops.check_link(silent_s):         # situation 3: a link is lost
             self.announce()
         elif not self.armed and silent_s > self.stops.limits.link_timeout_s:

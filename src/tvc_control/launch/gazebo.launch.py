@@ -71,6 +71,7 @@ def setup(context):
                      "battery_sag": as_bool(value["battery_sag"]),
                      "freeze_state_after_s": float(value["freeze_state_after_s"]),
                      "stop_after_s": float(value["stop_after_s"]),
+                     "height_reference_preflight": scenario == "flight",
                      "arm_after_s": 1.0 if scenario == "flight" else 0.0}])
     controller_settings = {"use_sim_time": True, "rate_hz": float(value["rate_hz"]),
                            "log_path": value["log_path"]}

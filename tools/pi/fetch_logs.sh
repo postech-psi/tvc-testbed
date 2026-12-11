@@ -1,14 +1,14 @@
 #!/bin/sh
 # Copy the Raspberry Pi's run folders to the laptop.
 # Usage: tools/pi/fetch_logs.sh [ssh-host] [destination]
-#   default host: ugrp3-wifi      default destination: logs/pi in this repository
+#   default host: ugrp3-hotspot   default destination: logs/pi in this repository
 #
 # logs/ is not in Git: copy what should be kept to the team's data repository (../tvc-data).
 # Each run on the Pi is one folder in ~/tvc-logs (controller.csv, bag/, settings/, run.txt;
 # see launch/vehicle.launch.py). Folders already copied are skipped; nothing is deleted on
 # the Pi. Files there are owned by root (written from the container): read access is enough.
 set -e
-HOST="${1:-ugrp3-wifi}"
+HOST="${1:-ugrp3-hotspot}"
 cd "$(dirname "$0")/../.."
 DEST="${2:-logs/pi}"
 mkdir -p "$DEST"

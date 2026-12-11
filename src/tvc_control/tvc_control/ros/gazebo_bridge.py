@@ -25,8 +25,10 @@ from std_msgs.msg import Float64, String
 
 from tvc_msgs.msg import ActuatorCommand, AutopilotState
 from tvc_control.ros.lifecycle import refuse_a_second, spin
-from tvc_control.config import load, load_stop_limits, load_vehicle_params
+from tvc_control.config import load, load_flight, load_flight_profile, load_stop_limits, load_vehicle_params
 from tvc_control.control.mathx import clamp, quat_rotate, quat_rotate_inv
+from tvc_control.control.position import PositionHoldSettings
+from tvc_control.control.sequence import HeightReference
 from tvc_control.control.stops import LANDED, Stops
 from tvc_control.physics.actuators import ActuatorChain, FixedStepActuators
 from tvc_control.physics.battery import BatteryState
@@ -58,6 +60,7 @@ class GazeboBridgeNode(Node):
         self.declare_parameter('battery_sag', False)
         # Seconds of simulated time after the first state before the autopilot "arms".
         self.declare_parameter('arm_after_s', 0.0)
+        self.declare_parameter('height_reference_preflight', False)
         # Test hooks, in seconds after the first state; negative: never.
         self.declare_parameter('freeze_state_after_s', -1.0)    # the state stops arriving
         self.declare_parameter('stop_after_s', -1.0)            # someone stops it
@@ -80,6 +83,20 @@ class GazeboBridgeNode(Node):
         self.estimator = PerfectEstimator() if self.exact else VehicleEstimator(
             self.sensors, int(self.get_parameter('sensor_seed').value))
         self.state_delay_s = 0.0 if self.exact else self.sensors.state_delay_s
+        self.height_reference = None
+        self._height_ready_since = None
+        self._height_ready_margin_s = 0.0
+        if self.get_parameter('height_reference_preflight').value:
+            settings = load_flight()
+            profile = load_flight_profile(settings)
+            self.stationarity = PositionHoldSettings(**settings.get('navigation', {}))
+            if profile.ground_reference_s > 0:
+                self.height_reference = HeightReference(profile.ground_reference_s,
+                    profile.ground_reference_max_gap_s, profile.ground_reference_max_range_m)
+                # Let the same qualifying states reach the ROS controller first.
+                self._height_ready_margin_s = profile.ground_reference_max_gap_s + self.state_delay_s
+                self.arm_after_s = max(self.arm_after_s,
+                    profile.ground_reference_s + self._height_ready_margin_s)
         self.stops = Stops(load_stop_limits())
 
         md = vehicle.motor_dynamics
@@ -174,6 +191,16 @@ class GazeboBridgeNode(Node):
         est = self.estimator.estimate((p.x, p.y, p.z), quat_rotate(quat, (v.x, v.y, v.z)), quat,
                                       (w.x, w.y, w.z), t, motors_on=self._thrust > 0.3,
                                       thrust_fraction=self._thrust / self.weight_n)
+        if self.height_reference is not None:
+            body_rate = math.hypot(*est.omega_b)
+            stationary = (math.isfinite(body_rate) and math.isfinite(est.vel_i[2])
+                          and body_rate <= math.radians(self.stationarity.stationary_rate_dps)
+                          and abs(est.vel_i[2]) <= self.stationarity.stationary_vertical_speed_mps)
+            self.height_reference.update(t, est.pos_i[2], stationary, not self._armed)
+            if not self.height_reference.ready:
+                self._height_ready_since = None
+            elif self._height_ready_since is None:
+                self._height_ready_since = t
         if self.stops.check_tilt(est.quat):             # situation 2: it has tipped over
             self.announce()
         p.x, p.y, p.z = est.pos_i
@@ -190,6 +217,7 @@ class GazeboBridgeNode(Node):
         out.header.stamp = self.get_clock().now().to_msg()
         out.armed = out.offboard = self._armed
         out.preflight_ok = out.height_valid = True
+        out.height_sample_s = self.now_s()
         out.mode = 'Offboard (simulated)'
         out.rc_valid = False
         out.throttle = out.stick_roll = out.stick_pitch = out.stick_yaw = NAN
@@ -204,11 +232,14 @@ class GazeboBridgeNode(Node):
     def on_cmd(self, msg: ActuatorCommand):
         """Queue the command; it takes effect after the transport delay."""
         if msg.axis_convention != ActuatorCommand.AXIS_CONVENTION_ROCKET_V2:
-            raise SystemExit(
-                'axis convention mismatch: controller sent %d, this bridge '
-                'speaks %d. See docs/GUIDE.md.'
-                % (msg.axis_convention,
-                   ActuatorCommand.AXIS_CONVENTION_ROCKET_V2))
+            self.get_logger().error(
+                'Ignoring actuator command with axis convention %d (expected %d)'
+                % (msg.axis_convention, ActuatorCommand.AXIS_CONVENTION_ROCKET_V2),
+                throttle_duration_sec=1.0)
+            return
+        if not all(map(math.isfinite, (msg.gimbal_inner_rad, msg.gimbal_outer_rad, msg.motor_a, msg.motor_b))):
+            self.get_logger().warning('Ignoring invalid actuator command', throttle_duration_sec=1.0)
+            return
         now = self.now_s()
         self._cmd_s = now
         delay = self.sensors.command_delay_s if self.actuators is not None else 0.0
@@ -226,7 +257,11 @@ class GazeboBridgeNode(Node):
         # The autopilot: arm once; disarm when the flight ends.
         if self._first_state_s is not None:
             since = now - self._first_state_s
-            if not self._has_armed and self._cmd is not None and since >= self.arm_after_s:
+            reference_ready = (self.height_reference is None or
+                (self.height_reference.ready and self._height_ready_since is not None
+                 and now - self._height_ready_since >= self._height_ready_margin_s))
+            if (not self._has_armed and self._cmd is not None and since >= self.arm_after_s
+                    and reference_ready):
                 self._armed = self._has_armed = True
                 self.get_logger().info('simulated autopilot: armed in Offboard')
             self.stops.set_armed(self._armed)

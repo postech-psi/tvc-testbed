@@ -1,0 +1,14 @@
+{
+  "scope": "Local logs/ and out/; named tvc-data experiment/report folders separately indexed; no hardware readback",
+  "files": 1181,
+  "bytes": 3058152400,
+  "controller_records": 65,
+  "unique_controller_hashes": 65,
+  "mcap_files": 55,
+  "mcap_framing_issues": 0,
+  "duplicate_groups": 55,
+  "duplicate_extra_bytes": 34628130,
+  "external_files": 684,
+  "external_bytes": 300100239,
+  "errors": []
+}

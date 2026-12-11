@@ -20,7 +20,8 @@ import numpy as np
 from .config import load, load_flight, load_flight_profile, load_gains, load_stop_limits, load_vehicle_params
 from .control.flight import FlightController, Pilot
 from .control.mathx import quat_normalize, quat_to_euler, quat_to_rotmat, thrust_axis, tilt_angle
-from .control.sequence import FLY, IDLE, PHASES
+from .control.position import NavigationSample, PositionHoldSettings
+from .control.sequence import FLY, IDLE, PHASES, LandingSettings
 from .control.stops import LANDED, Stops
 from .physics.actuators import ActuatorChain
 from .physics.battery import BatteryState
@@ -43,6 +44,7 @@ class FlightConfig:
     height_m: float = None
     hold_s: float = None
     thrust_fraction: float = None
+    ground_reference_s: float = None   # None: real preflight setting; 0: explicit legacy fixture
     pilot_height_m: float = 0.5         # stick: height the virtual pilot holds
     pilot_fly_s: float = 20.0           # stick: and for how long, before coming down
     pilot_holds_position: bool = False  # a virtual pilot leans the vehicle back over the start
@@ -64,6 +66,14 @@ class FlightConfig:
     extra_state_delay_s: float = 0.0
     extra_command_delay_s: float = 0.0
     cg_belief: float = 1.0              # the controller's CG offset as a multiple of the plant's
+    gimbal_offset_deg: tuple = (0.0, 0.0)   # real ring = command + this (inner, outer): a shifted
+                                            # neutral the controller does not know (12-04 gimbal)
+    gps_hold_at_s: float = None         # select GPS HOLD at this time, with ideal GNSS navigation
+    altitude_hold_at_s: float = None    # stick: select ALT HOLD (altitude_hold_m) and freeze the stick
+    altitude_hold_m: float = 0.8
+    flight_test_at_s: float = None      # request flight_test (e.g. an XZ path) at this time
+    flight_test: str = ''
+    operator: tuple = ()                # ((t_s, action, arg), ...): alt_on/alt_off/land/test/stop_test
     control: dict = None                # overrides of flight.yaml, section control
 
 
@@ -156,12 +166,16 @@ def simulate_flight(cfg: FlightConfig = None, vparams=None, gains=None):
     weight = plant.m * plant.g
 
     profile = load_flight_profile(
-        flight, **{key: getattr(cfg, key) for key in ("vertical", "height_m", "hold_s", "thrust_fraction")
+        flight, **{key: getattr(cfg, key) for key in ("vertical", "height_m", "hold_s", "thrust_fraction",
+                                                    "ground_reference_s")
                    if getattr(cfg, key) is not None})
     # The controller's model of the vehicle: the plant, except for what it believes about the CG.
     believed = replace(plant, cg_trim_x=plant.cg_trim_x * cfg.cg_belief,
                        cg_trim_y=plant.cg_trim_y * cfg.cg_belief)
-    controller = FlightController(believed, gains, profile, **{**flight["control"], **(cfg.control or {})})
+    controller = FlightController(believed, gains, profile,
+        position_hold_settings=PositionHoldSettings(**flight.get("navigation", {})),
+        landing_settings=LandingSettings(**flight.get("landing", {})),
+        **{**flight["control"], **(cfg.control or {})})
     controller.warm_up()
     stops = Stops(load_stop_limits(flight))
 
@@ -211,6 +225,9 @@ def simulate_flight(cfg: FlightConfig = None, vparams=None, gains=None):
     seq = None
     pilot = Pilot()
     height_est = 0.0
+    altitude_requested = test_requested = False
+    operator_queue = sorted(cfg.operator)
+    held_throttle = None
 
     def event(t, text):
         events.append((round(t, 3), text))
@@ -245,7 +262,41 @@ def simulate_flight(cfg: FlightConfig = None, vparams=None, gains=None):
                 pilot.throttle = throttle_pilot(t, feet_z, float(x[5]))
             if lean_pilot is not None:
                 pilot.right, pilot.forward = lean_pilot(t, x[0], x[1], x[3], x[4])
-            cmd, seq = controller.step(est, step_dt, engaged=armed and not stops.active, pilot=pilot)
+            navigation = None
+            if cfg.gps_hold_at_s is not None:
+                navigation = NavigationSample(t, t, est.pos_i[0], est.pos_i[1], est.vel_i[0], est.vel_i[1],
+                                              True, True, True, 0.5)
+                if t >= cfg.gps_hold_at_s and not controller.position_hold.enabled:
+                    controller.request_position_hold(True, now_s=t)
+                    event(t, "GPS HOLD selected")
+            if throttle_pilot is not None and cfg.altitude_hold_at_s is not None and t >= cfg.altitude_hold_at_s:
+                if controller.altitude_hold_status()['enabled'] or controller.landing_status()['enabled'] or altitude_requested:
+                    if held_throttle is not None:
+                        pilot.throttle = held_throttle  # hands still on the stick: no override
+                elif not altitude_requested:
+                    altitude_requested = True
+                    held_throttle = pilot.throttle
+                    accepted, reason = controller.request_altitude_hold(True, cfg.altitude_hold_m)
+                    event(t, "ALT HOLD %s: %s" % ('on' if accepted else 'refused', reason))
+            while operator_queue and t >= operator_queue[0][0]:
+                _, action, arg = operator_queue.pop(0)
+                if action == 'alt_on':
+                    accepted, reason = controller.request_altitude_hold(True, arg)
+                elif action == 'alt_off':
+                    accepted, reason = controller.request_altitude_hold(False)
+                elif action == 'land':
+                    accepted, reason = controller.request_landing(True)
+                elif action == 'stop_test':
+                    accepted, reason = controller.stop_test()
+                else:
+                    accepted, reason = controller.request_test(arg)
+                event(t, "%s %s: %s %s" % (action.upper(), arg or '', 'accepted' if accepted else 'refused', reason))
+            if cfg.flight_test_at_s is not None and t >= cfg.flight_test_at_s and not test_requested:
+                test_requested = True
+                accepted, reason = controller.request_test(cfg.flight_test)
+                event(t, "TEST %s %s: %s" % (cfg.flight_test, 'accepted' if accepted else 'refused', reason))
+            cmd, seq = controller.step(est, step_dt, engaged=armed and not stops.active, pilot=pilot,
+                                       armed=armed, now_s=t, navigation=navigation)
             height_est = est.pos_i[2] - controller.sequence.ground_z
             if seq.finished and stops.stop(LANDED):
                 event(t, "landed")
@@ -265,7 +316,10 @@ def simulate_flight(cfg: FlightConfig = None, vparams=None, gains=None):
             # PX4 goes on applying the last command: only a dead Pi makes PX4 itself give up.
             last_command_rx = t
         offboard = last_command_rx is not None and t - last_command_rx < OFFBOARD_LOSS_S
-        if not armed and not arm_sent and t >= cfg.arm_at_s and offboard:
+        height_reference = controller.sequence.height_reference
+        reference_ready = (profile.vertical != "height" or height_reference is None
+                           or height_reference.ready)
+        if not armed and not arm_sent and t >= cfg.arm_at_s and offboard and reference_ready:
             armed = arm_sent = True
             event(t, "armed")
         if armed and pi_alive and stops.active:
@@ -282,6 +336,8 @@ def simulate_flight(cfg: FlightConfig = None, vparams=None, gains=None):
             delta_cmd = (applied.gimbal_inner_rad, applied.gimbal_outer_rad)
         else:
             t_cmd, q_cmd, delta_cmd = 0.0, 0.0, (0.0, 0.0)
+        delta_cmd = (delta_cmd[0] + math.radians(cfg.gimbal_offset_deg[0]),
+                     delta_cmd[1] + math.radians(cfg.gimbal_offset_deg[1]))
         delta, thrust, tau_p = chain.update(delta_cmd, max(t_cmd, 0.0) * cfg.thrust_scale, q_cmd, cfg.dt)
         disturbance = cfg.roll_torque_nm if thrust > 0.5 * weight else 0.0
         x = rk4_step(dynamics, t, x, cfg.dt, thrust, delta, plant, tau_p + disturbance, env,
@@ -308,6 +364,8 @@ def simulate_flight(cfg: FlightConfig = None, vparams=None, gains=None):
                 pilot.right, pilot.forward,
                 float(armed), float(bool(c and c.sat_gimbal)),
                 PHASES.index(seq.phase if seq is not None else IDLE),
+                (controller.position_hold.commanded_xy or (float("nan"),))[0],
+                controller.xz_offset_m,
             ))
         if not np.isfinite(x).all():
             raise RuntimeError("rehearsal diverged at t=%.3f s" % t)
@@ -317,7 +375,8 @@ def simulate_flight(cfg: FlightConfig = None, vparams=None, gains=None):
              "rate_x_dps", "rate_y_dps", "rate_z_dps", "motor_a", "motor_b",
              "gimbal_outer_cmd_deg", "gimbal_inner_cmd_deg", "feet_m", "height_est_m", "height_target_m",
              "climb_mps", "tilt_deg", "thrust_tilt_deg", "tether_N", "battery_V", "throttle",
-             "stick_right", "stick_forward", "armed", "sat_gimbal", "phase")
+             "stick_right", "stick_forward", "armed", "sat_gimbal", "phase",
+             "target_x_m", "xz_offset_m")
     data = np.array(rows, dtype=float)
     result = {name: data[:, i] for i, name in enumerate(names)}
     result["events"] = events

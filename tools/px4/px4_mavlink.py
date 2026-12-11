@@ -106,6 +106,9 @@ s = serial.Serial(PORT, BAUD, timeout=0.1)
 time.sleep(0.5)
 
 for arg in sys.argv[3:]:
+    if arg.startswith(('set:', 'setf:')) and armed(s) is not False:
+        s.close()
+        raise SystemExit('PARAMETER WRITE REFUSED: vehicle is armed or state unknown')
     if arg.startswith('set:'):
         name, val = arg[4:].split('=')
         before = read_param(s, name)

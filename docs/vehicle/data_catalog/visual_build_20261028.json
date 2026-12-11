@@ -1,0 +1,407 @@
+{
+  "date_kst": "2026-10-28",
+  "pdf_pages": 20,
+  "film_video_duration_s": 311.5,
+  "film_container_duration_s": 311.521333,
+  "film_dimensions": [
+    1280,
+    720
+  ],
+  "film_fps": 30,
+  "video_clips": 15,
+  "photographs": 2,
+  "detailed_runs": 13,
+  "indexed_controller_records": 65,
+  "chapter_count": 22,
+  "source_input_sha256": {
+    "logs/pi/20261010_165916_lean_r2_baseline/controller.csv": "5ca89423b2d3cacbb127fced1bc8c615bd565b3e2fea23968799d0eb5993b9a2",
+    "logs/pi/20261010_165916_lean_r2_baseline/run.txt": "50bf4d31ad167cfeb8672c05ebab9352bdb4a20e601178076d50db6f789602a9",
+    "logs/pi/20261010_165916_lean_r2_baseline/settings/flight.yaml": "cf06eae54baa4de4a4242489b54c93819bcbfa590d6a0083f0f5ee98bf916d67",
+    "logs/pi/20261010_165916_lean_r2_baseline/settings/gains.yaml": "e422ed3fc41e1beff3c8e67dfd5584f784850b7bc181fe4b032677fa8294bc98",
+    "logs/pi/20261010_165916_lean_r2_baseline/settings/vehicle.yaml": "49751b48c4feef9ef18292ae851bfaf207effaf1c1be704efb0326168e043290",
+    "logs/pi/20261010_165916_lean_r2_baseline/settings/px4.yaml": "528b915b56d6de7b851098304d4c2e546f941dd43a32531576424a954da6f3fb",
+    "logs/pi/20261010_170732_lean_r3b_candidate/controller.csv": "c3b22bfb127f6977f574742f45e8b4424e7b22b7917974ef8499335d12a12f94",
+    "logs/pi/20261010_170732_lean_r3b_candidate/run.txt": "775a9ed4123cb973c8f0cab714528bf68d38124cbac98583d818ffd4c95fe3ed",
+    "logs/pi/20261010_170732_lean_r3b_candidate/settings/flight.yaml": "cf06eae54baa4de4a4242489b54c93819bcbfa590d6a0083f0f5ee98bf916d67",
+    "logs/pi/20261010_170732_lean_r3b_candidate/settings/gains.yaml": "e422ed3fc41e1beff3c8e67dfd5584f784850b7bc181fe4b032677fa8294bc98",
+    "logs/pi/20261010_170732_lean_r3b_candidate/settings/vehicle.yaml": "49751b48c4feef9ef18292ae851bfaf207effaf1c1be704efb0326168e043290",
+    "logs/pi/20261010_170732_lean_r3b_candidate/settings/px4.yaml": "528b915b56d6de7b851098304d4c2e546f941dd43a32531576424a954da6f3fb",
+    "logs/pi/20261010_171657_hover_r4_stick/controller.csv": "efa845678f254d141d49a260d2af41f683d55a28f905bb2d395b2bdd5247712a",
+    "logs/pi/20261010_171657_hover_r4_stick/run.txt": "5d6afb2f4cf7b4d8ce32741a6455bbbfc97b43cf0fc2eadba924663948fead70",
+    "logs/pi/20261010_171657_hover_r4_stick/settings/flight.yaml": "cf06eae54baa4de4a4242489b54c93819bcbfa590d6a0083f0f5ee98bf916d67",
+    "logs/pi/20261010_171657_hover_r4_stick/settings/gains.yaml": "e422ed3fc41e1beff3c8e67dfd5584f784850b7bc181fe4b032677fa8294bc98",
+    "logs/pi/20261010_171657_hover_r4_stick/settings/vehicle.yaml": "49751b48c4feef9ef18292ae851bfaf207effaf1c1be704efb0326168e043290",
+    "logs/pi/20261010_171657_hover_r4_stick/settings/px4.yaml": "528b915b56d6de7b851098304d4c2e546f941dd43a32531576424a954da6f3fb",
+    "logs/pi/20261010_173706_hover_r5_candidate/controller.csv": "ea35ff0877e0f60f7938875619b8c70e874f60a18ce692044ce5882671e215e7",
+    "logs/pi/20261010_173706_hover_r5_candidate/run.txt": "e29acaacaa07a47d19906b9c6494aaef45e32caad02c3aa6d9bfa27fad9dd9f8",
+    "logs/pi/20261010_173706_hover_r5_candidate/settings/flight.yaml": "cf06eae54baa4de4a4242489b54c93819bcbfa590d6a0083f0f5ee98bf916d67",
+    "logs/pi/20261010_173706_hover_r5_candidate/settings/gains.yaml": "e422ed3fc41e1beff3c8e67dfd5584f784850b7bc181fe4b032677fa8294bc98",
+    "logs/pi/20261010_173706_hover_r5_candidate/settings/vehicle.yaml": "7d295b1a2692ca63c526204782eca08e3cda101a9a169adf08f9be23eb99f4f2",
+    "logs/pi/20261010_173706_hover_r5_candidate/settings/px4.yaml": "528b915b56d6de7b851098304d4c2e546f941dd43a32531576424a954da6f3fb",
+    "logs/pi/20261010_174447_hover_r5b_candidate/controller.csv": "0e45733b510e99cd604b5b705dd1d59d0186b0f84213dab67f5b09bb49840830",
+    "logs/pi/20261010_174447_hover_r5b_candidate/run.txt": "057dc3311104d8da8afb7a059df7aae199bb6c166fc7be5803af8561448b683e",
+    "logs/pi/20261010_174447_hover_r5b_candidate/settings/flight.yaml": "cf06eae54baa4de4a4242489b54c93819bcbfa590d6a0083f0f5ee98bf916d67",
+    "logs/pi/20261010_174447_hover_r5b_candidate/settings/gains.yaml": "e422ed3fc41e1beff3c8e67dfd5584f784850b7bc181fe4b032677fa8294bc98",
+    "logs/pi/20261010_174447_hover_r5b_candidate/settings/vehicle.yaml": "7d295b1a2692ca63c526204782eca08e3cda101a9a169adf08f9be23eb99f4f2",
+    "logs/pi/20261010_174447_hover_r5b_candidate/settings/px4.yaml": "528b915b56d6de7b851098304d4c2e546f941dd43a32531576424a954da6f3fb",
+    "logs/pi/20261010_183717_hover_r6_candidate/controller.csv": "761bc83e2bf333d0539c300939e6b359379783b9b2fc93eeb5cdd180c45b2e1e",
+    "logs/pi/20261010_183717_hover_r6_candidate/run.txt": "8fef778637c25637605af677942d91c5596402f09885f3eba528afbe21422e21",
+    "logs/pi/20261010_183717_hover_r6_candidate/settings/flight.yaml": "cf06eae54baa4de4a4242489b54c93819bcbfa590d6a0083f0f5ee98bf916d67",
+    "logs/pi/20261010_183717_hover_r6_candidate/settings/gains.yaml": "e422ed3fc41e1beff3c8e67dfd5584f784850b7bc181fe4b032677fa8294bc98",
+    "logs/pi/20261010_183717_hover_r6_candidate/settings/vehicle.yaml": "7d295b1a2692ca63c526204782eca08e3cda101a9a169adf08f9be23eb99f4f2",
+    "logs/pi/20261010_183717_hover_r6_candidate/settings/px4.yaml": "528b915b56d6de7b851098304d4c2e546f941dd43a32531576424a954da6f3fb",
+    "logs/pi/20261010_183920_hover_r6b_candidate/controller.csv": "c43d207e1cb0570022ffc0abddeaf401e78fb1264c63339316207474f7cbdc9c",
+    "logs/pi/20261010_183920_hover_r6b_candidate/run.txt": "0e17ba9662b8067b27f7dda9a05a54f1639ac4c927e3f71c57c18327e8f534ac",
+    "logs/pi/20261010_183920_hover_r6b_candidate/settings/flight.yaml": "cf06eae54baa4de4a4242489b54c93819bcbfa590d6a0083f0f5ee98bf916d67",
+    "logs/pi/20261010_183920_hover_r6b_candidate/settings/gains.yaml": "e422ed3fc41e1beff3c8e67dfd5584f784850b7bc181fe4b032677fa8294bc98",
+    "logs/pi/20261010_183920_hover_r6b_candidate/settings/vehicle.yaml": "7d295b1a2692ca63c526204782eca08e3cda101a9a169adf08f9be23eb99f4f2",
+    "logs/pi/20261010_183920_hover_r6b_candidate/settings/px4.yaml": "528b915b56d6de7b851098304d4c2e546f941dd43a32531576424a954da6f3fb",
+    "logs/pi/20261010_185850_hover_r7_fast/controller.csv": "5f957675c92ede4f0198b4b88ff5efc5c41662acc2c5f908624c8ac74ead84d6",
+    "logs/pi/20261010_185850_hover_r7_fast/run.txt": "b292f46246f90d70bbd9be40884238868e516a5d53579c1f84bb1bcf1bbc6d06",
+    "logs/pi/20261010_185850_hover_r7_fast/settings/flight.yaml": "c62fbcc924904d34684550e1278f34af6e1d6cf8fb3eec01c521cabcbc914463",
+    "logs/pi/20261010_185850_hover_r7_fast/settings/gains.yaml": "b0a9e511812dc8dc9a661e7b1836e06a0f5863bc96a6678c94e9d74b3e2cc1d9",
+    "logs/pi/20261010_185850_hover_r7_fast/settings/vehicle.yaml": "7d295b1a2692ca63c526204782eca08e3cda101a9a169adf08f9be23eb99f4f2",
+    "logs/pi/20261010_185850_hover_r7_fast/settings/px4.yaml": "528b915b56d6de7b851098304d4c2e546f941dd43a32531576424a954da6f3fb",
+    "logs/pi/20261010_191005_hover_r8b_fast/controller.csv": "6ccc2652a63e24e8083f05453f173608f2a095f5a389f61debbea438a3f6f3ac",
+    "logs/pi/20261010_191005_hover_r8b_fast/run.txt": "b138eaccc5c4cc74cbeb2a2b47f480981c9b5fc9f45c23cbb098b36d4d2b0761",
+    "logs/pi/20261010_191005_hover_r8b_fast/settings/flight.yaml": "c62fbcc924904d34684550e1278f34af6e1d6cf8fb3eec01c521cabcbc914463",
+    "logs/pi/20261010_191005_hover_r8b_fast/settings/gains.yaml": "b0a9e511812dc8dc9a661e7b1836e06a0f5863bc96a6678c94e9d74b3e2cc1d9",
+    "logs/pi/20261010_191005_hover_r8b_fast/settings/vehicle.yaml": "7d295b1a2692ca63c526204782eca08e3cda101a9a169adf08f9be23eb99f4f2",
+    "logs/pi/20261010_191005_hover_r8b_fast/settings/px4.yaml": "528b915b56d6de7b851098304d4c2e546f941dd43a32531576424a954da6f3fb",
+    "logs/pi/20261010_191332_hover_r9_candidate/controller.csv": "a64995cbf99bbccb5b34d809d5760a3a8304a004c6f59b433f545c8767fad06d",
+    "logs/pi/20261010_191332_hover_r9_candidate/run.txt": "8afe6ccc4feda00111e8674fb49242c37c7c30b2b6e8111f206e494f60705322",
+    "logs/pi/20261010_191332_hover_r9_candidate/settings/flight.yaml": "c62fbcc924904d34684550e1278f34af6e1d6cf8fb3eec01c521cabcbc914463",
+    "logs/pi/20261010_191332_hover_r9_candidate/settings/gains.yaml": "b0a9e511812dc8dc9a661e7b1836e06a0f5863bc96a6678c94e9d74b3e2cc1d9",
+    "logs/pi/20261010_191332_hover_r9_candidate/settings/vehicle.yaml": "7d295b1a2692ca63c526204782eca08e3cda101a9a169adf08f9be23eb99f4f2",
+    "logs/pi/20261010_191332_hover_r9_candidate/settings/px4.yaml": "528b915b56d6de7b851098304d4c2e546f941dd43a32531576424a954da6f3fb",
+    "logs/pi/20261010_191827_hover_r10_retuned/controller.csv": "0b2b3dcd02b17b4a1a4314d0377032a79a108dc4e19f0a8e88efea98e9155592",
+    "logs/pi/20261010_191827_hover_r10_retuned/run.txt": "0231c8c89a15fb13d880ad505e82270daece90952a618073d2d8e206f5e43e4a",
+    "logs/pi/20261010_191827_hover_r10_retuned/settings/flight.yaml": "c62fbcc924904d34684550e1278f34af6e1d6cf8fb3eec01c521cabcbc914463",
+    "logs/pi/20261010_191827_hover_r10_retuned/settings/gains.yaml": "b0a9e511812dc8dc9a661e7b1836e06a0f5863bc96a6678c94e9d74b3e2cc1d9",
+    "logs/pi/20261010_191827_hover_r10_retuned/settings/vehicle.yaml": "7d295b1a2692ca63c526204782eca08e3cda101a9a169adf08f9be23eb99f4f2",
+    "logs/pi/20261010_191827_hover_r10_retuned/settings/px4.yaml": "528b915b56d6de7b851098304d4c2e546f941dd43a32531576424a954da6f3fb",
+    "logs/pi/20261010_192253_hover_r10b_retuned/controller.csv": "036c7cbbef09b06e9fabe617a28319651202bd68e37381781e315b56a62bdb32",
+    "logs/pi/20261010_192253_hover_r10b_retuned/run.txt": "11067ced2494407b8c6e0f362c9dbca2d17721b1441e3e675f3c29cf6c558330",
+    "logs/pi/20261010_192253_hover_r10b_retuned/settings/flight.yaml": "c62fbcc924904d34684550e1278f34af6e1d6cf8fb3eec01c521cabcbc914463",
+    "logs/pi/20261010_192253_hover_r10b_retuned/settings/gains.yaml": "b0a9e511812dc8dc9a661e7b1836e06a0f5863bc96a6678c94e9d74b3e2cc1d9",
+    "logs/pi/20261010_192253_hover_r10b_retuned/settings/vehicle.yaml": "7d295b1a2692ca63c526204782eca08e3cda101a9a169adf08f9be23eb99f4f2",
+    "logs/pi/20261010_192253_hover_r10b_retuned/settings/px4.yaml": "528b915b56d6de7b851098304d4c2e546f941dd43a32531576424a954da6f3fb",
+    "logs/pi/20261010_192537_hover_r11_retuned/controller.csv": "02f7253997ef89555744988a0650cc5d796af9a7909d5c4b296499d7656dce09",
+    "logs/pi/20261010_192537_hover_r11_retuned/run.txt": "409b2b2c0321cdddc4362ee8bbcce9f8d7c9e8c4c46f05c54641a7bad61c6a42",
+    "logs/pi/20261010_192537_hover_r11_retuned/settings/flight.yaml": "c62fbcc924904d34684550e1278f34af6e1d6cf8fb3eec01c521cabcbc914463",
+    "logs/pi/20261010_192537_hover_r11_retuned/settings/gains.yaml": "b0a9e511812dc8dc9a661e7b1836e06a0f5863bc96a6678c94e9d74b3e2cc1d9",
+    "logs/pi/20261010_192537_hover_r11_retuned/settings/vehicle.yaml": "7d295b1a2692ca63c526204782eca08e3cda101a9a169adf08f9be23eb99f4f2",
+    "logs/pi/20261010_192537_hover_r11_retuned/settings/px4.yaml": "528b915b56d6de7b851098304d4c2e546f941dd43a32531576424a954da6f3fb",
+    "logs/video/20261011/KakaoTalk_20261011_023358597.mp4": "d51cc1ec0b47b71dd767a9200b8f793d78121cb9ad703a5324d12a583f2be864",
+    "logs/video/20261011/KakaoTalk_20261011_023407004.mp4": "16b39ca5c409767b7ecd536c61668c3e4ed56c10ed523f1a76993310fc8753cc",
+    "logs/video/20261011/KakaoTalk_20261011_023408035.mp4": "f207ce0e95811eee3fdc0c0b1ec7f0cc3cb55ca689715e02b886b39faeba2a57",
+    "logs/video/20261011/KakaoTalk_20261011_023419962.jpg": "7988c08ee400ea2cca04595672a8e2aba2b642aaf36f84f463ce519acfa5ce27",
+    "logs/video/20261011/KakaoTalk_20261011_023419962_01.jpg": "0d55de7d9a7bc1aa70018790127f291a2116b256d94a0ac2242f87fc70a4cd99",
+    "logs/video/20261011/KakaoTalk_20261011_023845855.mp4": "b35ace5d43ffe4df5d1dc18e1cb0321fe1c590607187cf79e4af0361e78e1c67",
+    "logs/video/20261011/KakaoTalk_20261011_024642658.mp4": "0fb2f4a964a67fcd65a269b007c9db2555393634bbe5ff38c1088d14f40815e9",
+    "logs/video/20261011/KakaoTalk_20261011_034118235.mp4": "63dd09ed9dd4350a44d80527367d7cdfa069c3ba469a117bd0d1ad2d282f1c29",
+    "logs/video/20261011/KakaoTalk_20261011_034129245.mp4": "c372c3aac5df31f847772e0972aedf29d9e4d6ea3c6c2b07eb66ed462ebaf090",
+    "logs/video/20261011/KakaoTalk_20261011_040245478.mp4": "906ce94ec5591b7c7d9b49789bff2c60795b0ee82d6d74c675f4fa946d796a90",
+    "logs/video/20261011/KakaoTalk_20261011_041231753.mp4": "00e5127c17ed680b80215eef4c0f067a71fd1a3c4cc28e79b79ba6da22cb75af",
+    "logs/video/20261011/KakaoTalk_20261011_041239057.mp4": "e1f900c459707135724c16c093a34fc36fe831d9203f0df2902cdc20ab756e8d",
+    "logs/video/20261011/KakaoTalk_20261011_041645072.mp4": "283d28d42cca887b4228f077001ccb477dc759f434aaf54eeb765dd8f834fd3f",
+    "logs/video/20261011/KakaoTalk_20261011_042515772.mp4": "78ce94bf7708b37688280a6321d2535c407580d516670ad9e23311e637e183cd",
+    "logs/video/20261011/KakaoTalk_20261011_042518796.mp4": "fa150c683755c1c326e9efe475fc69b485df05f7abeee4c81a64f420e1f33506",
+    "logs/video/20261011/KakaoTalk_20261011_043059880.mp4": "4e934a5485188223eedbf367181fcfc4312ddcd0ba8b8a9203ee7e8701452fdd",
+    "logs/video/20261011/KakaoTalk_20261011_043109806.mp4": "64d1cf9e36dfc62c21e9435d5f0e309445dcc0b6b80eaa4a3dbd716e4cafce7f"
+  },
+  "source_input_hash_issues": [],
+  "authoring_source_sha256": {
+    "tools/analysis/video_sync.py": "5b3cdd8a33087aed865d913e335438cf33b0f7fcba16d529e0d6a7aa68041f2e",
+    "tools/analysis/finalize_video_sync.py": "f0eed983a1440e103457550c0acb2ef6866b7eecf5982e49a6b229c3e10030f1",
+    "tools/analysis/visual_review.py": "eac59848bcd71cbb4652abf3cbe750d8bdfc106b23a1d66fb3dc4cdd30757fc8",
+    "tools/analysis/visual_review.html": "353f14c7e2ab582a64a5becb391af3d2b8e83018ef3929a4168017bf4111b2f9",
+    "tools/analysis/visual_report_pdf.py": "5438ddf50e81656391a2658560d611a688a7ca06f89460f83326b17ede189f12",
+    "tools/analysis/visual_movie.py": "441e4a872f80ab7732a3ca549ea94f8b06b734ad055492a4d3da0dfb8273a23f",
+    "tools/analysis/visual_review_server.py": "906912cfdda570a334209d13d1fe51143a24d428337bd2bf4cf661f7d50b7fa1",
+    "tests/test_visual_review_server.py": "2904b2836cb06b57771d6bd606be4d6442c70afc871ac65ad1b1bbade739a74d",
+    "tools/analysis/r6b_r9_review.py": "c656344224192f883663fd6cb64bf8c61e9c35dfe31172ce915b7474cd13efb1",
+    "tools/analysis/r6b_r9_movie.py": "852b066f625b9b001c3aab95b4c9c833a205a55bc6123821daa92a006a39d56e",
+    "docs/vehicle/r6b_r9_comparison_20261028.md": "6f20655bfcdf7fef7d7e964db7774d913e6d28a3a070105d0d4da30786ce8efa",
+    "tools/analysis/narrate_review.py": "6f2d7587c477f0462bb490eb4650f4c2df756f53998e26c4b2e84d1efee27860"
+  },
+  "outputs": {
+    "TVC_visual_report.pdf": {
+      "bytes": 37168314,
+      "sha256": "5c4811345208fd5ba74289e2c9f5eb804415b8238de25fe2343e5c04a6a9a8df"
+    },
+    "TVC_experiment_film.mp4": {
+      "bytes": 19807774,
+      "sha256": "31d413e7bb0bc95fa636966c45721111d37b88a0707f7a110c416cb8b134c7d3"
+    },
+    "index.html": {
+      "bytes": 30008,
+      "sha256": "353f14c7e2ab582a64a5becb391af3d2b8e83018ef3929a4168017bf4111b2f9"
+    },
+    "data.js": {
+      "bytes": 2876909,
+      "sha256": "6ca0ed802d228c6a8f64b8cb5e807e9b74645a4fb6dc51c1addbb470a132bcba"
+    },
+    "data.json": {
+      "bytes": 6832673,
+      "sha256": "a8c2d4134d1d9cc3ee4d3a0ad6331ea0e7acd938599f11d3e9b32766aaf6a83c"
+    },
+    "film_chapters.json": {
+      "bytes": 8476,
+      "sha256": "5d78c1fccd8e4f9f63a6150bfe969e24a48a25ce8567c414424de60a8906f46c"
+    },
+    "film_chapters.js": {
+      "bytes": 7220,
+      "sha256": "e88efe1c9a0294069402d3a0f8310dadbe9cda7680036925ca70ac2cc9d5adc4"
+    },
+    "START_REVIEW.cmd": {
+      "bytes": 82,
+      "sha256": "e001bae68545cc5aa1365042c8f46fc39c376cf7be2f49ca00f9f6edb45ba742"
+    },
+    "README.md": {
+      "bytes": 2052,
+      "sha256": "18cf19a5112f248d9489ee271a8a758de744bf36bb381a3beafbae07bb899d59"
+    },
+    "preview.jpg": {
+      "bytes": 172185,
+      "sha256": "f86b8d8a9a264e0007f19b43f3b6f63e1966da7443566aa9eab91ea3c0897107"
+    }
+  },
+  "packages": {
+    "av": "18.1.0",
+    "numpy": "2.4.3",
+    "scipy": "1.17.1",
+    "PyYAML": "6.0.3",
+    "Pillow": "12.2.0",
+    "matplotlib": "3.10.8",
+    "opencv-python-headless": "5.0.0.93",
+    "reportlab": "5.1.0",
+    "imageio-ffmpeg": "0.6.0",
+    "PyMuPDF": "1.28.2",
+    "edge-tts": "7.3.1"
+  },
+  "verification": {
+    "full_film_audio_video_decode_exit_code": 0,
+    "rendered_pdf_pages": 20,
+    "focused_tests_passed": 15,
+    "browser_seek_r7": {
+      "camera_s": 12.8,
+      "controller_s": 20.0
+    },
+    "browser_seek_r10b_alternate": {
+      "camera_s": 21.91,
+      "controller_s": 24.5
+    },
+    "film_chapter_seek": true,
+    "record_only_run_view": true,
+    "camera_codec": "H.264",
+    "source_audio_codec": "AAC",
+    "followup_full_film_decode_exit_code": 0,
+    "followup_world_tilt_scipy_rotation_max_error_deg": 1.12e-10,
+    "followup_original_input_hashes_checked": 95,
+    "browser_seek_r9": {
+      "camera_s": 15.09,
+      "controller_s": 25.0
+    },
+    "browser_seek_r6b": {
+      "camera_s": 57.21,
+      "controller_s": 61.2
+    },
+    "browser_focus_movie_duration_s": 41.0,
+    "browser_focus_movie_ready_state": 4,
+    "narrated_full_audio_video_decode_exit_code": 0,
+    "narrated_video_and_audio_duration_s": 41.0,
+    "narration_measured_integrated_lufs": -16.26,
+    "narration_measured_true_peak_dbtp": -1.42,
+    "narration_browser_ready_state": 4,
+    "narration_browser_playback_observed_s": 8.1,
+    "narration_browser_caption_rendering_verified": true
+  },
+  "removed_temporary_encodes": [
+    "out/visual_review_20261028/movie_parts/part_00.mp4",
+    "out/visual_review_20261028/movie_parts/video_00.mp4",
+    "out/visual_review_20261028/movie_parts/part_01.mp4",
+    "out/visual_review_20261028/movie_parts/video_01.mp4",
+    "out/visual_review_20261028/movie_parts/part_02.mp4",
+    "out/visual_review_20261028/movie_parts/video_02.mp4",
+    "out/visual_review_20261028/movie_parts/part_03.mp4",
+    "out/visual_review_20261028/movie_parts/video_03.mp4",
+    "out/visual_review_20261028/movie_parts/part_04.mp4",
+    "out/visual_review_20261028/movie_parts/video_04.mp4",
+    "out/visual_review_20261028/movie_parts/part_05.mp4",
+    "out/visual_review_20261028/movie_parts/video_05.mp4",
+    "out/visual_review_20261028/movie_parts/part_06.mp4",
+    "out/visual_review_20261028/movie_parts/video_06.mp4",
+    "out/visual_review_20261028/movie_parts/part_07.mp4",
+    "out/visual_review_20261028/movie_parts/video_07.mp4",
+    "out/visual_review_20261028/movie_parts/part_08.mp4",
+    "out/visual_review_20261028/movie_parts/video_08.mp4",
+    "out/visual_review_20261028/movie_parts/part_09.mp4",
+    "out/visual_review_20261028/movie_parts/video_09.mp4",
+    "out/visual_review_20261028/movie_parts/part_10.mp4",
+    "out/visual_review_20261028/movie_parts/video_10.mp4",
+    "out/visual_review_20261028/movie_parts/part_11.mp4",
+    "out/visual_review_20261028/movie_parts/video_11.mp4",
+    "out/visual_review_20261028/movie_parts/part_12.mp4",
+    "out/visual_review_20261028/movie_parts/video_12.mp4",
+    "out/visual_review_20261028/movie_parts/part_13.mp4",
+    "out/visual_review_20261028/movie_parts/video_13.mp4",
+    "out/visual_review_20261028/movie_parts/part_14.mp4",
+    "out/visual_review_20261028/movie_parts/video_14.mp4",
+    "out/visual_review_20261028/movie_parts/part_15.mp4",
+    "out/visual_review_20261028/movie_parts/video_15.mp4",
+    "out/visual_review_20261028/movie_parts/part_16.mp4",
+    "out/visual_review_20261028/movie_parts/video_16.mp4",
+    "out/visual_review_20261028/movie_parts/part_17.mp4",
+    "out/visual_review_20261028/movie_parts/video_17.mp4",
+    "out/visual_review_20261028/movie_parts/part_18.mp4",
+    "out/visual_review_20261028/movie_parts/video_18.mp4",
+    "out/visual_review_20261028/movie_parts/part_19.mp4",
+    "out/visual_review_20261028/movie_parts/video_19.mp4",
+    "out/visual_review_20261028/movie_parts/part_20.mp4",
+    "out/visual_review_20261028/movie_parts/video_20.mp4",
+    "out/visual_review_20261028/movie_parts/part_21.mp4",
+    "out/visual_review_20261028/movie_parts/video_21.mp4",
+    "out/visual_review_20261028/movie_parts/concat.txt",
+    "out/visual_review_20261028/movie_parts/chapters.ffmeta"
+  ],
+  "original_inputs_removed": [],
+  "frame_exact_synchronization": false,
+  "previous_visual_revision": {
+    "pdf_pages": 19,
+    "outputs": {
+      "TVC_visual_report.pdf": {
+        "bytes": 34969774,
+        "sha256": "b7e3585d60b4a7de30ccfba427cb3db3be68b09d4495c75804c9d0ea83f03c0e"
+      },
+      "TVC_experiment_film.mp4": {
+        "bytes": 19807774,
+        "sha256": "31d413e7bb0bc95fa636966c45721111d37b88a0707f7a110c416cb8b134c7d3"
+      },
+      "index.html": {
+        "bytes": 27204,
+        "sha256": "f77328b1481af945895fbb30cab06f7a4f1f2965b4e29d3aa2aa581071799132"
+      },
+      "data.js": {
+        "bytes": 2870291,
+        "sha256": "d395b408fde00b1afb1e8e3cd2ec13c3ea29ba6e44c8e8ea0e9e4c6577a94c38"
+      },
+      "data.json": {
+        "bytes": 6824317,
+        "sha256": "48e54a59e656bf61fd69a103721ee153109214b06b2729a22d3adf326d764d61"
+      },
+      "film_chapters.json": {
+        "bytes": 8476,
+        "sha256": "5d78c1fccd8e4f9f63a6150bfe969e24a48a25ce8567c414424de60a8906f46c"
+      },
+      "film_chapters.js": {
+        "bytes": 7220,
+        "sha256": "e88efe1c9a0294069402d3a0f8310dadbe9cda7680036925ca70ac2cc9d5adc4"
+      },
+      "START_REVIEW.cmd": {
+        "bytes": 82,
+        "sha256": "e001bae68545cc5aa1365042c8f46fc39c376cf7be2f49ca00f9f6edb45ba742"
+      },
+      "README.md": {
+        "bytes": 1576,
+        "sha256": "df98ba6190dd28bfac3436abc81a448da6917f39f8f3330f6653678c4cf3cc71"
+      },
+      "preview.jpg": {
+        "bytes": 172185,
+        "sha256": "f86b8d8a9a264e0007f19b43f3b6f63e1966da7443566aa9eab91ea3c0897107"
+      }
+    },
+    "note": "Initial build before the direct team R9 slack-line clarification; film unchanged in follow-up."
+  },
+  "r9_followup": {
+    "date_kst": "2026-10-28",
+    "team_observation": "The overhead safety string was slack in R9",
+    "interpretation": "Sustained candidate stabilization and repeated recovery; R6b final loading unknown; no causal gain ranking or zero-coupling claim",
+    "focus_film_duration_s": 41.0,
+    "focus_film_audio": "Silent analysis edit; original audio remains in full source clips",
+    "outputs": {
+      "docs/vehicle/data_catalog/r6b_r9_review_20261028.json": {
+        "bytes": 7498,
+        "sha256": "6b0efcf9705352ad8e09b1969a4d3b790873656a981476c8b709cb0729ebace8"
+      },
+      "out/r6b_r9_review_20261028/R9_and_R6b_review.mp4": {
+        "bytes": 1106112,
+        "sha256": "981f656e8b2d70457336b8a1a86e568e9bd82ed405f1754a955d88b66ec982ae"
+      },
+      "out/r6b_r9_review_20261028/excursion_comparison.png": {
+        "bytes": 337213,
+        "sha256": "e1b23b1e9e4a86d51b4783116578113c61acdcff82d6c581a46d2ae08c797ab8"
+      },
+      "out/r6b_r9_review_20261028/run_comparison.png": {
+        "bytes": 182500,
+        "sha256": "730498f197a587904037d000348ad7d914d818527d970316af60998fcce485ee"
+      },
+      "out/r6b_r9_review_20261028/atlas_followup.png": {
+        "bytes": 36919,
+        "sha256": "e4cd0102b3bd5dee56c42ac106d4da010c44307d151730aa64ad595ca085c780"
+      }
+    },
+    "full_film_retains_initial_narration": true,
+    "default_atlas_run": "R9",
+    "pdf_highlight_pages": [
+      11,
+      13
+    ],
+    "r6b_braking_diagnostic": {
+      "method": "Archived-law P=6*(logged target_y-rate_y); |I|<=2 rad/s2; bounded command geometry, not measured torque",
+      "at_61_6235_s": {
+        "P_y_deg_s2": 162.81,
+        "modeled_bounded_y_deg_s2": -65.96
+      },
+      "at_61_7732_s": {
+        "P_y_deg_s2": 658.79,
+        "modeled_bounded_y_deg_s2": 221.7
+      },
+      "new_hardware_or_video_change": false
+    }
+  },
+  "narration": {
+    "duration_s": 41.0,
+    "voice": "en-US-AndrewMultilingualNeural",
+    "engine": "Microsoft online neural speech via edge-tts",
+    "manifest": "out/r6b_r9_review_20261028/narration_manifest.json",
+    "source_video_sha256": "981f656e8b2d70457336b8a1a86e568e9bd82ed405f1754a955d88b66ec982ae",
+    "outputs": {
+      "R9_and_R6b_review_narrated.mp4": {
+        "bytes": 2133953,
+        "sha256": "ec528eb432a067609734323b90ed0b92369f4b3c9a0f7b2be596e91329869da3"
+      },
+      "R9_and_R6b_narration.wav": {
+        "bytes": 3936078,
+        "sha256": "ad9cc6afa82d2a1e7559e309b7339db9f650218c1b182000a1922811af4eae56"
+      },
+      "R9_and_R6b_narration.mp3": {
+        "bytes": 985580,
+        "sha256": "233b0c95dc70262e450a2fb9b0cade230ac0d7fac88adc553616becefdc99823"
+      },
+      "R9_and_R6b_narration.srt": {
+        "bytes": 922,
+        "sha256": "f68616a55420d44eb8c7d09933f5c44bef0aa0c2bc860cc28850543493c5cca8"
+      },
+      "R9_and_R6b_narration.vtt": {
+        "bytes": 906,
+        "sha256": "483c18bba2691467eded800ba1d2115801e784eb93da28faa26624cea9606684"
+      },
+      "narration_script.md": {
+        "bytes": 713,
+        "sha256": "41eff6c572a973c84cce969eb90ec93effa6e6efa75dba0cc4ef5cfb35f7a1e4"
+      },
+      "narration_manifest.json": {
+        "bytes": 3397,
+        "sha256": "ae94c725fad57bee953a2f260b37a0af83c8c5965014c9043cc9dbf0982e50f2"
+      },
+      "atlas_narrated.png": {
+        "bytes": 43115,
+        "sha256": "5dd66ca1fb1b2528c1e72ab9d7c6d7039020185c1cc8f08abe6dd8129c155791"
+      }
+    },
+    "footage_and_logs_uploaded": false,
+    "transmitted_content": "Authored narration text only",
+    "maximum_tempo_factor": 1.1219132764654418
+  }
+}

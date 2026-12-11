@@ -108,9 +108,27 @@ class Px4Conversion(unittest.TestCase):
                 wanted = min(max(axis.deg_to_pwm(deg), lo), hi)
                 self.assertAlmostEqual(pwm, wanted, places=6)
             polarity = math.copysign(1.0, axis.gain)
-            self.assertAlmostEqual(servo_value(math.radians(90.0), axis, *limits), polarity)
-            self.assertAlmostEqual(servo_value(math.radians(-90.0), axis, *limits), -polarity)
+            # A request past the travel gives the travel limit's value, with the right sign.
+            # Only the inner negative side (-10 deg, 2026-12-04) stops short of PX4's range.
+            for request, limit, sign in ((90.0, axis.max_deg, polarity), (-90.0, axis.min_deg, -polarity)):
+                value = servo_value(math.radians(request), axis, *limits)
+                self.assertAlmostEqual(value, servo_value(math.radians(limit), axis, *limits))
+                self.assertEqual(math.copysign(1.0, value), sign)
             self.assertLess(abs(servo_value(0.0, axis, *limits)), 0.01)
+
+    def test_inner_high_pwm_extension_preserves_the_main_calibration(self):
+        axis = self.params.gimbal_axes["inner"]
+        out = self.px4["servos"]["inner"]
+        for pwm in (1352, 1524.1, 1600, 1710):
+            self.assertAlmostEqual(axis.pwm_to_deg(pwm), axis.gain * (pwm - axis.neutral))
+        for pwm in (1710, 1710.1, 1770, 1818):
+            self.assertAlmostEqual(axis.deg_to_pwm(axis.pwm_to_deg(pwm)), pwm)
+        # The 2000 us fixture angle stays the calibration; the commanded travel stops at
+        # -10 deg (2026-12-04), about 1818 us, inside PX4's 2000 us output limit.
+        self.assertAlmostEqual(axis.pwm_to_deg(out["pwm_max"]), -15.13)
+        self.assertAlmostEqual(axis.min_deg, -10.0)
+        self.assertAlmostEqual(axis.deg_to_pwm(-20.0), 1818.17, places=2)
+        self.assertLess(axis.deg_to_pwm(axis.min_deg), out["pwm_max"])
 
     def test_new_build_polarity_matches_observed_lower_motor_motion(self):
         """10-11 independent visual checks: low PWM -> leg 1 / image right.

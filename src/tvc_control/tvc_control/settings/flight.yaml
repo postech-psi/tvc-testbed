@@ -25,44 +25,170 @@ flight:
   # fraction: a fixed thrust, thrust_fraction of the weight, for a restrained check. No lift-off
   vertical: height
   height_m: 0.5                 # feet above the floor. The estimate comes from the barometer: expect decimetres, not centimetres
+  # Relative EKF/barometer zero, not a measurement of true ground clearance. Height mode
+  # needs this stationary disarmed interval; stick throttle does not wait for it.
+  ground_reference_s: 10.0
+  ground_reference_max_gap_s: 0.25
+  ground_reference_max_range_m: 0.10
   climb_mps: 0.25
   descend_mps: 0.20             # also the landing speed
   hold_s: 15.0                  # time at height before the landing starts
   spool_s: 2.0                  # motors at idle_motor before any lift
   idle_motor: 0.08              # motor command, 0 to 1, while spooling
   settle_s: 0.5                 # after touchdown the gimbal centres and the motors run down over this time
-  cap_fraction: 1.25            # the most thrust a flight will ever command, as a fraction of weight
+  cap_fraction: null            # use the calibrated vehicle T_max
   thrust_fraction: 0.5          # fraction: the thrust held
   ramp_s: 3.0                   # fraction: time to ramp up to it, and down again
-  stick_stop_s: 3.0             # stick: stick at the bottom this long after flying ends the flight
   # stick: the thrust runs from 0 at the bottom to stick_knee_fraction of the weight at stick_knee,
-  # then on one slope to cap_fraction at the top: the weight is near 0.53, and 0.1 of stick is
-  # 0.053 of the weight anywhere near it. Until 2026-10-11 the weight was at mid-stick with the
+  # then on one slope to the calibrated T_max at the top. The hover-stick position depends
+  # on that maximum and the vehicle weight. Until 2026-10-11 the weight was at mid-stick with the
   # lower half four times as steep as the upper: in R6 the vehicle shot up through the middle
   # and fell when the stick came back below it.
   stick_knee: 0.25
   stick_knee_fraction: 0.85
-  integrate_fraction: 0.9       # the rate integrators run only above this thrust: below it the floor holds the attitude
-  thrust_slew_n_per_s: 12.0     # how fast the thrust may rise
+  integrate_fraction: 0.0       # integrators run whenever the attitude loop has controlled thrust
+  thrust_slew_n_per_s: 12.0     # manual rise; both directions during runtime height hold/transfers
+
+# Runtime altitude hold after manual takeoff in vertical:stick. OFF or a deliberate
+# throttle movement returns to manual. ON never arms or skips spool; once controlled
+# thrust is available it can request ascent, so select it after manual takeoff.
+altitude_hold:
+  height_presets_m: [0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0]
+  default_height_m: 0.8
+  throttle_override_delta: 0.05  # movement from the stick position captured when switched ON
+
+# LAND requests constant descent from its first step. Operator confirms touchdown and disarms.
+landing:
+  descend_mps: 0.10
+  throttle_override_delta: 0.05
 
 # How the attitude loop is run in flight (control/flight.py explains each setting).
 control:
   # false: the roll channel only damps the rate about the thrust axis. The angle about the
-  # thrust axis comes from PX4's heading estimate, which has no compass behind it.
+  # thrust axis comes from PX4's heading estimate; heading hold remains disabled.
   roll_hold: false
   # New geometry has no measured free-flight trim. Do not derive a lean target
   # from the historical CG reference in vehicle.yaml.
   level_thrust: false
   lean_from: 0.6                # thrust, as a fraction of weight, where that lean starts
   lean_full: 0.85               # and where it is complete
-  # The pilot's right stick leans the vehicle, to hold it over one spot: nothing on board
-  # measures horizontal position. Forward is the way body +x pointed when the bridge started.
+  # The right stick leans the vehicle when GPS hold is off, and overrides GPS hold when moved.
+  # Forward is the way body +x pointed when the bridge started.
   pilot_lean_deg: 5.0           # lean at full stick; 0 ignores the stick
   pilot_lean_tau_s: 0.15
-  # The stick leans the vehicle only once it flies (thrust above integrate_fraction). true takes
-  # it at lower thrust too, for a response test hanging on a line; the integrators stay held.
-  # Leave false here and ask for it per run: vehicle.launch.py pilot_lean_supported:=true.
+  # Pilot lean is available with controlled thrust. Older profiles with a positive
+  # integrate_fraction can use this override for supported low-thrust checks.
   pilot_lean_supported: false
+  hover_test_settings:
+    lean_deg: 5.0
+    lean_s: 0.5
+    altitude_step_m: 0.5
+    altitude_step_s: 3.0
+    observe_s: 4.0
+    settled_height_error_m: 0.10
+    settled_xy_speed_mps: 0.20
+    max_tilt_deg: 12.0
+
+# Selectable attitude laws. The launch uses PI unless explicitly selected.
+# lqr_eso uses full LQR with the six-channel ESO. pi_eso uses PI with the same
+# observer scope and different bandwidths below. The December 2 offline comparison
+# covers the updated LQR filter and the pi_eso_delay gain profile.
+attitude_candidates:
+  actuator_step_s: 0.001        # reconstruct the 13 ms transport and 30 ms servo delay
+  transport_delay_s: 0.013
+  motor_tau_s: 0.10
+  min_thrust_fraction: 0.5      # require estimated and requested thrust, with the existing floor hold released
+  transfer_s: 0.20
+  eso_bandwidth_hz: 1.0         # lateral angular channels
+  eso_limit_rad_s2: 5.0         # 2026-11-29: flight bias about y was 2.2 and reached the old 3.0
+  eso_channels: 6               # 6: also axial angular and inertial x, y, z channels
+  eso_axial_hz: 1.0
+  eso_axial_limit_rad_s2: 3.0
+  eso_horizontal_hz: 2.0        # physical ESO and matched nominal-map filter; gains unchanged
+  eso_horizontal_limit_mps2: 1.4   # tilt 8 deg equivalent; the 0.8 cap was reached in flight
+  eso_horizontal_enabled: true # XY-only ablation; angular and vertical ESO stay enabled
+  # Effective body-frame bias learning, not identification of a physical ring error.
+  # 2026-12-09: preserve total model + residual correction. After qualifying hover,
+  # ramp authority with transfer_s, then apply the final navigation norm/slew boundary.
+  eso_horizontal_trim_tau_s: 5.0
+  eso_horizontal_trim_ready_s: 3.0
+  eso_horizontal_trim_speed_mps: 0.5
+  eso_vertical_hz: 0.3          # applied to thrust only in height hold
+  eso_vertical_limit_mps2: 2.0
+  indi_filter_hz: 5.0
+  indi_gain_scale: 0.75
+  lqr_period_s: 0.01
+  lqr_tilt_scale_deg: 3.5
+  lqr_ring_scale_deg: 7.0
+  lqr_rate_weight: 0.2
+  lqr_ring_weight: 0.01
+  lqr_ring_rate_weight: 0.005
+  lqr_effort_weight: 6.4
+  lqr_command_lowpass_hz: 1.25  # worst 12 Hz response 0.045 across both rings and 30–60 ms modeled delay
+  lqr_scope: full               # also height/climb through thrust and axial rate through torque
+  lqr_height_scale_m: 0.1
+  lqr_vz_weight: 8.0
+  lqr_height_integral_weight: 1.0
+  lqr_thrust_scale_n: 2.0
+  lqr_thrust_effort_weight: 1.0
+  lqr_axial_rate_scale_dps: 10.0
+  lqr_axial_integral_weight: 0.3
+  lqr_axial_torque_scale_nm: 0.05
+  lqr_axial_effort_weight: 64.0
+
+  method_overrides:
+    pi_eso:
+      eso_bandwidth_hz: 0.5
+      eso_axial_hz: 0.5
+      eso_horizontal_hz: 1.0
+
+# Optional GPS horizontal hold. These conservative initial gains and quality thresholds
+# are not qualified by an outdoor flight. The vertical mode and throttle curve are separate.
+# Each OFF-to-ON selection captures current usable GNSS-aided EKF local XY;
+# repeated ON leaves that target unchanged. No stationary GPS baseline is required.
+# Transient navigation loss pauses correction with ON/target retained, then resumes
+# after resume_valid_s of valid source samples. OFF/manual override cancels selection;
+# disarm or a navigation reset cancels selection; a new ON captures a fresh target.
+navigation:
+  max_sample_age_s: 0.5
+  max_gps_age_s: 0.5
+  estimator_flags_max_age_s: 2.0 # unchanged estimator flags are published at about 1 Hz
+  max_sample_gap_s: 0.5
+  resume_valid_s: 0.5
+  max_future_s: 0.05
+  max_accuracy_m: 1.5
+  max_heading_std_deg: 10.0     # bridge also requires aligned, trustworthy heading aiding
+  # Only the separate disarmed height reference uses these stationarity limits.
+  stationary_rate_dps: 5.0
+  stationary_vertical_speed_mps: 0.1
+  manual_override: 0.10
+  kp_pos: 0.05                  # tilt radians per metre of position error
+  kd_pos: 0.10                  # tilt radians per metre/second of velocity
+  max_velocity_mps: null        # no return-speed cap (2026-11-29, team); a number restores one
+  ki_velocity: 0.01             # rad/m: integral of horizontal velocity error
+  max_integral_tilt_deg: 5.0    # bounded learned horizontal bias; no measured gimbal angle needed
+  integrator_max_attitude_error_deg: 2.0 # freeze I while attitude recovers; bounded P correction continues
+  max_tilt_deg: 8.0             # body target norm; calibrated physical gimbal limits are unchanged
+  tilt_slew_deg_s: null         # no tilt-target rate limit (2026-11-29, team)
+  # Explicit time-based horizontal test targets; no tracking/arrival gates.
+  # Forward/right use the bridge-start frame, not compass north/east.
+  test_speed_mps: 0.20
+  test_accel_mps2: 0.10
+  # XZ paths (2026-12-11): the vertical plane through the bridge-start forward axis.
+  # They need GPS HOLD (forward X, lateral Y held) and an active ALT HOLD (Z); the path
+  # adds 0 to xz_rise_m above the selected ALT HOLD target and never goes below it.
+  xz_rise_m: 0.5
+  # xz_tall_ paths (team, 2026-12-11: up to about 4 m). With ALT HOLD 0.8 m they reach 4.0 m;
+  # a higher ALT HOLD target is refused. A fall from there ends the vehicle: descend slowly,
+  # finish at the ALT HOLD height, then LAND at landing.descend_mps.
+  xz_tall_rise_m: 3.2
+  xz_max_height_m: 4.0          # ALT HOLD target + rise must not exceed this
+  xz_max_descent_mps: 0.15      # the path reference never descends faster than this
+  # Letters UGRP / PSI written in the plane: letter height; width 0.6 and gaps 0.3 of it.
+  # UGRP is 3.3 x height wide, PSI 1.8 x height. Tall text: 2.0 m letters, 6.6 m wide UGRP.
+  xz_text_height_m: 1.0
+  xz_tall_text_height_m: 2.0
+  xz_start_height_error_m: 0.25 # height within this of the ALT HOLD target to start
 
 # The room, for the simulations only (the vehicle's programs do not read this section).
 # The vehicle starts standing on the floor at the origin. `lines` are optional safety lines:
@@ -81,3 +207,6 @@ setup:
   #     length_m: 1.6
   #     stiffness_n_per_m: 2000.0
   #     damping_n_s_per_m: 20.0
+
+# Six-output recorded-flight model used by the explicit residual controller choices.
+residual_model_file: residual.yaml

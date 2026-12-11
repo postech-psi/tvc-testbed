@@ -1,0 +1,425 @@
+[
+  {
+    "path": "logs/px4/px4_048_20261006_145322.ulg",
+    "sha256": "4dd85ab59705a4bd6fadeb0a7d34291fce6fa894dbf1fba30375af3e453b27a2",
+    "file_corruption": false,
+    "start_us": 3111316799,
+    "end_us": 3154360296,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_049_20261006_145618.ulg",
+    "sha256": "66a0229abdba060bb1a691d3994fc6d96c7e6cf6d2ceca4d2a79d7a98d69f072",
+    "file_corruption": false,
+    "start_us": 3290916509,
+    "end_us": 3329960333,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_050_20261006_145728.ulg",
+    "sha256": "2bd7a855481317fef42606d2f1335cd96abf38c908fcfbdaae94d116e6c5cbdf",
+    "file_corruption": false,
+    "start_us": 3381069467,
+    "end_us": 3399958739,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_051_20261006_145818.ulg",
+    "sha256": "34991f41fd9742afdbd07b62017b4fcbaa3ce6e0ab94c54b78986069e17d7ccf",
+    "file_corruption": false,
+    "start_us": 3435060158,
+    "end_us": 3451310297,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_052_20261006_150924.ulg",
+    "sha256": "8cece9554e97f759290d16b784b42eb1fda57fd2ba7265a37e167b0de84471c3",
+    "file_corruption": false,
+    "start_us": 4017354567,
+    "end_us": 4116400296,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_053_20261006_151120.ulg",
+    "sha256": "c938ea470d72b47dd241fa9c2c72473454d902409549424976830cd50b018483",
+    "file_corruption": false,
+    "start_us": 4203989207,
+    "end_us": 4232840296,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_054_20261006_151256.ulg",
+    "sha256": "b40ada9a37a2406791444bd0bfe72ebfa35a136d6c5b6faee1a4da98f38a2573",
+    "file_corruption": false,
+    "start_us": 4285003618,
+    "end_us": 4327850297,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_055_20261006_151750.ulg",
+    "sha256": "96bc514352f09a21f2a536626370dae37dac85f45f45d7207fe14134fdd24983",
+    "file_corruption": false,
+    "start_us": 4554021805,
+    "end_us": 4623070297,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_056_20261006_151956.ulg",
+    "sha256": "dd8c954d150212dadd2c9e7ff137692e5c97519548f4888fd5256f51bccc17f1",
+    "file_corruption": false,
+    "start_us": 4723799448,
+    "end_us": 4747650344,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_057_20261006_152056.ulg",
+    "sha256": "a0fe47e97eb2f02c01f6a0ada5842cdc4cb27adedf4dd089696d4310aa68dd9a",
+    "file_corruption": false,
+    "start_us": 4796015526,
+    "end_us": 4808070295,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_058_20261006_160844.ulg",
+    "sha256": "bd9a6db591f8babbc3ee440044b883cedad8ee2ed2fbd918ffe51bbbd1dafd64",
+    "file_corruption": false,
+    "start_us": 560576,
+    "end_us": 89781247,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_059_20261006_161810.ulg",
+    "sha256": "94bfa0bcaf02fb0f9b16ef4e19f9dc88036b1fc9f87711a8d6298f2e11e90ab9",
+    "file_corruption": false,
+    "start_us": 630547656,
+    "end_us": 649601259,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_060_20261006_161926.ulg",
+    "sha256": "d37f57927140c2817e9e3e5ab1947be1f227fe6c3090977c214a6c3a0669789b",
+    "file_corruption": false,
+    "start_us": 706858273,
+    "end_us": 726311244,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_061_20261006_162202.ulg",
+    "sha256": "4bcf1a444e09f0250757a220f770dcad60acd62ae5da7a5fc5d2ebbe8f76d6c6",
+    "file_corruption": false,
+    "start_us": 864830683,
+    "end_us": 881881245,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_062_20261006_162902.ulg",
+    "sha256": "68273687833c59e2f96ee06561f10dea06053be9ea8dab51a11d3dd4ae9ff12d",
+    "file_corruption": false,
+    "start_us": 1282905818,
+    "end_us": 1302161527,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_063_20261006_162958.ulg",
+    "sha256": "a03e30d04006eeb02944dbf6128d06d0fad871079ae2aef8be9b4bca588eb779",
+    "file_corruption": false,
+    "start_us": 1342787333,
+    "end_us": 1357641288,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_064_20261006_164530.ulg",
+    "sha256": "dc920c9cffa8b3612819b392d7214e890a7da3fc9de80165962f9d938865638d",
+    "file_corruption": false,
+    "start_us": 2275761875,
+    "end_us": 2290811283,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_065_20261006_170334.ulg",
+    "sha256": "959b8214b3fcc72d3dad8262b7fe1f8495daa979833287857c7e5fbce7a26d20",
+    "file_corruption": false,
+    "start_us": 3358640289,
+    "end_us": 3373501263,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_066_20261006_170436.ulg",
+    "sha256": "e947e38c60c71baa7c4538d5a7b3d3e41eacb92864d092f2b8db456caed2627c",
+    "file_corruption": false,
+    "start_us": 3416999865,
+    "end_us": 3436051244,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_067_20261006_171856.ulg",
+    "sha256": "493f186574bc56fb1f9c23dacba7bf1ba3e78459b5ff0cf2d247d487e977aa5c",
+    "file_corruption": false,
+    "start_us": 4281317183,
+    "end_us": 4296351275,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_069_20261006_175508.ulg",
+    "sha256": "63a8b8a7359432290a9550b17d90347f0d31c69c57306fa998220b8b90e03a75",
+    "file_corruption": false,
+    "start_us": 563521,
+    "end_us": 107223267,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_070_20261006_175646.ulg",
+    "sha256": "e4273b37f9bac0efd2ec0e363b9e7fe89b070fd1c68c7b889e0850ce431dcc1d",
+    "file_corruption": false,
+    "start_us": 180037158,
+    "end_us": 204083266,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_071_20261006_180238.ulg",
+    "sha256": "a747e66ef820f41bc789c294879ae158602526375db2de280bc83aff8f2f2412",
+    "file_corruption": false,
+    "start_us": 531924157,
+    "end_us": 555783780,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_072_20261006_180338.ulg",
+    "sha256": "fa60b02cbfe723bc5ee73a118c437cd904b213135210bf232467e880c8c5ab84",
+    "file_corruption": false,
+    "start_us": 592548262,
+    "end_us": 616593266,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_073_20261006_181118.ulg",
+    "sha256": "ed22f51eb0497e8f368dd0aee4126e3f4591682224c2e373f77a5f26c3573e02",
+    "file_corruption": false,
+    "start_us": 1046000490,
+    "end_us": 1069853267,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_074_20261006_181256.ulg",
+    "sha256": "25b4a31c71b3498df9390ca2591439edbaaaf31a5b2baa40ac0d1d312904767a",
+    "file_corruption": false,
+    "start_us": 1160825526,
+    "end_us": 1168473266,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_075_20261006_181430.ulg",
+    "sha256": "870a53dcda3653713681e567750a2e766d21907b405d6a9788b097e981f98f99",
+    "file_corruption": false,
+    "start_us": 1193371319,
+    "end_us": 1262223266,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_076_20261006_181642.ulg",
+    "sha256": "4aa8048ef7e9fe4356d6393d9bce3c6e726a8c0082647a24893f26b5b9a29b4f",
+    "file_corruption": false,
+    "start_us": 1324975587,
+    "end_us": 1394233266,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_077_20261006_181734.ulg",
+    "sha256": "9da818b8d9726583da2c8deaf412016408ac4a72c8a75ba85b0501a352da8e32",
+    "file_corruption": false,
+    "start_us": 1432961111,
+    "end_us": 1447413316,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_078_20261006_181912.ulg",
+    "sha256": "a3238b5ab45d512142e2d8d07a1ba1b82c96d6866eafb14edb5ae0ae217beb86",
+    "file_corruption": false,
+    "start_us": 1532762624,
+    "end_us": 1544403268,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_079_20261006_182254.ulg",
+    "sha256": "533bdc8d97c7b46c8a0375ad92abc1e20970fff3002e198732ff75dcd960fb17",
+    "file_corruption": false,
+    "start_us": 1743277855,
+    "end_us": 1767523317,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_080_20261006_182524.ulg",
+    "sha256": "8502b85b67f1a9b368ed900f3fe994afb07b94296b1791aa9a6be827b4f0bd57",
+    "file_corruption": false,
+    "start_us": 1893147994,
+    "end_us": 1917193267,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_081_20261006_192012.ulg",
+    "sha256": "5d3c2034716242bbeed6606e101f3818dd69af8b601d8d9eaf320968df57c29d",
+    "file_corruption": false,
+    "start_us": 563090,
+    "end_us": 179383522,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_082_20261006_192106.ulg",
+    "sha256": "ab938a07b3b924e4aaa0073c73e36309f8962c7eefd0c6efdbc024c36e520da1",
+    "file_corruption": false,
+    "start_us": 563765,
+    "end_us": 54203227,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_084_20000101_005308.ulg",
+    "sha256": "9829fa37ee99d240b761f1cd9a7fc495400b088a5de5982a0e8a56692f276b52",
+    "file_corruption": false,
+    "start_us": 3169068229,
+    "end_us": 3188114659,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_085_20000101_005630.ulg",
+    "sha256": "68a0da780f2d48af7ffa69f19ea394e381fb18e9f518ae3744ec0020a9a1354c",
+    "file_corruption": false,
+    "start_us": 3335667531,
+    "end_us": 3389514519,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_086_20000101_010942.ulg",
+    "sha256": "f39e5940f64dbd7ef67c11e4556ef1daf5f9239dfce1d4ed351cb4e507c58c31",
+    "file_corruption": false,
+    "start_us": 4052055236,
+    "end_us": 4181304264,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_087_20000101_012658.ulg",
+    "sha256": "c6c29fd2c88265e81bf19c968bf23f30b8674cbc43096287ae5ad3ca4162186d",
+    "file_corruption": false,
+    "start_us": 5204121038,
+    "end_us": 5218174264,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_088_20000101_015516.ulg",
+    "sha256": "ba0973ea930b7b2f2e901cf3941d6105532d93e8366fb5811f018b1dbb22d074",
+    "file_corruption": false,
+    "start_us": 896862,
+    "end_us": 1139379283,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_089_20000101_021138.ulg",
+    "sha256": "01c83874c86e4aaa7d764f83fbb7026c7b697e745d5bb2e3274823cd6eb234d9",
+    "file_corruption": false,
+    "start_us": 924129,
+    "end_us": 981998300,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_090_20000101_021810.ulg",
+    "sha256": "6e3006b76afb1f0bbf1f46a955b1b58d42384624f4a1c6378563eef0fe81f68e",
+    "file_corruption": false,
+    "start_us": 1324863138,
+    "end_us": 1373728300,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_091_20000101_022828.ulg",
+    "sha256": "5919942625058aedc0a913a4b26534aa1cdef066448be89fd9770d08b322cb1d",
+    "file_corruption": false,
+    "start_us": 1964228178,
+    "end_us": 1990478649,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_092_20000101_024732.ulg",
+    "sha256": "45412942bacbad72f9d5394251e8ea478c960b9bf5aeea924bb402309c4b0da8",
+    "file_corruption": false,
+    "start_us": 3103941576,
+    "end_us": 3135018493,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_093_20000101_025534.ulg",
+    "sha256": "de8070354afc081464a59c00e1f7b8387316d0ffa62af3b69fe78cf3c9fac325",
+    "file_corruption": false,
+    "start_us": 3566069693,
+    "end_us": 3616938300,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_094_20000101_030130.ulg",
+    "sha256": "27a3e62467547b9a59169c0290b498ca96be1bb1c9456e711075338b406bdd45",
+    "file_corruption": false,
+    "start_us": 3905233293,
+    "end_us": 3974278301,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_095_20000101_030418.ulg",
+    "sha256": "935757f9637a58a0b01d5094374d41619d2e52eb02fcb160b18d0183d9b9b432",
+    "file_corruption": false,
+    "start_us": 4073006542,
+    "end_us": 4141878719,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  },
+  {
+    "path": "logs/px4/px4_096_20261010_181904.ulg",
+    "sha256": "d0af1c579ac50f70b3af11cb9664dc0c480cfa369cf83b67d61b4d669e062107",
+    "file_corruption": false,
+    "start_us": 902831,
+    "end_us": 30196288,
+    "dropouts": 0,
+    "parsed_topics": "battery_status;vehicle_status"
+  }
+]
